@@ -1,0 +1,16 @@
+{
+  "name": "certificate-mc-con-201",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MC-Con-201 학습 및 실전 모의고사",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
