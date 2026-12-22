@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mc-con-201",
+    "code": "MC-Con-201",
+    "title": "Marketing Cloud Next",
+    "subtitle": "Salesforce Marketing Cloud Next Consultant",
+    "badge": "MC",
+    "color": "indigo",
+    "questionCount": 106,
+    "passScore": 72,
+    "description": "Data 360, 동의 관리, Flows, 개인화, Agentforce 및 캠페인 자동화 실전 대비",
+    "dataUrl": "data/mc-con-201.json"
+  },
+  {
+    "id": "analytics-con-202",
+    "code": "Analytics-Con-202",
+    "title": "Tableau Next",
+    "subtitle": "Tableau Next Consultant (V12.35)",
+    "badge": "TN",
+    "color": "sky",
+    "questionCount": 87,
+    "passScore": 65,
+    "description": "Tableau Semantics, Data 360, Agentforce for Analytics, Slack 통합 및 배포 전략 대비",
+    "dataUrl": "data/analytics-con-202.json"
+  }
+]

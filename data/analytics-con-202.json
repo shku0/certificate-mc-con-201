@@ -1,0 +1,1639 @@
+[
+  {
+    "id": 1,
+    "topic": "Tableau Next with Slack > Inspector Alerts",
+    "q": "A Tableau Next Consultant is asked to configure Slack integration for proactive alerts. Which setup step is required?",
+    "qKeywords": [
+      "Slack integration for proactive alerts"
+    ],
+    "options": {
+      "A": "Enable Collaboration with Slack and Tableau Next.",
+      "B": "Assign Slack User permission set.",
+      "C": "Create a new agent."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Collaboration with Slack and Tableau Next"
+    ],
+    "ko": "Inspector 사전 데이터 알림(Proactive Alerts)을 Slack으로 받으려면 먼저 Salesforce 조직과 Slack을 연결한 뒤 Tableau Next 관리 설정에서 \"Collaborate with Slack and Tableau Next\"를 활성화해야 합니다."
+  },
+  {
+    "id": 2,
+    "topic": "Data Kits > DevOps Deployment > Publishing Sequence",
+    "q": "Cloud Kicks (CK) has created Tableau Next dashboards and visualizations in a sandbox. These assets rely on new semantic models also developed in the same sandbox. CK's Tableau Next Consultant plans to use a data kit to deploy all assets to the production org. During the data kit creation process, they added the dashboards and visualizations. Which step must the consultant perform to ensure the deployment succeeds?",
+    "qKeywords": [
+      "data kit to deploy all assets"
+    ],
+    "options": {
+      "A": "Use a change set to deploy the semantic models first.",
+      "B": "Select the DevOps data kit type to automate dependencies.",
+      "C": "Confirm that the publishing sequence is correct."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "publishing sequence"
+    ],
+    "ko": "Data Kit으로 배포할 때는 의존성 순서(Semantic Models → Workspaces → Visualizations → Dashboards)대로 게시되도록 Publishing Sequence를 반드시 확인하고 맞춰야 배포가 실패하지 않습니다."
+  },
+  {
+    "id": 3,
+    "topic": "Managing Workspaces and Orgs > Personal Org",
+    "q": "A Tableau Next Consultant with a Creator-level Tableau Next permission set is working on an analytics project that requires combining a production data source with an external data source. The consultant wants to avoid setting up governance on the second data source. Which approach should the consultant take to work on this project and share the results with the stakeholder, who has a Self-Service Analyst-level permission set?",
+    "qKeywords": [
+      "combining a production data source with an external data source",
+      "avoid setting up governance"
+    ],
+    "options": {
+      "A": "Build the analysis in a Personal Org and share access with the stakeholder.",
+      "B": "Upload a file for the second data source in a new workspace only shared with the stakeholder.",
+      "C": "Use Tableau Next Model Context Protocol (MCP) to combine the two data sets in a third-party tool in a shared project."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Personal Org"
+    ],
+    "ko": "운영 데이터와 개인/외부 데이터를 거버넌스 설정 없이 결합해 실험하고 다른 분석가와 공유하려면 셀프서비스 전용 공간인 Personal Org를 사용해야 합니다."
+  },
+  {
+    "id": 4,
+    "topic": "Visualizations and Dashboards > Metrics > Goals and Thresholds",
+    "q": "A Tableau Next Consultant is advising a retail company that wants to track its monthly sales conversion rate against a fixed benchmark in Tableau Next. The metric is non-cumulative. Which feature should the consultant recommend configuring on the metric?",
+    "qKeywords": [
+      "fixed benchmark",
+      "non-cumulative"
+    ],
+    "options": {
+      "A": "Set a goal, which tracks progress toward a specific target value over time.",
+      "B": "Set a threshold, which compares the current metric value against a static reference value.",
+      "C": "Enable Forecasting Insights, which projects future values based on historical trends."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "threshold",
+      "static reference value"
+    ],
+    "ko": "Goal은 시간에 따른 누적(Cumulative) 목표 달성률을 추적할 때 쓰고, 전환율 같은 비누적(Non-cumulative) 지표를 고정 기준치(Static benchmark)와 비교할 때는 Threshold(임계값)를 설정합니다."
+  },
+  {
+    "id": 5,
+    "topic": "Agentic Experiences > Einstein Trust Layer > PII Masking",
+    "q": "Universal Containers is concerned about Personally Identifiable Information (PII) being exposed when using Data Connection and Analytics Creation capabilities to create calculated fields. How does Data Connection and Analytics Creation ensure data security when processing requests through the large language model (LLM)?",
+    "qKeywords": [
+      "Personally Identifiable Information (PII)",
+      "large language model (LLM)"
+    ],
+    "options": {
+      "A": "It encrypts the entire semantic model and sends it to the LLM, decrypting it only after the calculated field suggestion is returned.",
+      "B": "It uses the Einstein Trust Layer to mask PII before sending semantic model schema and metadata to the LLM.",
+      "C": "It automatically rejects any fields identified as potentially containing PII so that they will not be accidentally exposed."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Einstein Trust Layer to mask PII"
+    ],
+    "ko": "Tableau Agent와 AI 계산 필드 생성 기능은 외부 LLM으로 메타데이터를 전송하기 전에 Einstein Trust Layer의 PII 마스킹 기능을 통해 개인식별정보를 가려 보안을 유지합니다."
+  },
+  {
+    "id": 6,
+    "topic": "Visualizations and Dashboards > Single-Click Actions > Salesforce Flow Actions",
+    "q": "A Tableau Next Consultant at Ursa Major Solar is creating a Tableau Next dashboard to monitor at-risk opportunities. The sales manager needs a way for sales reps to initiate follow-up tasks directly from a dashboard widget. This action must trigger an existing Salesforce flow designed for task creation. Which action type should the consultant add to the widget to meet this requirement?",
+    "qKeywords": [
+      "initiate follow-up tasks directly from a dashboard widget",
+      "trigger an existing Salesforce flow"
+    ],
+    "options": {
+      "A": "Configure a Salesforce Flow action.",
+      "B": "Configure a parameter action to trigger the Salesforce flow.",
+      "C": "Configure a Salesforce action on the visualization."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Salesforce Flow action"
+    ],
+    "ko": "대시보드 위젯에서 클릭 한 번으로 기존 Screen Flow나 Autolaunched Flow를 직접 실행하려면 전용 액션 유형인 \"Salesforce Flow action\"을 구성해야 합니다."
+  },
+  {
+    "id": 7,
+    "topic": "Managing Workspaces and Orgs > Deploy Tableau Next Assets > Data Kits",
+    "q": "A Tableau Next Consultant needs to migrate Tableau Next assets and underlying Data 360 semantic models from a sandbox to a production org. Which deployment strategy should the consultant use to deploy all assets together in a single step?",
+    "qKeywords": [
+      "migrate Tableau Next assets and underlying Data 360 semantic models",
+      "deploy all assets together in a single step"
+    ],
+    "options": {
+      "A": "Salesforce CLI",
+      "B": "Change Set",
+      "C": "Data Kit"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Data Kit"
+    ],
+    "ko": "Tableau Next 워크스페이스, 대시보드, 시각화와 그 기반이 되는 Data 360 시맨틱 모델을 한 번에 패키징하여 대상 조직으로 배포하는 표준 메커니즘은 Data Kit입니다."
+  },
+  {
+    "id": 8,
+    "topic": "Managing Workspaces and Orgs > Personal Org > Reuse Production Org Assets",
+    "q": "Universal Containers (UC) is developing a new profitability dashboard within its Tableau Next Personal Org. To ensure the dashboard is accurate, UC needs to incorporate the primary Sales data model object (DMO) which is governed and maintained in the production environment. The company's Tableau Next Consultant needs to bring this specific asset into its Personal Org workspace. Which action must the consultant take to use the production Sales DMO in UC's Personal Org?",
+    "qKeywords": [
+      "Personal Org",
+      "incorporate the primary Sales data model object (DMO)",
+      "production environment"
+    ],
+    "options": {
+      "A": "Use the Add Data function and select the production org as the source location.",
+      "B": "Clone the Sales DMO from the production workspace to the Personal Org.",
+      "C": "Initiate a data kit deployment from the production org to UC's Personal Org."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Add Data function",
+      "production org as the source location"
+    ],
+    "ko": "Personal Org에서는 복제(Clone)나 Data Kit 배포 없이, Add → Data 메뉴에서 소스 위치로 Production Org를 선택해 거버넌스가 유지되는 운영 자산을 읽기 전용 참조 형태로 바로 가져와 쓸 수 있습니다."
+  },
+  {
+    "id": 9,
+    "topic": "Visualizations and Dashboards > Conditional Formatting",
+    "q": "A Tableau Next Consultant has created two conditional formatting rules on a dashboard text widget. Both rules target the same measure and their conditions overlap. How will Tableau Next handle this conflict?",
+    "qKeywords": [
+      "two conditional formatting rules",
+      "conditions overlap"
+    ],
+    "options": {
+      "A": "Both rules are ignored and the default formatting is applied when conditions overlap.",
+      "B": "The overlapping conditions combine formats; if the rules conflict, the most recently created rule is used.",
+      "C": "The first created rule always takes precedence over any subsequently created rules when conditions conflict."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "combine formats",
+      "most recently created rule"
+    ],
+    "ko": "조건부 서식 조건이 겹칠 경우 서식 속성이 서로 충돌하지 않으면 결합(Combine)되고, 같은 속성이 충돌하면 가장 최근에 생성된 규칙(Most recently created rule)이 우선 적용됩니다."
+  },
+  {
+    "id": 10,
+    "topic": "Data Setup > Data Acceleration > Incremental Refresh",
+    "q": "A Tableau Next Consultant is asked to configure incremental refresh for a data source. Which limitation applies?",
+    "qKeywords": [
+      "incremental refresh",
+      "limitation"
+    ],
+    "options": {
+      "A": "Deleted records are not processed.",
+      "B": "Updates are not processed.",
+      "C": "Inserts are not processed."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Deleted records"
+    ],
+    "ko": "증분 새로고침(Incremental Refresh)은 추가(Insert)되거나 수정(Update)된 레코드는 반영하지만, 원본에서 삭제된 레코드(Deleted records)는 캐시에서 제거하지 못하는 한계가 있습니다."
+  },
+  {
+    "id": 11,
+    "topic": "Basic Setup and Admin > Tableau Next Licenses and Permission Sets",
+    "q": "Cloud Kicks requires a group to have access to Tableau Next strictly to ask natural language questions via Tableau Agent and view the resulting insights. The group will not create any dashboards or data models. What is the most appropriate permission set to assign to this group?",
+    "qKeywords": [
+      "strictly to ask natural language questions via Tableau Agent and view the resulting insights",
+      "not create any dashboards or data models"
+    ],
+    "options": {
+      "A": "Tableau Unmetered Admin",
+      "B": "Tableau Unmetered Self Service Consumer",
+      "C": "Tableau Unmetered Platform Analyst"
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Tableau Unmetered Self Service Consumer"
+    ],
+    "ko": "대시보드나 모델을 생성하지 않고 프로덕션 자산을 조회하며 Tableau Agent에게 자연어 질문을 하는 최소 권한(Least Privilege) 페르소나는 Self Service Consumer입니다."
+  },
+  {
+    "id": 12,
+    "topic": "Visualizations and Dashboards > Metric Widgets > Receive Dashboard Filters",
+    "q": "A Tableau Next Consultant has developed a dashboard using a single semantic model. The dashboard includes filters, metrics, and visualizations. The consultant wants to be able to make changes to their filters and selections in their visualizations that update the metrics. They are already able to filter visualizations between each other by clicking into the views and using the filters on the page. What does the consultant need to validate to have the desired functionality?",
+    "qKeywords": [
+      "make changes to their filters and selections in their visualizations that update the metrics"
+    ],
+    "options": {
+      "A": "Receive dashboard filters is turned on for metrics, and the metric definition does not include the dimensions used for filters and visuals.",
+      "B": "Receive dashboard filters is turned off for metrics, and the metric definition includes the dimensions used for filters and visuals.",
+      "C": "Receive dashboard filters is turned on for metrics, and the metric definition includes the dimensions used for filters and visuals."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Receive dashboard filters is turned on",
+      "metric definition includes the dimensions"
+    ],
+    "ko": "메트릭 위젯이 대시보드 필터에 반응하려면 ① 위젯의 \"Receive dashboard filters\" 옵션이 켜져 있어야 하고, ② 해당 필터링 차원이 메트릭 정의(Additional Dimensions)에 포함되어 있어야 합니다."
+  },
+  {
+    "id": 13,
+    "topic": "Agentic Experiences > Business Preferences > Business Terminology",
+    "q": "During agent testing, a Tableau Next Consultant asks, \"Who are the top-performing AEs?\" and the Tableau Agent returns results based on opportunity count, when the business definition of \"top-performing\" is based on annual contract value (ACV). Which configuration change best resolves this issue?",
+    "qKeywords": [
+      "business definition of \"top-performing\" is based on annual contract value (ACV)"
+    ],
+    "options": {
+      "A": "Add a Verified Question that manually maps this query to the correct ACV based result.",
+      "B": "Rename the ACV field to \"Performance\" in the semantic data model.",
+      "C": "Add a Business Preference stating, \"When a user asks about top-performing, calculate it using ACV.\""
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Business Preference"
+    ],
+    "ko": "조직 고유의 용어 해석 기준이나 기본 비즈니스 로직(\"우수 성과자 = ACV 기준\")을 시맨틱 모델에 가르쳐 모든 질의에 일관되게 적용하게 하려면 Business Preferences를 사용합니다."
+  },
+  {
+    "id": 14,
+    "topic": "Data Setup > Semantic Models > DMO Relationships",
+    "q": "A Tableau Next Consultant successfully creates a calculated field using Data Connection and Analytics Creation Subagent involving a Sales data model object (DMO) and Customer DMO. However, when attempting a similar calculation involving a Territory DMO, Data Pro fails. What is the most likely cause?",
+    "qKeywords": [
+      "similar calculation involving a Territory DMO, Data Pro fails"
+    ],
+    "options": {
+      "A": "No predefined relationship exists between the Territory DMO and the other DMOs involved in the calculation.",
+      "B": "The Territory DMO metadata doesn't contain sufficiently detailed field descriptions for Data Connection and Analytics Creation to generate an accurate calculated field.",
+      "C": "Data Connection and Analytics Creation failed because it only supports calculated fields involving a maximum of two DMOs at a time."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "No predefined relationship exists"
+    ],
+    "ko": "Data Pro(시맨틱 모델링 AI)가 여러 DMO에 걸친 계산 필드를 생성하려면 해당 객체들 사이에 사전에 정의된 관계(Predefined relationship)가 반드시 존재해야 합니다."
+  },
+  {
+    "id": 15,
+    "topic": "Agentic Experiences > Tableau Agent > Salesforce Mobile",
+    "q": "Universal Containers wants to allow sales reps to ask natural language questions about their pipeline directly from Salesforce mobile. Which configuration is required?",
+    "qKeywords": [
+      "ask natural language questions about their pipeline directly from Salesforce mobile"
+    ],
+    "options": {
+      "A": "Enable Agentforce for Analytics.",
+      "B": "Create custom Lightning components.",
+      "C": "Deploy Tableau dashboards to mobile."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Agentforce for Analytics"
+    ],
+    "ko": "Salesforce 모바일 앱에서 자연어로 파이프라인 데이터를 질문하고 답변받으려면 대화형 분석 기능인 Agentforce for Analytics(현 Tableau Agent)를 활성화해야 합니다."
+  },
+  {
+    "id": 16,
+    "topic": "Agentic Experiences > Inspector > Proactive Data Alerts",
+    "q": "A Tableau Next Consultant is working with a retail client's supply chain management team. The warehouse managers complain that they waste hours every week manually logging in and refreshing dashboards just to check if critical inventory levels have dropped below their safety stock limits. Which primary feature should the consultant enable to address this issue?",
+    "qKeywords": [
+      "waste hours every week manually logging in and refreshing dashboards just to check if critical inventory levels have dropped below their safety stock limits"
+    ],
+    "options": {
+      "A": "Data quality notification",
+      "B": "Proactive data alerts",
+      "C": "Dashboard subscription"
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Proactive data alerts"
+    ],
+    "ko": "사용자가 대시보드를 수동으로 계속 열어보지 않고, 안전 재고 미만 등 특정 임계치 조건이 충족될 때 자동으로 알림을 받으려면 Inspector의 Proactive data alerts를 활성화합니다."
+  },
+  {
+    "id": 17,
+    "topic": "Visualizations and Dashboards > Org-Wide Custom Color Palettes",
+    "q": "A Tableau Next Consultant needs to ensure that dashboards are branded consistently across all workspaces. Which feature should be used?",
+    "qKeywords": [
+      "dashboards are branded consistently across all workspaces"
+    ],
+    "options": {
+      "A": "Org-wide custom color palettes.",
+      "B": "Dashboard templates only.",
+      "C": "Workspace themes."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Org-wide custom color palettes"
+    ],
+    "ko": "모든 워크스페이스 전반에 걸쳐 기업 브랜드 컬러를 일관되게 유지하고 재사용하려면 조직 전체 사용자 지정 색상 팔레트(Org-wide custom color palettes)를 정의해 사용합니다."
+  },
+  {
+    "id": 18,
+    "topic": "Basic Setup and Admin > Tableau Next Permission Sets > Admin",
+    "q": "A new analyst at Coral Cloud Resorts is responsible for the complete setup of Tableau Next. This includes configuring the platform, managing all users, and overseeing all workspaces and assets. Which permission set must a Tableau Next Consultant assign to the analyst?",
+    "qKeywords": [
+      "complete setup of Tableau Next. This includes configuring the platform, managing all users, and overseeing all workspaces and assets"
+    ],
+    "options": {
+      "A": "Tableau Unmetered Self Service Analyst",
+      "B": "Tableau Unmetered Platform Analyst",
+      "C": "Tableau Unmetered Admin"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Tableau Unmetered Admin"
+    ],
+    "ko": "Tableau Next 활성화, 플랫폼 설정, 사용자 권한 프로비저닝 및 전체 자산 관리를 수행하려면 최고 관리자 권한 세트인 Tableau Unmetered Admin이 필요합니다."
+  },
+  {
+    "id": 19,
+    "topic": "Visualizations and Dashboards > Add Actions to Visualizations > Record ID Mapping",
+    "q": "A Tableau Next Consultant is configuring a Salesforce action in a Tableau Next table visualization that displays Contact records. The goal is to give sales reps the ability to trigger a screen flow that adds selected Contacts to a Campaign. What is a required configuration step for the action to work correctly?",
+    "qKeywords": [
+      "Salesforce action in a Tableau Next table visualization that displays Contact records"
+    ],
+    "options": {
+      "A": "Enable the \"Multi row Selection\" toggle on the table visualization before adding the Salesforce action.",
+      "B": "Create a custom permission set that grants users access to trigger Salesforce actions from Tableau Next visualizations.",
+      "C": "Map the Contact ID field in the visualization to the Salesforce action."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Map the Contact ID field"
+    ],
+    "ko": "시각화 데이터에서 특정 Salesforce 레코드에 대한 액션을 실행하려면 해당 레코드의 고유 식별자인 Contact ID 필드를 액션에 매핑해야 합니다."
+  },
+  {
+    "id": 20,
+    "topic": "Agentic Experiences > Proactive Data Alerts > Creator License",
+    "q": "A Tableau Next Consultant is asked to configure proactive alerts for pipeline metrics. Which license type is required to set alerts?",
+    "qKeywords": [
+      "configure proactive alerts",
+      "license type is required to set alerts"
+    ],
+    "options": {
+      "A": "Creator.",
+      "B": "Consumer.",
+      "C": "Viewer."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Creator"
+    ],
+    "ko": "사전 알림(Proactive Alerts) 조건을 생성하고 구성하는 것은 단순 조회가 아닌 작성/구성(Authoring) 권한에 속하므로 Creator 라이선스가 필요합니다."
+  },
+  {
+    "id": 21,
+    "topic": "Managing Workspaces and Orgs > Deploy Tableau Next Assets",
+    "q": "A Tableau Next Consultant needs to migrate a newly developed Tableau Next semantic model and its associated dashboards from a sandbox to the production environment. The two environments are part of the same Salesforce organization hierarchy. Which deployment method should the consultant use to natively move these assets?",
+    "qKeywords": [
+      "migrate a newly developed Tableau Next semantic model and its associated dashboards from a sandbox to the production environment",
+      "same Salesforce organization hierarchy"
+    ],
+    "options": {
+      "A": "Data 360 Ingestion API",
+      "B": "Tableau Cloud Site Migration Tool",
+      "C": "Inbound and Outbound Change Sets"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Inbound and Outbound Change Sets"
+    ],
+    "ko": "보기 중 동일한 Salesforce 조직 계층(샌드박스 ↔ 프로덕션) 간 메타데이터를 네이티브하게 이동시키는 배포 수단은 Inbound and Outbound Change Sets입니다."
+  },
+  {
+    "id": 22,
+    "topic": "Agentic Experiences > Business Preferences > Response Guidance",
+    "q": "A financial services firm requires its Analytics Agent to consistently provide concise responses and format all currency outputs in Great British Pounds (GBP). Where should a Tableau Next Consultant configure these global formatting and output style rules?",
+    "qKeywords": [
+      "consistently provide concise responses and format all currency outputs in Great British Pounds (GBP)",
+      "global formatting and output style rules"
+    ],
+    "options": {
+      "A": "Einstein Trust Layer",
+      "B": "Business Preferences",
+      "C": "Semantic Model Field Description"
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Business Preferences"
+    ],
+    "ko": "\"항상 간결하게 답변하라\", \"통화는 GBP로 표시하라\" 같은 에이전트 전역 응답 스타일 및 포맷 규칙은 시맨틱 모델의 Business Preferences에 설정합니다."
+  },
+  {
+    "id": 23,
+    "topic": "Agentic Experiences > Business Preferences > Tableau Agent Context",
+    "q": "The client wants AI-generated insights about Gross Margin % in Tableau Next. Where is the best place to define this context for the agent?",
+    "qKeywords": [
+      "AI-generated insights about Gross Margin %",
+      "define this context for the agent"
+    ],
+    "options": {
+      "A": "As a calculated field in the semantic model",
+      "B": "As a scoped dashboard calculated field",
+      "C": "As a Business Preference"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Business Preference"
+    ],
+    "ko": "수식 자체를 만드는 것이 아니라, AI 에이전트가 매출총이익률(Gross Margin %)의 비즈니스 의미나 해석 기준(Context)을 이해하도록 지침을 주는 최적의 위치는 Business Preference입니다."
+  },
+  {
+    "id": 24,
+    "topic": "Visualizations and Dashboards > Marks > Size Encoding",
+    "q": "A Tableau Next Consultant wants to use size encoding to highlight the volume of sales for products on a scatter plot. However, once the consultant builds the chart, they realize that the marks are overlapping and high-volume selling products are obscuring lower volume products. What should the consultant do to improve the visibility of the chart while highlighting differential sales volumes?",
+    "qKeywords": [
+      "size encoding",
+      "scatter plot",
+      "marks are overlapping and high-volume selling products are obscuring lower volume products"
+    ],
+    "options": {
+      "A": "Use a dual axis chart and place the volume of sales on the secondary axis.",
+      "B": "Adjust the minimum and maximum percentage of the cell the mark is allowed to occupy.",
+      "C": "Increase the size of the visualization on the dashboard so that the marks are more separated spatially."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "minimum and maximum percentage of the cell"
+    ],
+    "ko": "상대 크기 인코딩(Relative Size Encoding)에서 마크가 셀 공간을 차지하는 최소/최대 비율(Minimum and Maximum % of cell)을 조정하면 큰 마크가 작은 마크를 가리는 현상을 해결할 수 있습니다."
+  },
+  {
+    "id": 25,
+    "topic": "Basic Setup and Admin > Tableau Next Licenses > Consumer",
+    "q": "Universal Containers wants to ensure its users are able to view, explore, and follow metrics. What is the minimum license level that grants this ability?",
+    "qKeywords": [
+      "view, explore, and follow metrics",
+      "minimum license level"
+    ],
+    "options": {
+      "A": "Tableau Next Unmetered Included App",
+      "B": "Tableau Next Unmetered Consumer",
+      "C": "Tableau Next Unmetered Self-Service Analyst"
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Tableau Next Unmetered Consumer"
+    ],
+    "ko": "메트릭을 조회(View), 탐색(Explore), 팔로우(Follow)할 수 있는 최소 권한 레벨은 Tableau Next Unmetered Consumer입니다. (Included App은 사전 패키징된 앱 전용으로 제한됨)"
+  },
+  {
+    "id": 26,
+    "topic": "Agentic Experiences > Business Preferences",
+    "q": "The client wants AI-generated insights about Gross Margin % in Tableau Next. Where is the best place to define this context for the agent?",
+    "qKeywords": [
+      "AI-generated insights about Gross Margin %",
+      "define this context for the agent"
+    ],
+    "options": {
+      "A": "As a scoped dashboard calculated field",
+      "B": "As a calculated field in the semantic model",
+      "C": "As a Business Preference"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Business Preference"
+    ],
+    "ko": "AI 에이전트에게 특정 KPI(Gross Margin %)에 대한 비즈니스 해석 컨텍스트를 부여할 때는 시맨틱 모델의 Business Preference에 작성하는 것이 모범 사례입니다."
+  },
+  {
+    "id": 27,
+    "topic": "Data Setup > Data 360 > Snowflake > Zero Copy Data Federation",
+    "q": "Cloud Kicks stores historical customer transaction data inside Snowflake. The marketing team wants to track campaign performance in Tableau Next. However, IT compliance strictly prohibits creating duplicate copies of this dataset due to storage costs and security synchronization risks. Which architectural feature should a Tableau Next Consultant implement to meet these requirements?",
+    "qKeywords": [
+      "Snowflake",
+      "strictly prohibits creating duplicate copies"
+    ],
+    "options": {
+      "A": "Establish a Zero Copy Data Federation to map the Snowflake tables as Data Stream Objects (DSOs)",
+      "B": "Create a Mulesoft integration flow that streams the dataset into standard Salesforce custom objects through the REST API.",
+      "C": "Configure a High-Volume Batch Data Transform scheduled to execute a full hourly refresh using an encrypted JDBC connector."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Zero Copy Data Federation"
+    ],
+    "ko": "데이터 복제(Duplicate copies)를 엄격히 금지하면서 Snowflake 데이터를 분석하려면 데이터를 물리적으로 이동하지 않고 연결하는 Zero Copy Data Federation을 구축해야 합니다."
+  },
+  {
+    "id": 28,
+    "topic": "Data Setup > Tableau Semantics > Semantic Data Models",
+    "q": "A Tableau Next Consultant needs to ensure that metrics created in Tableau Next are consistently defined across multiple business units. Which feature supports this requirement?",
+    "qKeywords": [
+      "metrics created in Tableau Next are consistently defined across multiple business units"
+    ],
+    "options": {
+      "A": "Semantic Data Models (SDMs).",
+      "B": "Workspace-level color palettes.",
+      "C": "Dashboard templates."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Semantic Data Models (SDMs)"
+    ],
+    "ko": "여러 사업부(Business units)가 동일한 비즈니스 용어와 지표 계산 로직(Single Source of Truth)을 일관되게 공유하도록 보장하는 계층은 Semantic Data Models(SDMs)입니다."
+  },
+  {
+    "id": 29,
+    "topic": "Agentic Experiences > Tableau Agent > Trend Analysis",
+    "q": "A Tableau Next Consultant is helping a customer improve their Tableau Agent experience for trending questions. Business users frequently ask questions like, \"How has customer satisfaction trended this quarter compared to last?\" but results are inconsistent. What is the most effective enhancement to the semantic model to improve these responses?",
+    "qKeywords": [
+      "trending questions",
+      "How has customer satisfaction trended this quarter compared to last?"
+    ],
+    "options": {
+      "A": "Add a calculated field called \"Quarter over Quarter\" directly to the semantic data model (SDM).",
+      "B": "Ensure time dimensions and metrics descriptions are properly defined.",
+      "C": "Create a new Tableau Agent from scratch with a dedicated time-series subagent."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "time dimensions and metrics descriptions"
+    ],
+    "ko": "Tableau Agent는 기간 대비(QoQ, YoY) 추세 분석을 기본 지원하므로, 별도 계산 필드를 만들 필요 없이 시간 차원(Time dimensions)과 메트릭 설명(Descriptions)을 명확히 정의해 주면 정확도가 크게 향상됩니다."
+  },
+  {
+    "id": 30,
+    "topic": "Managing Workspaces and Orgs > Workspace Sharing > Permission Sets",
+    "q": "A Tableau Next Consultant has shared a workspace with a group of users and granted them Editor access at the workspace level. However, one of the users reports that they are still unable to edit a dashboard within that workspace. What is the most likely reason for this issue?",
+    "qKeywords": [
+      "shared a workspace with a group of users and granted them Editor access",
+      "one of the users reports that they are still unable to edit a dashboard"
+    ],
+    "options": {
+      "A": "Only the Workspace Owner can grant Editor access to dashboards within a workspace, regardless of the role assigned at the workspace level.",
+      "B": "Editor access granted at the workspace level is not inherited by dashboards, visualizations, or semantic models within that workspace.",
+      "C": "The user does not have the required permission set to edit assets in Tableau Next, and sharing cannot override permissions set by the administrator."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "does not have the required permission set",
+      "sharing cannot override permissions"
+    ],
+    "ko": "워크스페이스 공유(Sharing)로 Editor 권한을 주더라도 사용자의 기본 권한 세트(Permission Set)에 편집 권한이 없으면 편집할 수 없습니다. 공유 설정은 관리자 권한 세트를 초월(Override)할 수 없습니다."
+  },
+  {
+    "id": 31,
+    "topic": "Managing Workspaces and Orgs > Asset Sharing > Data Spaces",
+    "q": "Before launching a dashboard in Tableau Next, a Tableau Next Consultant gives the appropriate team View access to the dashboard's workspace. Which other access consideration should the consultant verify before rolling this dashboard out to end users?",
+    "qKeywords": [
+      "View access to the dashboard's workspace",
+      "other access consideration"
+    ],
+    "options": {
+      "A": "The end users have explicitly been granted Edit access on the underlying Data 360 objects within the dashboard's semantic model.",
+      "B": "The end users have at least a Tableau Next Platform or Self Service Analyst permission set.",
+      "C": "The end users have access to the underlying data space containing the dashboard's semantic model."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "access to the underlying data space"
+    ],
+    "ko": "Tableau Next 워크스페이스 공유 권한과 Data 360 데이터 접근 권한은 별개입니다. 사용자가 대시보드 데이터를 보려면 시맨틱 모델이 속한 Data Space(및 객체/필드)에 대한 접근 권한도 반드시 있어야 합니다."
+  },
+  {
+    "id": 32,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Connect REST API",
+    "q": "A Tableau Next Consultant wants to programmatically update the color schema of a Tableau Next visualization. Which tool is most appropriate to meet this requirement?",
+    "qKeywords": [
+      "programmatically update the color schema"
+    ],
+    "options": {
+      "A": "The Semantic Layer DX VS Code Extension",
+      "B": "Salesforce CLI",
+      "C": "The Tableau Next REST Connect API"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Tableau Next REST Connect API"
+    ],
+    "ko": "Tableau Next 시각화의 색상 스키마나 속성을 코드(프로그래밍 방식)로 생성·수정하려면 `/tableau/visualizations` 엔드포인트를 제공하는 Tableau Next REST Connect API를 사용해야 합니다."
+  },
+  {
+    "id": 33,
+    "topic": "Basic Setup and Admin > User Interaction Logging",
+    "q": "Cloud Kicks wants to track and analyze user dashboard interactions with its Tableau Next assets for governance and adoption monitoring. Which capability should a Tableau Next Consultant activate to begin collecting user interaction data?",
+    "qKeywords": [
+      "track and analyze user dashboard interactions",
+      "governance and adoption monitoring"
+    ],
+    "options": {
+      "A": "User Interaction Logging",
+      "B": "Tableau Next Auditing",
+      "C": "Session Tracing Data Model"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "User Interaction Logging"
+    ],
+    "ko": "사용자의 대시보드 조회, 클릭 등 상호작용 이벤트를 수집해 활용도(Adoption)와 거버넌스를 모니터링하려면 User Interaction Logging 기능을 활성화해야 합니다."
+  },
+  {
+    "id": 34,
+    "topic": "Data Setup > Semantic Models > Parameters",
+    "q": "Which statement accurately describes a parameter within a Tableau Next semantic model?",
+    "qKeywords": [
+      "parameter within a Tableau Next semantic model"
+    ],
+    "options": {
+      "A": "It is a dynamic variable users can use to input values that can change a dashboard's calculations or filters.",
+      "B": "It is a static value that defines the relationship between two data model objects (DMOs) within the semantic model.",
+      "C": "It is a security setting that restricts access to the semantic model."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "dynamic variable users can use to input values"
+    ],
+    "ko": "파라미터(Parameter)는 사용자가 직접 값을 입력하거나 선택해 계산 필드, 필터, 기준선 등을 동적으로 변화시킬 수 있게 해주는 동적 변수입니다."
+  },
+  {
+    "id": 35,
+    "topic": "Agentic Experiences > Generative AI > Draft with Einstein",
+    "q": "A Tableau Next Consultant is shadowing a client's business analyst who is building a new profitability dashboard in Tableau Next. The analyst knows exactly the business logic they need for a complex \"Year-over-Year Weighted Margin\" metric, but they are new to the platform and keep getting syntax errors when trying to write the formula. How does generative AI in Tableau Next assist the analyst in this scenario?",
+    "qKeywords": [
+      "keep getting syntax errors when trying to write the formula",
+      "generative AI"
+    ],
+    "options": {
+      "A": "By running a batch transform in the background to pre-calculate the metric",
+      "B": "By allowing the user to describe the calculation in natural language to generate the formula",
+      "C": "By creating a calculation field using the functions that matches and validates the criteria"
+    },
+    "answer": "B",
+    "aKeywords": [
+      "describe the calculation in natural language to generate the formula"
+    ],
+    "ko": "Draft with Einstein 등 생성형 AI 기능을 활용하면 복잡한 수식 문법을 몰라도 원하는 계산 로직을 자연어(Natural Language)로 설명하여 수식을 자동 생성할 수 있습니다."
+  },
+  {
+    "id": 36,
+    "topic": "Agentic Experiences > Inspector Proactive Data Alerts > Metrics",
+    "q": "A Tableau Next Consultant is asked to configure proactive alerts for metrics. Which prerequisite must be met before alerts can be created?",
+    "qKeywords": [
+      "configure proactive alerts for metrics",
+      "prerequisite"
+    ],
+    "options": {
+      "A": "The metric must be followed by the user.",
+      "B": "The metric must be defined in a semantic model.",
+      "C": "The metric must be embedded in a dashboard."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "metric must be defined in a semantic model"
+    ],
+    "ko": "Inspector 사전 알림은 시맨틱 모델을 기반으로 정의된 거버넌스 메트릭을 모니터링하므로, 알림을 생성하려면 먼저 시맨틱 모델에 메트릭이 정의되어 있어야 합니다."
+  },
+  {
+    "id": 37,
+    "topic": "Data Setup > Tableau Semantics > Logical Views",
+    "q": "A Tableau Next Consultant needs to explicitly define an inner join between two data objects to create a new, single abstract table for their semantic model. Which feature should the consultant use?",
+    "qKeywords": [
+      "explicitly define an inner join between two data objects to create a new, single abstract table"
+    ],
+    "options": {
+      "A": "Logical View",
+      "B": "Standard Relationship",
+      "C": "Calculated Insight"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Logical View"
+    ],
+    "ko": "일반 관계(Standard Relationship)는 테이블을 분리된 상태로 유지하지만, 두 객체를 Inner Join 등으로 결합해 하나의 단일 추상 테이블처럼 다루려면 Logical View를 사용합니다."
+  },
+  {
+    "id": 38,
+    "topic": "Data Setup > Data 360 Governance > Row-Level Security",
+    "q": "Cloud Kicks (CK) is designing a unified Customer 360 semantic data model (SDM). CK requires strict row level security (RLS) so that regional sales managers can only query and view accounts within their assigned territories. What is the recommended best practice for enforcing this security requirement in Tableau Next?",
+    "qKeywords": [
+      "strict row level security (RLS)",
+      "recommended best practice"
+    ],
+    "options": {
+      "A": "Apply a dynamic USERNAME() filter directly within the semantic model's settings.",
+      "B": "Apply data access and masking policies at the Data 360/Data Object layer.",
+      "C": "Create a separate, cloned semantic model for every individual regional sales manager."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "data access and masking policies at the Data 360/Data Object layer"
+    ],
+    "ko": "Data 360 DLO/DMO 기반 아키텍처에서는 과거의 USERNAME() 필터 대신, 가장 하위 데이터 계층인 Data 360/Data Object 계층에 접근 및 마스킹 정책(Governance Policies)을 적용하는 것이 모범 사례입니다."
+  },
+  {
+    "id": 39,
+    "topic": "Data Setup > Semantic Model AI Readiness > Connected Model Structure",
+    "q": "How should a Tableau Next Consultant handle unjoined data objects to ensure an agent can confidently interpret the semantic data model and avoid generating invalid responses?",
+    "qKeywords": [
+      "handle unjoined data objects"
+    ],
+    "options": {
+      "A": "Leave them isolated so the agent only queries them when specifically prompted.",
+      "B": "Hide them using a Business Preference.",
+      "C": "Link or remove objects to ensure a single connected cluster."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Link or remove objects",
+      "single connected cluster"
+    ],
+    "ko": "조인되지 않고 고립된 테이블(Island tables)이 있으면 AI 에이전트가 잘못된 추론을 할 수 있으므로, 관계를 연결하거나 불필요한 객체를 제거해 단일 연결 클러스터(Single connected cluster)를 만들어야 합니다."
+  },
+  {
+    "id": 40,
+    "topic": "Basic Setup and Admin > Tableau Next Sales Insights > Packaged Analytics",
+    "q": "An Agentforce Sales customer approaches a Tableau Next Consultant asking for analytics on pipeline health and rep performance. They have no existing analytics investment, want minimal setup time, and have no plans to build custom dashboards. What should the consultant recommend to meet this requirement?",
+    "qKeywords": [
+      "pipeline health and rep performance",
+      "no existing analytics investment, want minimal setup time, and have no plans to build custom dashboards"
+    ],
+    "options": {
+      "A": "The Tableau Next Sales Insights app",
+      "B": "Custom Lightning web component with required analytics",
+      "C": "Full standalone Tableau Next Creator licenses"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Tableau Next Sales Insights app"
+    ],
+    "ko": "커스텀 대시보드 구축 없이 최소한의 설정 시간으로 파이프라인 건전성과 영업사원 실적을 바로 분석하려면 사전 구성된 패키지 앱인 Tableau Next Sales Insights app을 도입하는 것이 최적입니다."
+  },
+  {
+    "id": 41,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack > Slack Canvas",
+    "q": "A team at Universal Containers collaborates frequently in Slack. The goal is to share a Tableau Next metric within a Slack canvas, ensuring it appears as a rich preview where the data regularly refreshes for each team member. All team members have appropriately assigned licenses. Which procedure should a Tableau Next Consultant instruct a user to follow to achieve this?",
+    "qKeywords": [
+      "share a Tableau Next metric within a Slack canvas, ensuring it appears as a rich preview where the data regularly refreshes"
+    ],
+    "options": {
+      "A": "Use the 'Share' button from Tableau Next to send a message directly to the Slack canvas.",
+      "B": "Paste a link to the metric into the Slack canvas and select 'Card' from the 'Paste As' menu.",
+      "C": "Take a snapshot image of the metric and upload it to the Slack canvas."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Paste a link",
+      "select 'Card' from the 'Paste As' menu"
+    ],
+    "ko": "Slack Canvas에서 데이터가 주기적으로 새로고침되는 라이브 카드 형태로 메트릭을 임베드하려면 메트릭 URL을 붙여넣은 뒤 \"Paste As\" 메뉴에서 \"Card\"를 선택해야 합니다."
+  },
+  {
+    "id": 42,
+    "topic": "Agentic Experiences > Tableau Agent > Proactive Data Alerts > Creator Permissions",
+    "q": "A Tableau Next Consultant receives a request from a business user to help troubleshoot an issue with setting data alerts using Tableau Agent. The consultant verifies that the business user has been granted a Tableau Next Consumer license and is accessing Tableau Agent from a page with Tableau Next on it. Which reason explains why the business user is unable to set the alert?",
+    "qKeywords": [
+      "setting data alerts using Tableau Agent",
+      "Tableau Next Consumer license"
+    ],
+    "options": {
+      "A": "They do not have access to the metric specified.",
+      "B": "A fallback semantic model has not been set for Tableau Agent",
+      "C": "Only Tableau Next Creators can set data alerts."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Tableau Next Creators can set data alerts"
+    ],
+    "ko": "Consumer 라이선스 사용자는 대시보드와 메트릭을 조회할 수만 있으며, 사전 데이터 알림(Data Alerts)을 생성·설정하는 권한은 오직 Tableau Next Creator에게만 부여됩니다."
+  },
+  {
+    "id": 43,
+    "topic": "Agentic Experiences > Tableau Agent > Agent Scoping",
+    "q": "During a Tableau Next implementation, a Tableau Next Consultant is explaining to the admin team when Agent Scoping for Tableau Agent actually takes effect. When is Agent Scoping used?",
+    "qKeywords": [
+      "Agent Scoping",
+      "When is Agent Scoping used"
+    ],
+    "options": {
+      "A": "When a user asks Tableau Agent a question with no clear context from a page that doesn't contain Tableau Next assets",
+      "B": "Every time a user asks Tableau Agent a question, regardless of which page they are on",
+      "C": "Only when a user asks Tableau Agent a question from a metric details page with more than one semantic model attached"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "with no clear context from a page that doesn't contain Tableau Next assets"
+    ],
+    "ko": "Agent Scoping은 Slack이나 일반 페이지처럼 현재 화면에 특정 대시보드·메트릭 컨텍스트가 없는(Contextless) 상황에서 에이전트가 검색할 기본(Fallback) 시맨틱 모델 목록을 지정할 때 작동합니다."
+  },
+  {
+    "id": 44,
+    "topic": "Agentic Experiences > Tableau Agent > Conversational Calculated Fields",
+    "q": "What is a prerequisite for using generative AI to create calculated fields using multi-turn, natural language?",
+    "qKeywords": [
+      "prerequisite",
+      "multi-turn, natural language"
+    ],
+    "options": {
+      "A": "Using the Draft with Einstein feature in Tableau Semantics",
+      "B": "Activating Agent Optimization via Setup",
+      "C": "An active Tableau Agent with the Data Connection and Analytics Creation Subagent"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "active Tableau Agent with the Data Connection and Analytics Creation Subagent"
+    ],
+    "ko": "단발성 수식 생성(Draft with Einstein)을 넘어 에이전트와 대화를 주고받으며(Multi-turn) 계산 필드를 다듬고 생성하려면 Data Connection and Analytics Creation Subagent가 포함된 활성 Tableau Agent가 필수입니다."
+  },
+  {
+    "id": 45,
+    "topic": "Visualizations and Dashboards > Parameters > Calculated Fields > Color Encoding",
+    "q": "A Tableau Next Consultant wants to use color to identify products in a table that have an average discount above a user set threshold in a visualization. The consultant creates a parameter on the dashboard for the user to specify the value. Which approach should the consultant take to have the table highlight respond to the value set in the parameter?",
+    "qKeywords": [
+      "use color to identify products in a table that have an average discount above a user set threshold",
+      "parameter"
+    ],
+    "options": {
+      "A": "Create a calculated field that returns True if the average discount is greater than the parameter, place that calculated field on the Colors Mark, and set the color to the desired value.",
+      "B": "Add the visualization to the dashboard, and then use the Formatting panel to apply conditional formatting to change the background color of the text in the table when the average discount is greater than the parameter value.",
+      "C": "Create a calculated field that returns True if the average discount is greater than the parameter, and then create two visualizations for the true and false products that have different colored backgrounds depending on whether the calculated field is True or False."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "calculated field that returns True",
+      "place that calculated field on the Colors Mark"
+    ],
+    "ko": "사용자 입력 파라미터에 따라 테이블 시각화의 색상을 동적으로 바꾸는 표준 패턴은 [파라미터 생성 → 조건을 판별하는 Boolean 계산 필드 생성 → Marks의 Color에 배치]입니다."
+  },
+  {
+    "id": 46,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack",
+    "q": "A Tableau Next Consultant has completed all the required Salesforce setup steps for Agentforce for Analytics in Slack. However, when the consultant tests it in Slack, they're not seeing the Agentforce icon on a Tableau Next metric card. The consultant confirms that the agent is built from the Analytics and Visualization template and uses the Data Analysis subagent. What is an additional criteria that must be met for the icon to appear?",
+    "qKeywords": [
+      "not seeing the Agentforce icon on a Tableau Next metric card",
+      "additional criteria"
+    ],
+    "options": {
+      "A": "The metric or dashboard must be shared from a Personal Org in Tableau Next.",
+      "B": "The Analytics and Visualization Agent must be installed in Slack and enabled in the workspace.",
+      "C": "Only a Tableau Next Administrator can trigger the Agentforce icon on behalf of other users."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Analytics and Visualization Agent must be installed in Slack and enabled in the workspace"
+    ],
+    "ko": "Salesforce 내부에서 에이전트를 생성했더라도, 실제 Slack 메트릭 카드에 Agentforce 아이콘이 나타나려면 해당 에이전트 앱이 Slack 워크스페이스에 설치(Installed)되고 활성화(Enabled)되어 있어야 합니다."
+  },
+  {
+    "id": 47,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack > Shared Previews",
+    "q": "A Tableau Next Consultant shares a metric in Slack that contains sensitive data governed by Data 360 policies. A user who does not have a Tableau Next license views the shared message in Slack and can see the metric image. The consultant is concerned there's a problem with the data security setup. Which statement correctly describes this behavior?",
+    "qKeywords": [
+      "shares a metric in Slack that contains sensitive data",
+      "user who does not have a Tableau Next license views the shared message in Slack and can see the metric image"
+    ],
+    "options": {
+      "A": "The shared metric is fully interactive for all Slack users regardless of their Tableau Next license, as data governance policies are only enforced within the Tableau Next environment.",
+      "B": "The image is not visible to users without a Tableau Next license, as Tableau Next permissions are enforced at the point of viewing the shared message in Slack.",
+      "C": "The sender's permissions and governance policies at the time of sharing is respected. Anyone who can view the message can see the static image."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "sender's permissions and governance policies at the time of sharing is respected",
+      "static image"
+    ],
+    "ko": "일반 Slack 메시지로 공유된 미리보기는 공유 시점 발신자(Sender)의 권한으로 생성된 정적 스냅샷 이미지(Static image)이므로 해당 Slack 메시지를 볼 수 있는 사람이라면 누구나 이미지를 볼 수 있습니다. (반면 Slack Canvas Card는 조회자별 권한 검증)"
+  },
+  {
+    "id": 48,
+    "topic": "Agentic Experiences > Generative AI > Semantic Models",
+    "q": "Cloud Kicks (CK) wants to scale out its semantic data tier but has limited Tableau Next Consultant resources. CK wants to identify tasks where Tableau Agent's generative AI capabilities can directly accelerate the delivery of Tableau Next components. Which task can Tableau Agent directly perform within the semantic data model configuration canvas?",
+    "qKeywords": [
+      "Tableau Agent's generative AI capabilities",
+      "directly perform within the semantic data model configuration canvas"
+    ],
+    "options": {
+      "A": "Drafting complex formulas and individual field level business descriptions",
+      "B": "Creating identity resolution rules and data model object mappings",
+      "C": "Building dashboards and visualizations"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Drafting complex formulas and individual field level business descriptions"
+    ],
+    "ko": "시맨틱 데이터 모델 캔버스 내에서 생성형 AI는 자연어를 통한 복잡한 계산 필드 수식 초안 작성(Drafting formulas)과 개별 필드의 비즈니스 설명(Field descriptions) 자동 생성을 직접 수행합니다."
+  },
+  {
+    "id": 49,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Semantics Connector",
+    "q": "Cloud Kicks has built a highly curated semantic data model (SDM) in Tableau Next containing all of its business rules, metric definitions, and generative AI field descriptions. However, another team of analysts want to use this exact same business logic to build custom visualizations in Tableau Cloud. What should the Tableau Next Consultant recommend to this team?",
+    "qKeywords": [
+      "semantic data model (SDM) in Tableau Next",
+      "another team of analysts want to use this exact same business logic to build custom visualizations in Tableau Cloud"
+    ],
+    "options": {
+      "A": "Connect to the SDM directly from Tableau Cloud using the Tableau Semantics native connector.",
+      "B": "They can connect to the Data 360 objects directly and rejoin them in the data model.",
+      "C": "Export the semantic model as a data kit and deploy it to their Tableau Cloud instance."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Connect to the SDM directly from Tableau Cloud using the Tableau Semantics native connector"
+    ],
+    "ko": "Tableau Cloud나 Tableau Desktop에서는 조인을 다시 만들거나 Data Kit으로 내보낼 필요 없이, 네이티브 \"Tableau Semantics 커넥터\"를 통해 Tableau Next의 SDM에 직접 연결해 동일한 비즈니스 로직을 재사용할 수 있습니다."
+  },
+  {
+    "id": 50,
+    "topic": "Managing Workspaces and Orgs > Analytics Groups",
+    "q": "A Tableau Next Consultant is looking to share a newly created workspace with a group of 50 end users and wants to avoid having to add users individually. Which feature should the consultant use to solve for this?",
+    "qKeywords": [
+      "share a newly created workspace with a group of 50 end users",
+      "avoid having to add users individually"
+    ],
+    "options": {
+      "A": "Custom Permission Sets",
+      "B": "Shared Data Spaces",
+      "C": "Analytics Groups"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Analytics Groups"
+    ],
+    "ko": "다수의 사용자(예: 50명)를 일일이 추가하지 않고 하나의 관리 단위로 묶어 워크스페이스나 분석 자산을 한 번에 공유하려면 Analytics Groups를 사용합니다."
+  },
+  {
+    "id": 51,
+    "topic": "Data Setup > Semantic Model AI Optimization > Optimize Model",
+    "q": "A Tableau Next Consultant has created a new semantic model and wants to identify potential metadata gaps that might confuse the Analytics Agent. Which tool provides an automated \"Readiness Score\" and actionable suggestions to improve the model's clarity for the AI?",
+    "qKeywords": [
+      "automated \"Readiness Score\" and actionable suggestions"
+    ],
+    "options": {
+      "A": "Optimize Model",
+      "B": "Q & A Calibration",
+      "C": "Business Preferences"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Optimize Model"
+    ],
+    "ko": "시맨틱 모델 빌더에서 모델의 AI 준비도(Readiness Score/Strength)를 자동 진단하고 메타데이터 보완을 위한 실행 가능한 권장 사항을 제시하는 도구는 Optimize Model입니다."
+  },
+  {
+    "id": 52,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Next Positioning",
+    "q": "Cloud Kicks (CK) uses CRM Analytics (CRMA) for operational embedded reporting within its Agentforce Sales console and Tableau Cloud for historical deep-dive executive dashboards. CK is now evaluating the addition of Tableau Next to this multi-platform ecosystem. Which statement accurately describes the distinct positioning benefit of adding Tableau Next?",
+    "qKeywords": [
+      "addition of Tableau Next to this multi-platform ecosystem",
+      "distinct positioning benefit"
+    ],
+    "options": {
+      "A": "Tableau Next replaces the need for CRMA and Tableau Cloud.",
+      "B": "Tableau Next acts as an extraction tool designed to convert Tableau Cloud Published Data Sources (PDSs) into data model objects (DMOs).",
+      "C": "Tableau Next adds an actionable conversational intelligence to CK's existing analytics stack."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "actionable conversational intelligence"
+    ],
+    "ko": "Tableau Next는 기존 CRMA나 Tableau Cloud를 강제로 대체하는 도구가 아니라, 거버넌스 시맨틱 계층과 Agentforce AI를 결합해 실행 가능한 대화형 인텔리전스(Actionable conversational intelligence)를 더해주는 플랫폼입니다."
+  },
+  {
+    "id": 53,
+    "topic": "Managing Workspaces and Orgs > Sandbox Development > Data Kits",
+    "q": "A Tableau Next Consultant needs to migrate dashboards from a sandbox org to production. Which deployment mechanism should be used?",
+    "qKeywords": [
+      "migrate dashboards from a sandbox org to production"
+    ],
+    "options": {
+      "A": "Data kits.",
+      "B": "CSV export/import.",
+      "C": "Manual recreation."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Data kits"
+    ],
+    "ko": "샌드박스에서 개발한 대시보드와 시맨틱 모델 등의 분석 자산을 프로덕션 조직으로 안전하게 마이그레이션하는 공식 배포 메커니즘은 Data kits입니다."
+  },
+  {
+    "id": 54,
+    "topic": "Agentic Experiences > Tableau Agent > Analytics and Visualization Template",
+    "q": "A Tableau Next Consultant wants to implement a Tableau Agent within Tableau Next to provide conversational insights and automated chart summaries for its sales operations managers. The deployment strategy requires using a preconfigured platform framework to accelerate the setup. How should the consultant deploy this specific conversational analytics capability?",
+    "qKeywords": [
+      "implement a Tableau Agent",
+      "using a preconfigured platform framework"
+    ],
+    "options": {
+      "A": "Use the Einstein Discovery Prediction template.",
+      "B": "Use a template from Tableau Next Marketplace.",
+      "C": "Use the Analytics and Visualization template."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Analytics and Visualization template"
+    ],
+    "ko": "대화형 인사이트와 자동 차트 요약을 제공하는 Tableau Agent를 빠르게 구축하려면 Agentforce Builder에서 사전 구성된 \"Analytics and Visualization template\"을 사용해야 합니다."
+  },
+  {
+    "id": 55,
+    "topic": "Agentic Experiences > Conversational Analytics > Supported Questions",
+    "q": "A Tableau Next Consultant is advising a customer on when to use Tableau Agent versus building a traditional Tableau Next dashboard. Which scenario is the best fit for Tableau Agent?",
+    "qKeywords": [
+      "when to use Tableau Agent versus building a traditional Tableau Next dashboard",
+      "best fit for Tableau Agent"
+    ],
+    "options": {
+      "A": "An analyst who requests to build a data science workflow",
+      "B": "A chief financial officer (CFO) who asks for a fixed, one paged, monthly close report to share with the board",
+      "C": "A sales manager asking, \"What are my top accounts by Annual Contract Value (ACV) this quarter?\""
+    },
+    "answer": "C",
+    "aKeywords": [
+      "What are my top accounts by Annual Contract Value (ACV) this quarter?"
+    ],
+    "ko": "고정된 정기 보고서는 전통적인 대시보드가 적합하며, Tableau Agent는 사용자가 자연어로 즉석에서 질문(예: Top-N, 집계, 비교)하고 시각적 답변을 얻는 탐색적 대화형 분석에 최적화되어 있습니다."
+  },
+  {
+    "id": 56,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Next MCP Server",
+    "q": "Universal Containers connected an external Model Context Protocol (MCP)-compliant AI client to the Tableau Next MCP server so analysts can query their data from that client. During rollout, an analyst asks the Tableau Next Consultant how data access is determined when they query through the external client instead of signing in to Tableau Next directly. Which statement best describes how the integration governs what each analyst can access?",
+    "qKeywords": [
+      "external Model Context Protocol (MCP)-compliant AI client to the Tableau Next MCP server",
+      "how data access is determined"
+    ],
+    "options": {
+      "A": "Access is set by the permissions configured on the MCP connector during integration setup.",
+      "B": "Each analyst queries under their own authenticated identity.",
+      "C": "The data is retrieved into the external AI client, which then applies its own access controls."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "under their own authenticated identity"
+    ],
+    "ko": "Tableau Next MCP 서버 세션은 OAuth로 인증된 개별 사용자 본인의 자격 증명(Authenticated identity) 하에 실행되므로, 사용자의 프로필·권한 세트·RLS 규칙이 그대로 적용됩니다."
+  },
+  {
+    "id": 57,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Published Data Sources",
+    "q": "A Tableau Next Consultant has developed a semantic model and downstream assets using the Published Data Source (PDS) connector from Tableau Cloud. Their test end user has the correct permissions and access to the workspace, semantic model, and assets, but is unable to see anything when they open the assets in Tableau Next. What is a potential reason for the lack of visibility?",
+    "qKeywords": [
+      "Published Data Source (PDS) connector from Tableau Cloud",
+      "unable to see anything when they open the assets"
+    ],
+    "options": {
+      "A": "The end user does not have access to the PDS within Tableau Cloud.",
+      "B": "The end user does not have access to the underlying data lake object (DLO) in Data 360.",
+      "C": "The end user does not have a Tableau Next license."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "does not have access to the PDS within Tableau Cloud"
+    ],
+    "ko": "Tableau Cloud의 Published Data Source(PDS)에 직접 연결된 모델은 쿼리와 행 수준 보안이 PDS에서 상속되므로, 사용자가 Tableau Cloud 내의 원본 PDS 접근 권한이 없으면 데이터가 보이지 않습니다."
+  },
+  {
+    "id": 58,
+    "topic": "Visualizations and Dashboards > Insights > Exploratory Analysis",
+    "q": "A business analyst wants to quickly explore relationships between variables in Tableau Next without building a full dashboard. Which feature should they use?",
+    "qKeywords": [
+      "quickly explore relationships between variables in Tableau Next without building a full dashboard"
+    ],
+    "options": {
+      "A": "Insights tab.",
+      "B": "Dashboard templates.",
+      "C": "Data kits."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Insights tab"
+    ],
+    "ko": "전체 대시보드를 처음부터 구축하는 부담 없이 변수 간의 관계와 데이터 패턴을 빠르게 탐색하고 조사할 때는 Insights tab을 사용합니다."
+  },
+  {
+    "id": 59,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Embedding SDK > Multi-Component Mode",
+    "q": "During a discovery call, a client tells their Tableau Next Consultant that they love the idea of embedding the Analytics and Visualization Agent into an external portal, but that they have three dashboards on the same page: Sales Performance, Risk Exposure, and Regional Revenue. What is true about the agent's capabilities in this scenario?",
+    "qKeywords": [
+      "embedding the Analytics and Visualization Agent into an external portal, but that they have three dashboards on the same page"
+    ],
+    "options": {
+      "A": "The agent can only focus on one dashboard at a time; users need to manually switch which dashboard the agent is connected to depending on what they want to ask.",
+      "B": "The agent can be configured to support Multi-Component mode where it automatically becomes aware of all dashboards displayed on the page.",
+      "C": "The agent can handle multiple dashboards, but only if all of them are built from the same semantic model; otherwise, it treats each dashboard independently."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Multi-Component mode",
+      "automatically becomes aware of all dashboards displayed on the page"
+    ],
+    "ko": "Tableau Next Embedding SDK의 AnalyticsAgent는 `contextConfig` 속성을 생략할 경우 Multi-Component 모드로 동작하여, 같은 페이지에 임베드된 모든 대시보드와 메트릭 컨텍스트를 자동으로 인식합니다."
+  },
+  {
+    "id": 60,
+    "topic": "Managing Workspaces and Orgs > Personal Org > Self-Service Analyst",
+    "q": "A data analyst at Cloud Kicks has been tasked with creating and sharing Tableau Next assets, including workspaces and dashboards. The user also needs to manage a Personal Org. They have been assigned a Tableau Next Creator license. Which permission set should a Tableau Next Consultant assign to this user to fulfill these requirements?",
+    "qKeywords": [
+      "creating and sharing Tableau Next assets, including workspaces and dashboards",
+      "also needs to manage a Personal Org"
+    ],
+    "options": {
+      "A": "Tableau Next Platform Analyst",
+      "B": "Tableau Next Business User",
+      "C": "Tableau Next Self-Service Analyst"
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Tableau Next Self-Service Analyst"
+    ],
+    "ko": "Creator 라이선스를 기반으로 Personal Org를 소유·관리하면서 셀프서비스 방식으로 워크스페이스와 대시보드를 생성 및 공유하는 페르소나는 Tableau Next Self-Service Analyst입니다."
+  },
+  {
+    "id": 61,
+    "topic": "Data Setup > Snowflake Integration > Tableau Semantics",
+    "q": "A Tableau Next Consultant wants to enable conversational analytics for marketing data stored in Snowflake. What is required?",
+    "qKeywords": [
+      "enable conversational analytics for marketing data stored in Snowflake"
+    ],
+    "options": {
+      "A": "Connect Snowflake to Data 360 and build a semantic model.",
+      "B": "Export Snowflake data to CSV and upload.",
+      "C": "Build dashboards directly in Snowflake."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Connect Snowflake to Data 360 and build a semantic model"
+    ],
+    "ko": "Tableau Agent의 대화형 분석은 AI 준비가 완료된 시맨틱 모델 위에서 작동하므로, 먼저 Snowflake를 Data 360에 연결한 뒤 시맨틱 모델을 구축해야 합니다."
+  },
+  {
+    "id": 62,
+    "topic": "Agentic Experiences > Tableau Agent > Sources > Response Transparency",
+    "q": "A Tableau Next Consultant is demonstrating how Tableau Agent provides transparency for its responses. A user asks Tableau Agent a question and receives a response with a visualization. The user now needs to examine how the agent arrived at the response. Which action must the user take in Tableau Agent to see this information?",
+    "qKeywords": [
+      "Tableau Agent provides transparency for its responses",
+      "examine how the agent arrived at the response"
+    ],
+    "options": {
+      "A": "Select 'Sources' to review the analysis details.",
+      "B": "Select 'Details' to inspect the visualization properties.",
+      "C": "Select 'Recalculate' to review the query logs."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Sources"
+    ],
+    "ko": "Tableau Agent가 답변과 시각화를 생성할 때 어떤 데이터 소스와 메트릭, 추론 과정을 거쳤는지 투명하게 검증하려면 답변 하단의 \"Sources\"를 선택합니다."
+  },
+  {
+    "id": 63,
+    "topic": "Agentic Experiences > Tableau Agent > Agent Scoping",
+    "q": "A Tableau Next Consultant is asked to configure agent scoping. What is the purpose?",
+    "qKeywords": [
+      "agent scoping",
+      "purpose"
+    ],
+    "options": {
+      "A": "To route questions to the correct semantic model in contextless scenarios.",
+      "B": "To enforce RLS.",
+      "C": "To define dashboard templates."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "route questions to the correct semantic model in contextless scenarios"
+    ],
+    "ko": "Agent Scoping의 목적은 대시보드나 메트릭 화면 밖(컨텍스트가 없는 상태, 예: Slack)에서 질문이 들어올 때 에이전트가 탐색할 적절한 대체(Fallback) 시맨틱 모델로 질문을 라우팅하는 것입니다."
+  },
+  {
+    "id": 64,
+    "topic": "Managing Workspaces and Orgs > Deploy Tableau Next Assets",
+    "q": "A Tableau Next Consultant needs to migrate a newly developed Tableau Next semantic model and its associated dashboards from a sandbox to the production environment. The two environments are part of the same Salesforce organization hierarchy. Which deployment method should the consultant use to natively move these assets?",
+    "qKeywords": [
+      "migrate a newly developed Tableau Next semantic model and its associated dashboards from a sandbox to the production environment",
+      "same Salesforce organization hierarchy"
+    ],
+    "options": {
+      "A": "Inbound and Outbound Change Sets",
+      "B": "Data 360 Ingestion API",
+      "C": "Tableau Cloud Site Migration Tool"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Inbound and Outbound Change Sets"
+    ],
+    "ko": "동일한 Salesforce 조직 계층(샌드박스 → 프로덕션) 내에서 메타데이터 API 기반으로 분석 자산을 네이티브 배포할 때는 Inbound and Outbound Change Sets를 사용합니다."
+  },
+  {
+    "id": 65,
+    "topic": "Data Setup > Semantic Model AI Readiness > Field Metadata",
+    "q": "A Tableau Next Consultant is adding a field description to a new calculated field. What are characteristics of a good field description?",
+    "qKeywords": [
+      "field description",
+      "characteristics of a good field description"
+    ],
+    "options": {
+      "A": "It's detailed, extensive, and describes the calculation.",
+      "B": "It's simple, short, and contains standard formatting.",
+      "C": "It's clear, concise, and contextual to the business itself."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "clear, concise, and contextual to the business itself"
+    ],
+    "ko": "AI 에이전트가 필드의 용도를 정확히 파악하려면 기술적인 수식 나열이나 지나치게 긴 설명 대신, 명확하고 간결하며 비즈니스 맥락(Contextual to the business)이 담긴 설명을 작성해야 합니다."
+  },
+  {
+    "id": 66,
+    "topic": "Data Setup > Streaming Data Ingestion > Data Stream Objects",
+    "q": "A Tableau Next Consultant is asked to configure streaming data ingestion. Where is the output written?",
+    "qKeywords": [
+      "streaming data ingestion",
+      "Where is the output written"
+    ],
+    "options": {
+      "A": "Data Stream Object (DSO).",
+      "B": "Data Lake Object (DLO).",
+      "C": "Semantic Model (SDM)."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Data Stream Object (DSO)"
+    ],
+    "ko": "실시간 스트리밍 데이터 수집(Streaming data ingestion) 파이프라인을 통해 유입되는 데이터의 출력 대상은 Data Stream Object(DSO)입니다."
+  },
+  {
+    "id": 67,
+    "topic": "Data Setup > Tableau Semantics > Semantic Models",
+    "q": "A Tableau Next Consultant is asked to configure semantic models for sales and service data. What is the benefit of semantic models?",
+    "qKeywords": [
+      "semantic models",
+      "benefit of semantic models"
+    ],
+    "options": {
+      "A": "Unified definitions across dashboards and metrics.",
+      "B": "Faster dashboard rendering only.",
+      "C": "Automatic RLS enforcement without configuration."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Unified definitions across dashboards and metrics"
+    ],
+    "ko": "시맨틱 모델의 핵심 이점은 영업·서비스 등 여러 부서의 대시보드, 메트릭, AI 에이전트가 모두 동일한 비즈니스 정의와 계산 로직(Unified definitions)을 공유하게 하는 것입니다."
+  },
+  {
+    "id": 68,
+    "topic": "Data Setup > Semantic Models > Row-Level Security",
+    "q": "A Tableau Next Consultant is asked to configure row-level security (RLS) for sensitive HR data. Where should this be defined?",
+    "qKeywords": [
+      "row-level security (RLS) for sensitive HR data",
+      "Where should this be defined"
+    ],
+    "options": {
+      "A": "In the semantic model.",
+      "B": "In the dashboard filters.",
+      "C": "In the visualization properties."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "semantic model"
+    ],
+    "ko": "대시보드 필터나 시각화 속성은 단순 화면 표시 제어일 뿐 보안이 아니므로, 민감한 인사(HR) 데이터의 행 수준 보안(RLS)은 하위 모든 분석 경험에 일괄 적용되도록 시맨틱 모델 계층에 정의해야 합니다."
+  },
+  {
+    "id": 69,
+    "topic": "Visualizations and Dashboards > Dashboard Sharing > Copy Link",
+    "q": "A Tableau Next Consultant has applied several filters to a dashboard and wants to share the link with a colleague so they see the exact same filtered view. However, the colleague reports that upon opening the link, the dashboard opens without any filters applied. What is the most likely cause of this behavior?",
+    "qKeywords": [
+      "applied several filters to a dashboard and wants to share the link",
+      "dashboard opens without any filters applied"
+    ],
+    "options": {
+      "A": "The filters applied to a dashboard cannot be shared via a link in Tableau Next, as only the default view is supported.",
+      "B": "The consultant copied the link using a Copy Link, which shares the dashboard without any filters or modifications applied.",
+      "C": "The colleague does not have the required permission set to view filtered dashboards shared via a link in Tableau Next."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Copy Link, which shares the dashboard without any filters or modifications applied"
+    ],
+    "ko": "일반적인 대시보드 자산 링크 복사(Copy Link)는 사용자가 임시로 적용한 필터 상태가 아닌 대시보드의 기본(Default) 상태 URL을 공유하기 때문에 필터가 풀린 상태로 열리게 됩니다."
+  },
+  {
+    "id": 70,
+    "topic": "Data Setup > Data 360 > Batch Data Transforms > Data Lake Objects",
+    "q": "A Tableau Next Consultant is asked to configure batch data transforms. Where is the output written?",
+    "qKeywords": [
+      "batch data transforms",
+      "Where is the output written"
+    ],
+    "options": {
+      "A": "Data Lake Object (DLO).",
+      "B": "Data Stream Object (DSO).",
+      "C": "Semantic Model (SDM)."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Data Lake Object (DLO)"
+    ],
+    "ko": "Data 360의 Batch Data Transform은 데이터를 가공·집계한 최종 결과를 출력 노드(Output node)를 통해 새로운 또는 기존의 Data Lake Object(DLO)에 저장합니다."
+  },
+  {
+    "id": 71,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Slack Integration",
+    "q": "Sales managers at Universal Containers (UC) want to receive proactive data alerts for their Tableau Next metrics directly within their Slack channels. UC has already enabled the Proactive Alert setting and Agentforce for Analytics in the Salesforce org. Which additional prerequisite must be met for users to receive these alerts in Slack?",
+    "qKeywords": [
+      "receive proactive data alerts for their Tableau Next metrics directly within their Slack channels",
+      "additional prerequisite"
+    ],
+    "options": {
+      "A": "Assign the 'Slack User' permission set to all sales managers.",
+      "B": "Enable Collaboration with Slack and Tableau Next in Setup.",
+      "C": "Create a new agent in Agentforce Builder specifically for Slack."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Collaboration with Slack and Tableau Next"
+    ],
+    "ko": "사전 알림과 Agentforce를 켰더라도 Slack 채널로 알림이 전달되려면 Salesforce 설정(Tableau Next Administration)에서 \"Collaboration with Slack and Tableau Next\"가 활성화되어 있어야 합니다."
+  },
+  {
+    "id": 72,
+    "topic": "Visualizations and Dashboards > Embedded Tableau Next Metrics > Record Value Filters",
+    "q": "A Tableau Next Consultant identifies an issue with the default filtering on a metric embedded on an Opportunity record page. The metric is showing data aggregated for the parent account of the Opportunity, but it should be filtered to the Opportunity level. The consultant has verified that the relevant dimensions are added to the metric definition. Which change should the consultant make to the metric?",
+    "qKeywords": [
+      "metric embedded on an Opportunity record page",
+      "showing data aggregated for the parent account of the Opportunity, but it should be filtered to the Opportunity level"
+    ],
+    "options": {
+      "A": "Add a filter for Opportunity ID from the semantic model equal to Opportunity ID from the record, and save.",
+      "B": "Remove the filter that matches the parent Account ID to the Account ID in the semantic model, then add a filter for Opportunity ID from the semantic model equal to Opportunity ID from the record, and save.",
+      "C": "Remove the filter that matches the parent Account ID to the Account ID in the semantic model, then add a filter for Opportunity ID from the semantic model equal to Account ID from the record, and save."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Remove the filter that matches the parent Account ID",
+      "add a filter for Opportunity ID from the semantic model equal to Opportunity ID from the record"
+    ],
+    "ko": "기존의 상위 Account ID 기준 필터를 제거하지 않으면 필터가 충돌하므로, 먼저 Account ID 매핑 필터를 삭제한 뒤 시맨틱 모델의 Opportunity ID와 현재 레코드의 Opportunity ID를 일치시키는 필터를 추가해야 합니다."
+  },
+  {
+    "id": 73,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack > Conversations Tab",
+    "q": "Cloud Kicks (CK) has created a semantic model and associated metrics to help improve the conversion rate for marketing driven leads. Sales and marketing teams both regularly review these metrics. When reviewing the project's results, CK discovers that both teams are looking at the same metrics, but often have parallel discussions in Slack without awareness of the other's conversation. Which functionality of Tableau Next in Slack should a Tableau Next Consultant highlight to improve cross-team collaboration?",
+    "qKeywords": [
+      "both teams are looking at the same metrics, but often have parallel discussions in Slack without awareness of the other's conversation"
+    ],
+    "options": {
+      "A": "Set up metric subscriptions for the sales and marketing teams to surface metrics in Salesforce.",
+      "B": "Demonstrate the Conversations tab available from the Tableau Next asset preview.",
+      "C": "Set up a Slack-powered broadcast message to both teams' Slack channels weekly."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Conversations tab"
+    ],
+    "ko": "Slack에서 공유된 Tableau Next 자산 미리보기의 \"Conversations\" 탭을 열면 사용자가 접근 권한을 가진 관련 Slack 채널·스레드 논의를 한눈에 찾아볼 수 있어 중복 논의를 방지할 수 있습니다."
+  },
+  {
+    "id": 74,
+    "topic": "Agentic Experiences > Proactive Data Alerts > Slack and Email Delivery",
+    "q": "A Tableau Next Consultant is asked to configure proactive alerts for executives. Which delivery channels are supported?",
+    "qKeywords": [
+      "configure proactive alerts",
+      "delivery channels are supported"
+    ],
+    "options": {
+      "A": "Slack and Email.",
+      "B": "SMS only.",
+      "C": "Microsoft Teams only."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Slack and Email"
+    ],
+    "ko": "Tableau Next의 사전 데이터 알림(Proactive Alerts)이 공식 지원하는 외부 전달 채널은 Slack과 Email 두 가지입니다."
+  },
+  {
+    "id": 75,
+    "topic": "Data Setup > Data 360 > Batch Data Transforms",
+    "q": "A Tableau Next Consultant faces a requirement calling for data pivots, aggregations, and calculations to the data before pulling it into a semantic data model (SDM). Which Data 360 feature should the consultant use to create a data object with these data adjustments?",
+    "qKeywords": [
+      "data pivots, aggregations, and calculations to the data before pulling it into a semantic data model (SDM)"
+    ],
+    "options": {
+      "A": "Batch Data Transforms",
+      "B": "Identity Resolution",
+      "C": "Calculated Fields"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Batch Data Transforms"
+    ],
+    "ko": "데이터가 시맨틱 모델로 들어가기 전 단계(Data 360 데이터 준비 계층)에서 피벗, 집계, 조인, 계산 등의 구조적 변환을 수행해 새로운 객체로 저장하려면 Batch Data Transforms를 사용합니다."
+  },
+  {
+    "id": 76,
+    "topic": "Data Setup > Semantic Models for AI Readiness > Synonyms",
+    "q": "A Tableau Next Consultant is building a semantic model for a sales team. Although the \"Profit Margin\" field is defined, the Analytics Agent fails to surface it when users ask about \"Earnings\". Following best practice, how should the consultant resolve this within the semantic model?",
+    "qKeywords": [
+      "\"Profit Margin\" field is defined, the Analytics Agent fails to surface it when users ask about \"Earnings\""
+    ],
+    "options": {
+      "A": "Create a duplicate metric named \"Earnings\" to ensure a direct text match.",
+      "B": "Add \"Earnings\" as a synonym or within the field description of the Profit Margin field.",
+      "C": "Change the metric's aggregation type from 'Average' to 'Sum' in the semantic model."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Earnings\" as a synonym or within the field description"
+    ],
+    "ko": "동일 지표에 대한 중복 메트릭 생성은 모델 모호성을 유발하므로 피해야 하며, 기존 Profit Margin 필드의 동의어(Synonym)나 필드 설명에 \"Earnings\"를 추가하는 것이 모범 사례입니다."
+  },
+  {
+    "id": 77,
+    "topic": "Data Setup > Data Connections > Acceleration > Incremental Refresh",
+    "q": "A Tableau Next Consultant has enabled Acceleration for a connected data source, which is configured to refresh data as frequently as every 15 minutes. However, records that have been deleted from the source system are still appearing in Tableau Next 30 minutes later. What is the most likely reason for this behavior?",
+    "qKeywords": [
+      "Acceleration",
+      "records that have been deleted from the source system are still appearing in Tableau Next 30 minutes later"
+    ],
+    "options": {
+      "A": "Caching introduces latency, causing deleted records to take additional time before they are removed from Tableau Next.",
+      "B": "The Cache Refresh Method is set to Incremental, which does not process or reflect deleted records from the source.",
+      "C": "Acceleration for Data Connections uses caching, which does not propagate deleted records from the source system."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Incremental, which does not process or reflect deleted records"
+    ],
+    "ko": "데이터 가속(Acceleration) 캐시의 새로고침 방식이 증분(Incremental)으로 설정되어 있으면 추가·수정된 데이터만 갱신되고 원본에서 삭제된 레코드는 캐시에 그대로 남게 됩니다."
+  },
+  {
+    "id": 78,
+    "topic": "Embedding, Cross-Cloud, and Interoperability > Tableau Cloud PDS",
+    "q": "A mature Tableau customer wants to use the Analytics Agent in Tableau Next. However, they have heavily invested in complex data models and calculations within Tableau Cloud Published Data Sources (PDSs) and refuse to rebuild this logic from scratch in Data 360. How should a Tableau Next Consultant meet this requirement using native interoperability?",
+    "qKeywords": [
+      "heavily invested in complex data models and calculations within Tableau Cloud Published Data Sources (PDSs) and refuse to rebuild this logic from scratch"
+    ],
+    "options": {
+      "A": "Use the Open Semantic Interchange (OSI) tool to translate the Tableau PDS into Snowflake SQL dialect.",
+      "B": "Export the PDS as a CRM Analytics (CRMA) recipe and use \"SDM Hydration\" to automatically generate the model.",
+      "C": "Create a semantic model by connecting to the PDS then use it in Tableau Next."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "semantic model by connecting to the PDS"
+    ],
+    "ko": "Tableau Cloud와 신뢰(Trust) 연결을 설정하면 기존 PDS 로직을 Data 360에서 처음부터 다시 구축할 필요 없이, PDS에 직접 연결해 시맨틱 모델을 생성하고 Tableau Agent에서 즉시 활용할 수 있습니다."
+  },
+  {
+    "id": 79,
+    "topic": "Visualizations and Dashboards > Add Single-Click Actions > Salesforce Flow Actions",
+    "q": "A Tableau Next Consultant is configuring a Salesforce Flow action on a dashboard widget. The flow requires an input value based on what a user clicks on another dashboard widget. Which input mapping type should the consultant select?",
+    "qKeywords": [
+      "Salesforce Flow action on a dashboard widget",
+      "input value based on what a user clicks on another dashboard widget"
+    ],
+    "options": {
+      "A": "Dynamic Widget Field with a Result interaction",
+      "B": "Dynamic Widget Field with a Selection interaction",
+      "C": "Static String"
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Dynamic Widget Field with a Selection interaction"
+    ],
+    "ko": "사용자가 다른 대시보드 위젯에서 직접 클릭(선택)한 데이터 값을 Flow의 입력 변수로 전달하려면 Dynamic Widget Field의 \"Selection\" 상호작용 유형을 선택해야 합니다."
+  },
+  {
+    "id": 80,
+    "topic": "Managing Workspaces and Orgs > Workspace Deployment > Publishing Sequence",
+    "q": "A Tableau Next Consultant is asked to configure workspace deployment. What is the correct sequence?",
+    "qKeywords": [
+      "configure workspace deployment",
+      "correct sequence"
+    ],
+    "options": {
+      "A": "Semantic Models -> Workspace -> Dashboards -> Visualizations.",
+      "B": "Dashboards -> Semantic Models -> Workspace -> Visualizations.",
+      "C": "Workspace -> Visualizations -> Dashboards -> Semantic Models."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Semantic Models -> Workspace -> Dashboards -> Visualizations"
+    ],
+    "ko": "기반 데이터 정의인 시맨틱 모델(Semantic Models)과 컨테이너인 워크스페이스(Workspace)가 가장 먼저 배포되어야 하므로 보기 중 올바른 순서는 A입니다."
+  },
+  {
+    "id": 81,
+    "topic": "Data Setup > Semantic Models > Metrics > Measure and Date Field Configuration",
+    "q": "A Tableau Next Consultant interacts with a Tableau Next dashboard and identifies an issue with a Tableau Next metric: It's using the wrong date field to trend the measure field. The consultant has confirmed that the correct date field exists within the semantic model. How should the consultant update the Tableau Next metric?",
+    "qKeywords": [
+      "Tableau Next metric: It's using the wrong date field to trend the measure field",
+      "correct date field exists within the semantic model"
+    ],
+    "options": {
+      "A": "Update directly in the dashboard.",
+      "B": "Update within Data 360 in the underlying data lake object (DLO) or data model object (DMO).",
+      "C": "Update in the underlying semantic model."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "underlying semantic model"
+    ],
+    "ko": "Tableau Next 메트릭은 시맨틱 모델에서 파생되는 거버넌스 KPI 객체이므로, 추세 기준 날짜 필드(Date field)를 변경하려면 대시보드가 아닌 기반 시맨틱 모델에서 메트릭 정의를 수정해야 합니다."
+  },
+  {
+    "id": 82,
+    "topic": "Data Setup > Tableau Semantics > Logical Views",
+    "q": "What is a logical view within a semantic data model?",
+    "qKeywords": [
+      "logical view"
+    ],
+    "options": {
+      "A": "A collection of objects with defined join types and cardinality",
+      "B": "A pre structured set of relationships extracted from Data 360",
+      "C": "A grouping of calculated insights with which to create additional metrics"
+    },
+    "answer": "A",
+    "aKeywords": [
+      "collection of objects with defined join types and cardinality"
+    ],
+    "ko": "Logical View는 여러 데이터 객체를 명시적인 조인 유형(Join types)과 카디널리티(Cardinality)로 결합해 시맨틱 모델 내에서 하나의 단일 테이블처럼 쿼리할 수 있게 만든 논리적 객체입니다."
+  },
+  {
+    "id": 83,
+    "topic": "Basic Setup and Admin > Administration Settings > Template Builder",
+    "q": "A Tableau Next Consultant is preparing a Tableau Next environment for analysts who need to create and share dashboard templates. The goal is to give analysts the ability to convert their dashboards into standardized templates. The consultant needs to enable the feature that allows this conversion. Which action must the consultant perform in Tableau Next Administration settings?",
+    "qKeywords": [
+      "convert their dashboards into standardized templates"
+    ],
+    "options": {
+      "A": "Enable Templated Data 360 Home Org Operations.",
+      "B": "Enable Tableau Next Auditing.",
+      "C": "Enable Template Builder."
+    },
+    "answer": "C",
+    "aKeywords": [
+      "Template Builder"
+    ],
+    "ko": "분석가가 기존 대시보드를 표준화된 재사용 템플릿으로 변환(Generate Template)할 수 있게 하려면 Tableau Next 관리 설정에서 \"Template Builder\"를 활성화해야 합니다."
+  },
+  {
+    "id": 84,
+    "topic": "Agentic Experiences > Tableau Agent > Analytics and Visualization Template",
+    "q": "A Tableau Next Consultant wants to implement a Tableau Agent within Tableau Next to provide conversational insights and automated chart summaries for its sales operations managers. The deployment strategy requires using a preconfigured platform framework to accelerate the setup. How should the consultant deploy this specific conversational analytics capability?",
+    "qKeywords": [
+      "implement a Tableau Agent",
+      "using a preconfigured platform framework"
+    ],
+    "options": {
+      "A": "Use the Einstein Discovery Prediction template.",
+      "B": "Use the Analytics and Visualization template.",
+      "C": "Use a template from Tableau Next Marketplace."
+    },
+    "answer": "B",
+    "aKeywords": [
+      "Analytics and Visualization template"
+    ],
+    "ko": "대화형 인사이트 및 차트 요약을 제공하는 Tableau Agent를 표준 프레임워크로 신속히 배포하려면 Agentforce Builder에서 \"Analytics and Visualization template\"을 선택해 생성합니다."
+  },
+  {
+    "id": 85,
+    "topic": "Visualizations and Dashboards > Dashboard Performance > Query Cache",
+    "q": "A Tableau Next Consultant is receiving complaints from end users about slow dashboard load times for a frequently used dashboard. The consultant is looking for an initial short-term solution before looking into longer term architectural changes. Which action should the consultant take to improve load times?",
+    "qKeywords": [
+      "slow dashboard load times",
+      "initial short-term solution"
+    ],
+    "options": {
+      "A": "Enable Query Cache.",
+      "B": "Disable Reflow for dashboard widgets.",
+      "C": "Turn off Tableau Agent for the dashboard."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Query Cache"
+    ],
+    "ko": "자주 조회되는 대시보드의 로딩 속도를 아키텍처 변경 없이 단기적으로 가장 빠르게 개선하는 방법은 이전 쿼리 결과를 재사용하는 \"Query Cache\"를 활성화하는 것입니다."
+  },
+  {
+    "id": 86,
+    "topic": "Data Setup > Acceleration for Data Connections > Full versus Incremental Refresh",
+    "q": "A Tableau Next Consultant is asked to configure caching for a high-volume data source. Which refresh method ensures deleted records are reflected?",
+    "qKeywords": [
+      "refresh method ensures deleted records are reflected"
+    ],
+    "options": {
+      "A": "Full refresh.",
+      "B": "Incremental refresh.",
+      "C": "Snapshot refresh."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Full refresh"
+    ],
+    "ko": "증분 새로고침은 삭제된 행을 처리하지 못하므로, 원본 데이터에서 삭제된 레코드(Deleted records)까지 캐시에 정확히 반영하려면 기존 캐시를 비우고 전체를 교체하는 Full refresh를 사용해야 합니다."
+  },
+  {
+    "id": 87,
+    "topic": "Managing Workspaces and Orgs > General Access > Restricted",
+    "q": "A Tableau Next Consultant is asked to configure workspace access for sensitive dashboards. Which General Access setting ensures no one can see dashboards by default?",
+    "qKeywords": [
+      "General Access setting ensures no one can see dashboards by default"
+    ],
+    "options": {
+      "A": "Restricted.",
+      "B": "Public.",
+      "C": "Shared."
+    },
+    "answer": "A",
+    "aKeywords": [
+      "Restricted"
+    ],
+    "ko": "민감한 대시보드를 기본적으로 아무도 볼 수 없도록 제한하고 명시적으로 공유된 사용자나 Analytics Group만 접근하게 하려면 General Access 설정을 \"Restricted\"로 유지해야 합니다."
+  }
+]

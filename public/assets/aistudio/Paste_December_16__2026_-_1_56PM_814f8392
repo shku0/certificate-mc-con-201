@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau Next (Analytics-Con-202) 퀴즐렛 마스터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f6f7fb;
+      color: #1a1d29;
+    }
+
+    /* 문제 핵심 단서(Trigger) 형광펜 스타일 */
+    .highlight-enabled mark.kw-q {
+      background: linear-gradient(transparent 35%, #fef08a 35%);
+      color: #713f12;
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* 하이라이트 OFF 상태일 때 일반 텍스트처럼 표시 */
+    .highlight-disabled mark.kw-q {
+      background: transparent;
+      color: inherit;
+      font-weight: inherit;
+      padding: 0;
+    }
+
+    /* 정답 공개 시 정답 보기 핵심 키워드 하이라이트 */
+    .answer-revealed mark.kw-a {
+      background: linear-gradient(transparent 30%, #a7f3d0 30%);
+      color: #064e3b;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    /* 정답 공개 전에는 정답 키워드 하이라이트 숨김 */
+    .answer-hidden mark.kw-a {
+      background: transparent;
+      color: inherit;
+      font-weight: inherit;
+      padding: 0;
+    }
+
+    /* 3D 플래시카드 플립 애니메이션 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col highlight-enabled">
+
+  <!-- 상단 네비게이션 바 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 로고 & 타이틀 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          Q
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            Tableau Next <span class="text-indigo-600">Quizlet</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Analytics-Con-202 V12.35 · 전체 87문항</p>
+        </div>
+      </div>
+
+      <!-- 학습 모드 탭 -->
+      <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+        <button id="tab-quiz" onclick="switchMode('quiz')" class="mode-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs">
+          객관식 퀴즈
+        </button>
+        <button id="tab-flashcard" onclick="switchMode('flashcard')" class="mode-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+          플래시카드
+        </button>
+        <button id="tab-cheatsheet" onclick="switchMode('cheatsheet')" class="mode-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+          키워드 암기장
+        </button>
+      </nav>
+    </div>
+
+    <!-- 진도율 & 통계 바 -->
+    <div class="bg-slate-50/80 border-t border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-4">
+          <span class="font-semibold text-slate-700">
+            진행률: <strong id="stat-progress" class="text-indigo-600">0 / 87</strong>
+          </span>
+          <span class="font-semibold text-slate-700">
+            정답률: <strong id="stat-accuracy" class="text-emerald-600">0%</strong>
+          </span>
+          <span class="font-semibold text-slate-700 hidden sm:inline">
+            오답: <strong id="stat-wrong" class="text-rose-600">0</strong>개
+          </span>
+        </div>
+
+        <!-- 하이라이트 토글 & 초기화 -->
+        <div class="flex items-center gap-3">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+            <input type="checkbox" id="toggle-highlight" checked onchange="toggleHighlightMode(this.checked)" class="accent-amber-500 w-3.5 h-3.5 rounded cursor-pointer" />
+            <span class="font-bold text-amber-900 text-[11px] sm:text-xs">핵심단서 형광펜</span>
+          </label>
+          <button onclick="openResetModal()" class="text-slate-400 hover:text-rose-600 font-semibold transition-colors px-1.5 py-1 rounded">
+            초기화
+          </button>
+        </div>
+      </div>
+      <!-- 프로그레스 바 -->
+      <div class="w-full h-1.5 bg-slate-200">
+        <div id="progress-bar-fill" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- 필터 & 컨트롤 툴바 (퀴즈 / 플래시카드 공용) -->
+    <div id="study-controls" class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <!-- 문제 필터 버튼 -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition">
+          전체 (<span id="count-all">87</span>)
+        </button>
+        <button onclick="setFilter('unanswered')" id="filter-unanswered" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+          미완료 (<span id="count-unanswered">87</span>)
+        </button>
+        <button onclick="setFilter('wrong')" id="filter-wrong" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+          오답 노트 (<span id="count-wrong">0</span>)
+        </button>
+        <button onclick="setFilter('starred')" id="filter-starred" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+          ★ 즐겨찾기 (<span id="count-starred">0</span>)
+        </button>
+      </div>
+
+      <!-- 셔플 & 점프 컨트롤 -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleShuffleQuestions()" id="btn-shuffle-q" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 transition flex items-center gap-1">
+          <span>🔀 문제 섞기</span>
+        </button>
+        <button onclick="toggleShuffleOptions()" id="btn-shuffle-opt" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 transition flex items-center gap-1">
+          <span>🎲 보기 섞기</span>
+        </button>
+        <select id="question-jump" onchange="jumpToQuestion(this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 focus:outline-none focus:border-indigo-500">
+        </select>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. 객관식 퀴즈 모드 (QUIZ MODE) -->
+    <!-- ========================================== -->
+    <section id="view-quiz" class="space-y-4">
+      <div id="quiz-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-xs">
+        <div class="text-4xl mb-3">🎉</div>
+        <h2 class="text-lg font-extrabold text-slate-800 mb-1">해당 조건의 문제가 없습니다!</h2>
+        <p class="text-sm text-slate-500 mb-4">다른 필터(전체 또는 미완료)를 선택해 학습을 계속해 보세요.</p>
+        <button onclick="setFilter('all')" class="px-4 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl hover:bg-indigo-700 transition">
+          전체 문제 보기
+        </button>
+      </div>
+
+      <div id="quiz-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <!-- 카드 헤더 -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="q-badge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-xs">
+              NO.1
+            </span>
+            <span id="q-index-indicator" class="text-xs font-semibold text-slate-400">
+              1 / 87
+            </span>
+            <span id="q-status-pill" class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold"></span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="revealCurrentAnswer()" id="btn-peek" class="text-xs font-bold text-slate-500 hover:text-indigo-600 px-2.5 py-1 rounded-lg hover:bg-indigo-50 transition">
+              👁️ 정답 바로보기
+            </button>
+            <button onclick="toggleStarCurrent()" id="btn-star-quiz" class="text-xl leading-none p-1.5 rounded-lg hover:bg-amber-50 transition" title="즐겨찾기">
+              ☆
+            </button>
+          </div>
+        </div>
+
+        <!-- 문제 본문 -->
+        <div class="p-5 sm:p-7">
+          <div id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6"></div>
+
+          <!-- 객관식 보기 영역 -->
+          <div id="q-options" class="space-y-3 answer-hidden"></div>
+
+          <!-- 정답 해설 패널 (정답 선택 후 표시) -->
+          <div id="q-explanation-box" class="hidden mt-6 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 p-5 transition-all">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-extrabold">핵심 해설</span>
+              <span id="q-topic" class="text-xs font-semibold text-indigo-700 truncate"></span>
+            </div>
+            <p id="q-explanation-ko" class="text-sm sm:text-[15px] text-slate-800 leading-relaxed font-medium"></p>
+          </div>
+        </div>
+
+        <!-- 하단 이전/다음 네비게이션 -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition">
+            ← 이전 문제
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 font-medium">
+            <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">1~3</kbd> 보기 선택
+            <span>·</span>
+            <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">Enter</kbd> 다음 문제
+          </div>
+
+          <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 shadow-xs transition">
+            다음 문제 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. 플래시카드 모드 (FLASHCARD MODE) -->
+    <!-- ========================================== -->
+    <section id="view-flashcard" class="hidden space-y-4">
+      <div id="fc-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <p class="text-base font-bold text-slate-700 mb-3">선택한 필터에 해당하는 카드가 없습니다.</p>
+        <button onclick="setFilter('all')" class="px-4 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl">전체 보기</button>
+      </div>
+
+      <div id="fc-wrapper" class="perspective-1000">
+        <div id="fc-inner" onclick="flipFlashcard()" class="relative w-full min-h-[380px] sm:min-h-[420px] cursor-pointer transform-style-3d">
+          
+          <!-- 카드 앞면 (문제 & 보기) -->
+          <div class="backface-hidden w-full min-h-[380px] sm:min-h-[420px] bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span id="fc-front-badge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-xs">NO.1</span>
+                <span class="text-xs font-bold text-slate-400">카드를 클릭하거나 Space를 눌러 정답 확인 ↻</span>
+              </div>
+              <div id="fc-question" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></div>
+              <div id="fc-options-preview" class="space-y-2 text-sm text-slate-600"></div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span id="fc-counter">1 / 87</span>
+              <span class="font-semibold text-indigo-600">앞면 (질문)</span>
+            </div>
+          </div>
+
+          <!-- 카드 뒷면 (정답 키워드 & 한국어 해설) -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 w-full min-h-[380px] sm:min-h-[420px] bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span id="fc-back-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-extrabold text-xs">정답 확인</span>
+                <span class="text-xs font-semibold text-slate-400">클릭하여 문제로 돌아가기 ↺</span>
+              </div>
+
+              <div class="mb-5 p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 answer-revealed">
+                <div class="text-xs font-bold text-emerald-400 mb-1">정답 (Correct Answer)</div>
+                <div id="fc-answer" class="text-base sm:text-lg font-extrabold text-white leading-snug"></div>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-indigo-300 mb-1.5">왜 이게 정답일까? (핵심 요약)</div>
+                <p id="fc-explanation" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span id="fc-topic" class="truncate max-w-[75%]"></span>
+              <span class="font-semibold text-emerald-400">뒷면 (정답/해설)</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 플래시카드 하단 컨트롤 -->
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+          ← 이전 카드
+        </button>
+        <button onclick="toggleStarCurrent()" id="btn-star-fc" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-amber-600 font-bold text-sm hover:bg-amber-50 transition">
+          ☆ 즐겨찾기 추가
+        </button>
+        <button onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">
+          다음 카드 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. 키워드 암기장 모드 (CHEAT SHEET MODE) -->
+    <!-- ========================================== -->
+    <section id="view-cheatsheet" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">⚡ 시험 직전 10분 키워드 매칭 암기장</h2>
+            <p class="text-xs text-slate-500">문제의 <span class="bg-amber-100 text-amber-900 font-bold px-1 rounded">노란색 단서</span>를 보면 <span class="bg-emerald-100 text-emerald-900 font-bold px-1 rounded">민트색 정답 키워드</span>가 바로 떠오르도록 연결해 외우세요!</p>
+          </div>
+          <input type="text" id="cheatsheet-search" oninput="renderCheatSheet()" placeholder="키워드 검색 (예: Slack, Data Kit, Personal Org...)" class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div id="cheatsheet-list" class="divide-y divide-slate-100 answer-revealed"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 초기화 확인 모달 (alert/confirm 대체) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">학습 기록을 초기화할까요?</h3>
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">지금까지 푼 정답/오답 기록과 즐겨찾기 표시가 모두 삭제되며 처음부터 다시 시작합니다.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">취소</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition">초기화 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 전체 87문항 데이터 (Analytics-Con-202 V12.35)
+    // <mark class="kw-q"> : 문제 핵심 단서
+    // <mark class="kw-a"> : 정답 핵심 키워드
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        q: 'A Tableau Next Consultant is asked to configure <mark class="kw-q">Slack integration for proactive alerts</mark>. Which setup step is required?',
+        options: {
+          A: 'Enable <mark class="kw-a">Collaboration with Slack and Tableau Next</mark>.',
+          B: 'Assign Slack User permission set.',
+          C: 'Create a new agent.'
+        },
+        answer: 'A',
+        ko: 'Inspector 사전 데이터 알림(Proactive Alerts)을 Slack으로 받으려면 먼저 Salesforce 조직과 Slack을 연결한 뒤 Tableau Next 관리 설정에서 "Collaborate with Slack and Tableau Next"를 활성화해야 합니다.',
+        topic: 'Tableau Next with Slack > Inspector Alerts'
+      },
+      {
+        id: 2,
+        q: 'Cloud Kicks (CK) has created Tableau Next dashboards and visualizations in a sandbox. These assets rely on new semantic models also developed in the same sandbox. CK\'s Tableau Next Consultant plans to use a <mark class="kw-q">data kit to deploy all assets</mark> to the production org. During the data kit creation process, they added the dashboards and visualizations. Which step must the consultant perform to ensure the deployment succeeds?',
+        options: {
+          A: 'Use a change set to deploy the semantic models first.',
+          B: 'Select the DevOps data kit type to automate dependencies.',
+          C: 'Confirm that the <mark class="kw-a">publishing sequence</mark> is correct.'
+        },
+        answer: 'C',
+        ko: 'Data Kit으로 배포할 때는 의존성 순서(Semantic Models → Workspaces → Visualizations → Dashboards)대로 게시되도록 Publishing Sequence를 반드시 확인하고 맞춰야 배포가 실패하지 않습니다.',
+        topic: 'Data Kits > DevOps Deployment > Publishing Sequence'
+      },
+      {
+        id: 3,
+        q: 'A Tableau Next Consultant with a Creator-level Tableau Next permission set is working on an analytics project that requires <mark class="kw-q">combining a production data source with an external data source</mark>. The consultant wants to <mark class="kw-q">avoid setting up governance</mark> on the second data source. Which approach should the consultant take to work on this project and share the results with the stakeholder, who has a Self-Service Analyst-level permission set?',
+        options: {
+          A: 'Build the analysis in a <mark class="kw-a">Personal Org</mark> and share access with the stakeholder.',
+          B: 'Upload a file for the second data source in a new workspace only shared with the stakeholder.',
+          C: 'Use Tableau Next Model Context Protocol (MCP) to combine the two data sets in a third-party tool in a shared project.'
+        },
+        answer: 'A',
+        ko: '운영 데이터와 개인/외부 데이터를 거버넌스 설정 없이 결합해 실험하고 다른 분석가와 공유하려면 셀프서비스 전용 공간인 Personal Org를 사용해야 합니다.',
+        topic: 'Managing Workspaces and Orgs > Personal Org'
+      },
+      {
+        id: 4,
+        q: 'A Tableau Next Consultant is advising a retail company that wants to track its monthly sales conversion rate against a <mark class="kw-q">fixed benchmark</mark> in Tableau Next. The metric is <mark class="kw-q">non-cumulative</mark>. Which feature should the consultant recommend configuring on the metric?',
+        options: {
+          A: 'Set a goal, which tracks progress toward a specific target value over time.',
+          B: 'Set a <mark class="kw-a">threshold</mark>, which compares the current metric value against a <mark class="kw-a">static reference value</mark>.',
+          C: 'Enable Forecasting Insights, which projects future values based on historical trends.'
+        },
+        answer: 'B',
+        ko: 'Goal은 시간에 따른 누적(Cumulative) 목표 달성률을 추적할 때 쓰고, 전환율 같은 비누적(Non-cumulative) 지표를 고정 기준치(Static benchmark)와 비교할 때는 Threshold(임계값)를 설정합니다.',
+        topic: 'Visualizations and Dashboards > Metrics > Goals and Thresholds'
+      },
+      {
+        id: 5,
+        q: 'Universal Containers is concerned about <mark class="kw-q">Personally Identifiable Information (PII)</mark> being exposed when using Data Connection and Analytics Creation capabilities to create calculated fields. How does Data Connection and Analytics Creation ensure data security when processing requests through the <mark class="kw-q">large language model (LLM)</mark>?',
+        options: {
+          A: 'It encrypts the entire semantic model and sends it to the LLM, decrypting it only after the calculated field suggestion is returned.',
+          B: 'It uses the <mark class="kw-a">Einstein Trust Layer to mask PII</mark> before sending semantic model schema and metadata to the LLM.',
+          C: 'It automatically rejects any fields identified as potentially containing PII so that they will not be accidentally exposed.'
+        },
+        answer: 'B',
+        ko: 'Tableau Agent와 AI 계산 필드 생성 기능은 외부 LLM으로 메타데이터를 전송하기 전에 Einstein Trust Layer의 PII 마스킹 기능을 통해 개인식별정보를 가려 보안을 유지합니다.',
+        topic: 'Agentic Experiences > Einstein Trust Layer > PII Masking'
+      },
+      {
+        id: 6,
+        q: 'A Tableau Next Consultant at Ursa Major Solar is creating a Tableau Next dashboard to monitor at-risk opportunities. The sales manager needs a way for sales reps to <mark class="kw-q">initiate follow-up tasks directly from a dashboard widget</mark>. This action must <mark class="kw-q">trigger an existing Salesforce flow</mark> designed for task creation. Which action type should the consultant add to the widget to meet this requirement?',
+        options: {
+          A: 'Configure a <mark class="kw-a">Salesforce Flow action</mark>.',
+          B: 'Configure a parameter action to trigger the Salesforce flow.',
+          C: 'Configure a Salesforce action on the visualization.'
+        },
+        answer: 'A',
+        ko: '대시보드 위젯에서 클릭 한 번으로 기존 Screen Flow나 Autolaunched Flow를 직접 실행하려면 전용 액션 유형인 "Salesforce Flow action"을 구성해야 합니다.',
+        topic: 'Visualizations and Dashboards > Single-Click Actions > Salesforce Flow Actions'
+      },
+      {
+        id: 7,
+        q: 'A Tableau Next Consultant needs to <mark class="kw-q">migrate Tableau Next assets and underlying Data 360 semantic models</mark> from a sandbox to a production org. Which deployment strategy should the consultant use to <mark class="kw-q">deploy all assets together in a single step</mark>?',
+        options: {
+          A: 'Salesforce CLI',
+          B: 'Change Set',
+          C: '<mark class="kw-a">Data Kit</mark>'
+        },
+        answer: 'C',
+        ko: 'Tableau Next 워크스페이스, 대시보드, 시각화와 그 기반이 되는 Data 360 시맨틱 모델을 한 번에 패키징하여 대상 조직으로 배포하는 표준 메커니즘은 Data Kit입니다.',
+        topic: 'Managing Workspaces and Orgs > Deploy Tableau Next Assets > Data Kits'
+      },
+      {
+        id: 8,
+        q: 'Universal Containers (UC) is developing a new profitability dashboard within its Tableau Next <mark class="kw-q">Personal Org</mark>. To ensure the dashboard is accurate, UC needs to <mark class="kw-q">incorporate the primary Sales data model object (DMO)</mark> which is governed and maintained in the <mark class="kw-q">production environment</mark>. The company\'s Tableau Next Consultant needs to bring this specific asset into its Personal Org workspace. Which action must the consultant take to use the production Sales DMO in UC\'s Personal Org?',
+        options: {
+          A: 'Use the <mark class="kw-a">Add Data function</mark> and select the <mark class="kw-a">production org as the source location</mark>.',
+          B: 'Clone the Sales DMO from the production workspace to the Personal Org.',
+          C: 'Initiate a data kit deployment from the production org to UC\'s Personal Org.'
+        },
+        answer: 'A',
+        ko: 'Personal Org에서는 복제(Clone)나 Data Kit 배포 없이, Add → Data 메뉴에서 소스 위치로 Production Org를 선택해 거버넌스가 유지되는 운영 자산을 읽기 전용 참조 형태로 바로 가져와 쓸 수 있습니다.',
+        topic: 'Managing Workspaces and Orgs > Personal Org > Reuse Production Org Assets'
+      },
+      {
+        id: 9,
+        q: 'A Tableau Next Consultant has created <mark class="kw-q">two conditional formatting rules</mark> on a dashboard text widget. Both rules target the same measure and their <mark class="kw-q">conditions overlap</mark>. How will Tableau Next handle this conflict?',
+        options: {
+          A: 'Both rules are ignored and the default formatting is applied when conditions overlap.',
+          B: 'The overlapping conditions <mark class="kw-a">combine formats</mark>; if the rules conflict, the <mark class="kw-a">most recently created rule</mark> is used.',
+          C: 'The first created rule always takes precedence over any subsequently created rules when conditions conflict.'
+        },
+        answer: 'B',
+        ko: '조건부 서식 조건이 겹칠 경우 서식 속성이 서로 충돌하지 않으면 결합(Combine)되고, 같은 속성이 충돌하면 가장 최근에 생성된 규칙(Most recently created rule)이 우선 적용됩니다.',
+        topic: 'Visualizations and Dashboards > Conditional Formatting'
+      },
+      {
+        id: 10,
+        q: 'A Tableau Next Consultant is asked to configure <mark class="kw-q">incremental refresh</mark> for a data source. Which <mark class="kw-q">limitation</mark> applies?',
+        options: {
+          A: '<mark class="kw-a">Deleted records</mark> are not processed.',
+          B: 'Updates are not processed.',
+          C: 'Inserts are not processed.'
+        },
+        answer: 'A',
+        ko: '증분 새로고침(Incremental Refresh)은 추가(Insert)되거나 수정(Update)된 레코드는 반영하지만, 원본에서 삭제된 레코드(Deleted records)는 캐시에서 제거하지 못하는 한계가 있습니다.',
+        topic: 'Data Setup > Data Acceleration > Incremental Refresh'
+      },
+      {
+        id: 11,
+        q: 'Cloud Kicks requires a group to have access to Tableau Next <mark class="kw-q">strictly to ask natural language questions via Tableau Agent and view the resulting insights</mark>. The group will <mark class="kw-q">not create any dashboards or data models</mark>. What is the most appropriate permission set to assign to this group?',
+        options: {
+          A: 'Tableau Unmetered Admin',
+          B: '<mark class="kw-a">Tableau Unmetered Self Service Consumer</mark>',
+          C: 'Tableau Unmetered Platform Analyst'
+        },
+        answer: 'B',
+        ko: '대시보드나 모델을 생성하지 않고 프로덕션 자산을 조회하며 Tableau Agent에게 자연어 질문을 하는 최소 권한(Least Privilege) 페르소나는 Self Service Consumer입니다.',
+        topic: 'Basic Setup and Admin > Tableau Next Licenses and Permission Sets'
+      },
+      {
+        id: 12,
+        q: 'A Tableau Next Consultant has developed a dashboard using a single semantic model. The dashboard includes filters, metrics, and visualizations. The consultant wants to be able to <mark class="kw-q">make changes to their filters and selections in their visualizations that update the metrics</mark>. They are already able to filter visualizations between each other by clicking into the views and using the filters on the page. What does the consultant need to validate to have the desired functionality?',
+        options: {
+          A: 'Receive dashboard filters is turned on for metrics, and the metric definition does not include the dimensions used for filters and visuals.',
+          B: 'Receive dashboard filters is turned off for metrics, and the metric definition includes the dimensions used for filters and visuals.',
+          C: '<mark class="kw-a">Receive dashboard filters is turned on</mark> for metrics, and the <mark class="kw-a">metric definition includes the dimensions</mark> used for filters and visuals.'
+        },
+        answer: 'C',
+        ko: '메트릭 위젯이 대시보드 필터에 반응하려면 ① 위젯의 "Receive dashboard filters" 옵션이 켜져 있어야 하고, ② 해당 필터링 차원이 메트릭 정의(Additional Dimensions)에 포함되어 있어야 합니다.',
+        topic: 'Visualizations and Dashboards > Metric Widgets > Receive Dashboard Filters'
+      },
+      {
+        id: 13,
+        q: 'During agent testing, a Tableau Next Consultant asks, "Who are the top-performing AEs?" and the Tableau Agent returns results based on opportunity count, when the <mark class="kw-q">business definition of "top-performing" is based on annual contract value (ACV)</mark>. Which configuration change best resolves this issue?',
+        options: {
+          A: 'Add a Verified Question that manually maps this query to the correct ACV based result.',
+          B: 'Rename the ACV field to "Performance" in the semantic data model.',
+          C: 'Add a <mark class="kw-a">Business Preference</mark> stating, "When a user asks about top-performing, calculate it using ACV."'
+        },
+        answer: 'C',
+        ko: '조직 고유의 용어 해석 기준이나 기본 비즈니스 로직("우수 성과자 = ACV 기준")을 시맨틱 모델에 가르쳐 모든 질의에 일관되게 적용하게 하려면 Business Preferences를 사용합니다.',
+        topic: 'Agentic Experiences > Business Preferences > Business Terminology'
+      },
+      {
+        id: 14,
+        q: 'A Tableau Next Consultant successfully creates a calculated field using Data Connection and Analytics Creation Subagent involving a Sales data model object (DMO) and Customer DMO. However, when attempting a <mark class="kw-q">similar calculation involving a Territory DMO, Data Pro fails</mark>. What is the most likely cause?',
+        options: {
+          A: '<mark class="kw-a">No predefined relationship exists</mark> between the Territory DMO and the other DMOs involved in the calculation.',
+          B: 'The Territory DMO metadata doesn\'t contain sufficiently detailed field descriptions for Data Connection and Analytics Creation to generate an accurate calculated field.',
+          C: 'Data Connection and Analytics Creation failed because it only supports calculated fields involving a maximum of two DMOs at a time.'
+        },
+        answer: 'A',
+        ko: 'Data Pro(시맨틱 모델링 AI)가 여러 DMO에 걸친 계산 필드를 생성하려면 해당 객체들 사이에 사전에 정의된 관계(Predefined relationship)가 반드시 존재해야 합니다.',
+        topic: 'Data Setup > Semantic Models > DMO Relationships'
+      },
+      {
+        id: 15,
+        q: 'Universal Containers wants to allow sales reps to <mark class="kw-q">ask natural language questions about their pipeline directly from Salesforce mobile</mark>. Which configuration is required?',
+        options: {
+          A: 'Enable <mark class="kw-a">Agentforce for Analytics</mark>.',
+          B: 'Create custom Lightning components.',
+          C: 'Deploy Tableau dashboards to mobile.'
+        },
+        answer: 'A',
+        ko: 'Salesforce 모바일 앱에서 자연어로 파이프라인 데이터를 질문하고 답변받으려면 대화형 분석 기능인 Agentforce for Analytics(현 Tableau Agent)를 활성화해야 합니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Salesforce Mobile'
+      },
+      {
+        id: 16,
+        q: 'A Tableau Next Consultant is working with a retail client\'s supply chain management team. The warehouse managers complain that they <mark class="kw-q">waste hours every week manually logging in and refreshing dashboards just to check if critical inventory levels have dropped below their safety stock limits</mark>. Which primary feature should the consultant enable to address this issue?',
+        options: {
+          A: 'Data quality notification',
+          B: '<mark class="kw-a">Proactive data alerts</mark>',
+          C: 'Dashboard subscription'
+        },
+        answer: 'B',
+        ko: '사용자가 대시보드를 수동으로 계속 열어보지 않고, 안전 재고 미만 등 특정 임계치 조건이 충족될 때 자동으로 알림을 받으려면 Inspector의 Proactive data alerts를 활성화합니다.',
+        topic: 'Agentic Experiences > Inspector > Proactive Data Alerts'
+      },
+      {
+        id: 17,
+        q: 'A Tableau Next Consultant needs to ensure that <mark class="kw-q">dashboards are branded consistently across all workspaces</mark>. Which feature should be used?',
+        options: {
+          A: '<mark class="kw-a">Org-wide custom color palettes</mark>.',
+          B: 'Dashboard templates only.',
+          C: 'Workspace themes.'
+        },
+        answer: 'A',
+        ko: '모든 워크스페이스 전반에 걸쳐 기업 브랜드 컬러를 일관되게 유지하고 재사용하려면 조직 전체 사용자 지정 색상 팔레트(Org-wide custom color palettes)를 정의해 사용합니다.',
+        topic: 'Visualizations and Dashboards > Org-Wide Custom Color Palettes'
+      },
+      {
+        id: 18,
+        q: 'A new analyst at Coral Cloud Resorts is responsible for the <mark class="kw-q">complete setup of Tableau Next. This includes configuring the platform, managing all users, and overseeing all workspaces and assets</mark>. Which permission set must a Tableau Next Consultant assign to the analyst?',
+        options: {
+          A: 'Tableau Unmetered Self Service Analyst',
+          B: 'Tableau Unmetered Platform Analyst',
+          C: '<mark class="kw-a">Tableau Unmetered Admin</mark>'
+        },
+        answer: 'C',
+        ko: 'Tableau Next 활성화, 플랫폼 설정, 사용자 권한 프로비저닝 및 전체 자산 관리를 수행하려면 최고 관리자 권한 세트인 Tableau Unmetered Admin이 필요합니다.',
+        topic: 'Basic Setup and Admin > Tableau Next Permission Sets > Admin'
+      },
+      {
+        id: 19,
+        q: 'A Tableau Next Consultant is configuring a <mark class="kw-q">Salesforce action in a Tableau Next table visualization that displays Contact records</mark>. The goal is to give sales reps the ability to trigger a screen flow that adds selected Contacts to a Campaign. What is a required configuration step for the action to work correctly?',
+        options: {
+          A: 'Enable the "Multi row Selection" toggle on the table visualization before adding the Salesforce action.',
+          B: 'Create a custom permission set that grants users access to trigger Salesforce actions from Tableau Next visualizations.',
+          C: '<mark class="kw-a">Map the Contact ID field</mark> in the visualization to the Salesforce action.'
+        },
+        answer: 'C',
+        ko: '시각화 데이터에서 특정 Salesforce 레코드에 대한 액션을 실행하려면 해당 레코드의 고유 식별자인 Contact ID 필드를 액션에 매핑해야 합니다.',
+        topic: 'Visualizations and Dashboards > Add Actions to Visualizations > Record ID Mapping'
+      },
+      {
+        id: 20,
+        q: 'A Tableau Next Consultant is asked to <mark class="kw-q">configure proactive alerts</mark> for pipeline metrics. Which <mark class="kw-q">license type is required to set alerts</mark>?',
+        options: {
+          A: '<mark class="kw-a">Creator</mark>.',
+          B: 'Consumer.',
+          C: 'Viewer.'
+        },
+        answer: 'A',
+        ko: '사전 알림(Proactive Alerts) 조건을 생성하고 구성하는 것은 단순 조회가 아닌 작성/구성(Authoring) 권한에 속하므로 Creator 라이선스가 필요합니다.',
+        topic: 'Agentic Experiences > Proactive Data Alerts > Creator License'
+      },
+      {
+        id: 21,
+        q: 'A Tableau Next Consultant needs to <mark class="kw-q">migrate a newly developed Tableau Next semantic model and its associated dashboards from a sandbox to the production environment</mark>. The two environments are part of the <mark class="kw-q">same Salesforce organization hierarchy</mark>. Which deployment method should the consultant use to natively move these assets?',
+        options: {
+          A: 'Data 360 Ingestion API',
+          B: 'Tableau Cloud Site Migration Tool',
+          C: '<mark class="kw-a">Inbound and Outbound Change Sets</mark>'
+        },
+        answer: 'C',
+        ko: '보기 중 동일한 Salesforce 조직 계층(샌드박스 ↔ 프로덕션) 간 메타데이터를 네이티브하게 이동시키는 배포 수단은 Inbound and Outbound Change Sets입니다.',
+        topic: 'Managing Workspaces and Orgs > Deploy Tableau Next Assets'
+      },
+      {
+        id: 22,
+        q: 'A financial services firm requires its Analytics Agent to <mark class="kw-q">consistently provide concise responses and format all currency outputs in Great British Pounds (GBP)</mark>. Where should a Tableau Next Consultant configure these <mark class="kw-q">global formatting and output style rules</mark>?',
+        options: {
+          A: 'Einstein Trust Layer',
+          B: '<mark class="kw-a">Business Preferences</mark>',
+          C: 'Semantic Model Field Description'
+        },
+        answer: 'B',
+        ko: '"항상 간결하게 답변하라", "통화는 GBP로 표시하라" 같은 에이전트 전역 응답 스타일 및 포맷 규칙은 시맨틱 모델의 Business Preferences에 설정합니다.',
+        topic: 'Agentic Experiences > Business Preferences > Response Guidance'
+      },
+      {
+        id: 23,
+        q: 'The client wants <mark class="kw-q">AI-generated insights about Gross Margin %</mark> in Tableau Next. Where is the best place to <mark class="kw-q">define this context for the agent</mark>?',
+        options: {
+          A: 'As a calculated field in the semantic model',
+          B: 'As a scoped dashboard calculated field',
+          C: 'As a <mark class="kw-a">Business Preference</mark>'
+        },
+        answer: 'C',
+        ko: '수식 자체를 만드는 것이 아니라, AI 에이전트가 매출총이익률(Gross Margin %)의 비즈니스 의미나 해석 기준(Context)을 이해하도록 지침을 주는 최적의 위치는 Business Preference입니다.',
+        topic: 'Agentic Experiences > Business Preferences > Tableau Agent Context'
+      },
+      {
+        id: 24,
+        q: 'A Tableau Next Consultant wants to use <mark class="kw-q">size encoding</mark> to highlight the volume of sales for products on a <mark class="kw-q">scatter plot</mark>. However, once the consultant builds the chart, they realize that the <mark class="kw-q">marks are overlapping and high-volume selling products are obscuring lower volume products</mark>. What should the consultant do to improve the visibility of the chart while highlighting differential sales volumes?',
+        options: {
+          A: 'Use a dual axis chart and place the volume of sales on the secondary axis.',
+          B: 'Adjust the <mark class="kw-a">minimum and maximum percentage of the cell</mark> the mark is allowed to occupy.',
+          C: 'Increase the size of the visualization on the dashboard so that the marks are more separated spatially.'
+        },
+        answer: 'B',
+        ko: '상대 크기 인코딩(Relative Size Encoding)에서 마크가 셀 공간을 차지하는 최소/최대 비율(Minimum and Maximum % of cell)을 조정하면 큰 마크가 작은 마크를 가리는 현상을 해결할 수 있습니다.',
+        topic: 'Visualizations and Dashboards > Marks > Size Encoding'
+      },
+      {
+        id: 25,
+        q: 'Universal Containers wants to ensure its users are able to <mark class="kw-q">view, explore, and follow metrics</mark>. What is the <mark class="kw-q">minimum license level</mark> that grants this ability?',
+        options: {
+          A: 'Tableau Next Unmetered Included App',
+          B: '<mark class="kw-a">Tableau Next Unmetered Consumer</mark>',
+          C: 'Tableau Next Unmetered Self-Service Analyst'
+        },
+        answer: 'B',
+        ko: '메트릭을 조회(View), 탐색(Explore), 팔로우(Follow)할 수 있는 최소 권한 레벨은 Tableau Next Unmetered Consumer입니다. (Included App은 사전 패키징된 앱 전용으로 제한됨)',
+        topic: 'Basic Setup and Admin > Tableau Next Licenses > Consumer'
+      },
+      {
+        id: 26,
+        q: 'The client wants <mark class="kw-q">AI-generated insights about Gross Margin %</mark> in Tableau Next. Where is the best place to <mark class="kw-q">define this context for the agent</mark>?',
+        options: {
+          A: 'As a scoped dashboard calculated field',
+          B: 'As a calculated field in the semantic model',
+          C: 'As a <mark class="kw-a">Business Preference</mark>'
+        },
+        answer: 'C',
+        ko: 'AI 에이전트에게 특정 KPI(Gross Margin %)에 대한 비즈니스 해석 컨텍스트를 부여할 때는 시맨틱 모델의 Business Preference에 작성하는 것이 모범 사례입니다.',
+        topic: 'Agentic Experiences > Business Preferences'
+      },
+      {
+        id: 27,
+        q: 'Cloud Kicks stores historical customer transaction data inside <mark class="kw-q">Snowflake</mark>. The marketing team wants to track campaign performance in Tableau Next. However, IT compliance <mark class="kw-q">strictly prohibits creating duplicate copies</mark> of this dataset due to storage costs and security synchronization risks. Which architectural feature should a Tableau Next Consultant implement to meet these requirements?',
+        options: {
+          A: 'Establish a <mark class="kw-a">Zero Copy Data Federation</mark> to map the Snowflake tables as Data Stream Objects (DSOs)',
+          B: 'Create a Mulesoft integration flow that streams the dataset into standard Salesforce custom objects through the REST API.',
+          C: 'Configure a High-Volume Batch Data Transform scheduled to execute a full hourly refresh using an encrypted JDBC connector.'
+        },
+        answer: 'A',
+        ko: '데이터 복제(Duplicate copies)를 엄격히 금지하면서 Snowflake 데이터를 분석하려면 데이터를 물리적으로 이동하지 않고 연결하는 Zero Copy Data Federation을 구축해야 합니다.',
+        topic: 'Data Setup > Data 360 > Snowflake > Zero Copy Data Federation'
+      },
+      {
+        id: 28,
+        q: 'A Tableau Next Consultant needs to ensure that <mark class="kw-q">metrics created in Tableau Next are consistently defined across multiple business units</mark>. Which feature supports this requirement?',
+        options: {
+          A: '<mark class="kw-a">Semantic Data Models (SDMs)</mark>.',
+          B: 'Workspace-level color palettes.',
+          C: 'Dashboard templates.'
+        },
+        answer: 'A',
+        ko: '여러 사업부(Business units)가 동일한 비즈니스 용어와 지표 계산 로직(Single Source of Truth)을 일관되게 공유하도록 보장하는 계층은 Semantic Data Models(SDMs)입니다.',
+        topic: 'Data Setup > Tableau Semantics > Semantic Data Models'
+      },
+      {
+        id: 29,
+        q: 'A Tableau Next Consultant is helping a customer improve their Tableau Agent experience for <mark class="kw-q">trending questions</mark>. Business users frequently ask questions like, "<mark class="kw-q">How has customer satisfaction trended this quarter compared to last?</mark>" but results are inconsistent. What is the most effective enhancement to the semantic model to improve these responses?',
+        options: {
+          A: 'Add a calculated field called "Quarter over Quarter" directly to the semantic data model (SDM).',
+          B: 'Ensure <mark class="kw-a">time dimensions and metrics descriptions</mark> are properly defined.',
+          C: 'Create a new Tableau Agent from scratch with a dedicated time-series subagent.'
+        },
+        answer: 'B',
+        ko: 'Tableau Agent는 기간 대비(QoQ, YoY) 추세 분석을 기본 지원하므로, 별도 계산 필드를 만들 필요 없이 시간 차원(Time dimensions)과 메트릭 설명(Descriptions)을 명확히 정의해 주면 정확도가 크게 향상됩니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Trend Analysis'
+      },
+      {
+        id: 30,
+        q: 'A Tableau Next Consultant has <mark class="kw-q">shared a workspace with a group of users and granted them Editor access</mark> at the workspace level. However, <mark class="kw-q">one of the users reports that they are still unable to edit a dashboard</mark> within that workspace. What is the most likely reason for this issue?',
+        options: {
+          A: 'Only the Workspace Owner can grant Editor access to dashboards within a workspace, regardless of the role assigned at the workspace level.',
+          B: 'Editor access granted at the workspace level is not inherited by dashboards, visualizations, or semantic models within that workspace.',
+          C: 'The user <mark class="kw-a">does not have the required permission set</mark> to edit assets in Tableau Next, and <mark class="kw-a">sharing cannot override permissions</mark> set by the administrator.'
+        },
+        answer: 'C',
+        ko: '워크스페이스 공유(Sharing)로 Editor 권한을 주더라도 사용자의 기본 권한 세트(Permission Set)에 편집 권한이 없으면 편집할 수 없습니다. 공유 설정은 관리자 권한 세트를 초월(Override)할 수 없습니다.',
+        topic: 'Managing Workspaces and Orgs > Workspace Sharing > Permission Sets'
+      },
+      {
+        id: 31,
+        q: 'Before launching a dashboard in Tableau Next, a Tableau Next Consultant gives the appropriate team <mark class="kw-q">View access to the dashboard\'s workspace</mark>. Which <mark class="kw-q">other access consideration</mark> should the consultant verify before rolling this dashboard out to end users?',
+        options: {
+          A: 'The end users have explicitly been granted Edit access on the underlying Data 360 objects within the dashboard\'s semantic model.',
+          B: 'The end users have at least a Tableau Next Platform or Self Service Analyst permission set.',
+          C: 'The end users have <mark class="kw-a">access to the underlying data space</mark> containing the dashboard\'s semantic model.'
+        },
+        answer: 'C',
+        ko: 'Tableau Next 워크스페이스 공유 권한과 Data 360 데이터 접근 권한은 별개입니다. 사용자가 대시보드 데이터를 보려면 시맨틱 모델이 속한 Data Space(및 객체/필드)에 대한 접근 권한도 반드시 있어야 합니다.',
+        topic: 'Managing Workspaces and Orgs > Asset Sharing > Data Spaces'
+      },
+      {
+        id: 32,
+        q: 'A Tableau Next Consultant wants to <mark class="kw-q">programmatically update the color schema</mark> of a Tableau Next visualization. Which tool is most appropriate to meet this requirement?',
+        options: {
+          A: 'The Semantic Layer DX VS Code Extension',
+          B: 'Salesforce CLI',
+          C: 'The <mark class="kw-a">Tableau Next REST Connect API</mark>'
+        },
+        answer: 'C',
+        ko: 'Tableau Next 시각화의 색상 스키마나 속성을 코드(프로그래밍 방식)로 생성·수정하려면 `/tableau/visualizations` 엔드포인트를 제공하는 Tableau Next REST Connect API를 사용해야 합니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Connect REST API'
+      },
+      {
+        id: 33,
+        q: 'Cloud Kicks wants to <mark class="kw-q">track and analyze user dashboard interactions</mark> with its Tableau Next assets for <mark class="kw-q">governance and adoption monitoring</mark>. Which capability should a Tableau Next Consultant activate to begin collecting user interaction data?',
+        options: {
+          A: '<mark class="kw-a">User Interaction Logging</mark>',
+          B: 'Tableau Next Auditing',
+          C: 'Session Tracing Data Model'
+        },
+        answer: 'A',
+        ko: '사용자의 대시보드 조회, 클릭 등 상호작용 이벤트를 수집해 활용도(Adoption)와 거버넌스를 모니터링하려면 User Interaction Logging 기능을 활성화해야 합니다.',
+        topic: 'Basic Setup and Admin > User Interaction Logging'
+      },
+      {
+        id: 34,
+        q: 'Which statement accurately describes a <mark class="kw-q">parameter within a Tableau Next semantic model</mark>?',
+        options: {
+          A: 'It is a <mark class="kw-a">dynamic variable users can use to input values</mark> that can change a dashboard\'s calculations or filters.',
+          B: 'It is a static value that defines the relationship between two data model objects (DMOs) within the semantic model.',
+          C: 'It is a security setting that restricts access to the semantic model.'
+        },
+        answer: 'A',
+        ko: '파라미터(Parameter)는 사용자가 직접 값을 입력하거나 선택해 계산 필드, 필터, 기준선 등을 동적으로 변화시킬 수 있게 해주는 동적 변수입니다.',
+        topic: 'Data Setup > Semantic Models > Parameters'
+      },
+      {
+        id: 35,
+        q: 'A Tableau Next Consultant is shadowing a client\'s business analyst who is building a new profitability dashboard in Tableau Next. The analyst knows exactly the business logic they need for a complex "Year-over-Year Weighted Margin" metric, but they are new to the platform and <mark class="kw-q">keep getting syntax errors when trying to write the formula</mark>. How does <mark class="kw-q">generative AI</mark> in Tableau Next assist the analyst in this scenario?',
+        options: {
+          A: 'By running a batch transform in the background to pre-calculate the metric',
+          B: 'By allowing the user to <mark class="kw-a">describe the calculation in natural language to generate the formula</mark>',
+          C: 'By creating a calculation field using the functions that matches and validates the criteria'
+        },
+        answer: 'B',
+        ko: 'Draft with Einstein 등 생성형 AI 기능을 활용하면 복잡한 수식 문법을 몰라도 원하는 계산 로직을 자연어(Natural Language)로 설명하여 수식을 자동 생성할 수 있습니다.',
+        topic: 'Agentic Experiences > Generative AI > Draft with Einstein'
+      },
+      {
+        id: 36,
+        q: 'A Tableau Next Consultant is asked to <mark class="kw-q">configure proactive alerts for metrics</mark>. Which <mark class="kw-q">prerequisite</mark> must be met before alerts can be created?',
+        options: {
+          A: 'The metric must be followed by the user.',
+          B: 'The <mark class="kw-a">metric must be defined in a semantic model</mark>.',
+          C: 'The metric must be embedded in a dashboard.'
+        },
+        answer: 'B',
+        ko: 'Inspector 사전 알림은 시맨틱 모델을 기반으로 정의된 거버넌스 메트릭을 모니터링하므로, 알림을 생성하려면 먼저 시맨틱 모델에 메트릭이 정의되어 있어야 합니다.',
+        topic: 'Agentic Experiences > Inspector Proactive Data Alerts > Metrics'
+      },
+      {
+        id: 37,
+        q: 'A Tableau Next Consultant needs to <mark class="kw-q">explicitly define an inner join between two data objects to create a new, single abstract table</mark> for their semantic model. Which feature should the consultant use?',
+        options: {
+          A: '<mark class="kw-a">Logical View</mark>',
+          B: 'Standard Relationship',
+          C: 'Calculated Insight'
+        },
+        answer: 'A',
+        ko: '일반 관계(Standard Relationship)는 테이블을 분리된 상태로 유지하지만, 두 객체를 Inner Join 등으로 결합해 하나의 단일 추상 테이블처럼 다루려면 Logical View를 사용합니다.',
+        topic: 'Data Setup > Tableau Semantics > Logical Views'
+      },
+      {
+        id: 38,
+        q: 'Cloud Kicks (CK) is designing a unified Customer 360 semantic data model (SDM). CK requires <mark class="kw-q">strict row level security (RLS)</mark> so that regional sales managers can only query and view accounts within their assigned territories. What is the <mark class="kw-q">recommended best practice</mark> for enforcing this security requirement in Tableau Next?',
+        options: {
+          A: 'Apply a dynamic USERNAME() filter directly within the semantic model\'s settings.',
+          B: 'Apply <mark class="kw-a">data access and masking policies at the Data 360/Data Object layer</mark>.',
+          C: 'Create a separate, cloned semantic model for every individual regional sales manager.'
+        },
+        answer: 'B',
+        ko: 'Data 360 DLO/DMO 기반 아키텍처에서는 과거의 USERNAME() 필터 대신, 가장 하위 데이터 계층인 Data 360/Data Object 계층에 접근 및 마스킹 정책(Governance Policies)을 적용하는 것이 모범 사례입니다.',
+        topic: 'Data Setup > Data 360 Governance > Row-Level Security'
+      },
+      {
+        id: 39,
+        q: 'How should a Tableau Next Consultant <mark class="kw-q">handle unjoined data objects</mark> to ensure an agent can confidently interpret the semantic data model and avoid generating invalid responses?',
+        options: {
+          A: 'Leave them isolated so the agent only queries them when specifically prompted.',
+          B: 'Hide them using a Business Preference.',
+          C: '<mark class="kw-a">Link or remove objects</mark> to ensure a <mark class="kw-a">single connected cluster</mark>.'
+        },
+        answer: 'C',
+        ko: '조인되지 않고 고립된 테이블(Island tables)이 있으면 AI 에이전트가 잘못된 추론을 할 수 있으므로, 관계를 연결하거나 불필요한 객체를 제거해 단일 연결 클러스터(Single connected cluster)를 만들어야 합니다.',
+        topic: 'Data Setup > Semantic Model AI Readiness > Connected Model Structure'
+      },
+      {
+        id: 40,
+        q: 'An Agentforce Sales customer approaches a Tableau Next Consultant asking for analytics on <mark class="kw-q">pipeline health and rep performance</mark>. They have <mark class="kw-q">no existing analytics investment, want minimal setup time, and have no plans to build custom dashboards</mark>. What should the consultant recommend to meet this requirement?',
+        options: {
+          A: 'The <mark class="kw-a">Tableau Next Sales Insights app</mark>',
+          B: 'Custom Lightning web component with required analytics',
+          C: 'Full standalone Tableau Next Creator licenses'
+        },
+        answer: 'A',
+        ko: '커스텀 대시보드 구축 없이 최소한의 설정 시간으로 파이프라인 건전성과 영업사원 실적을 바로 분석하려면 사전 구성된 패키지 앱인 Tableau Next Sales Insights app을 도입하는 것이 최적입니다.',
+        topic: 'Basic Setup and Admin > Tableau Next Sales Insights > Packaged Analytics'
+      },
+      {
+        id: 41,
+        q: 'A team at Universal Containers collaborates frequently in Slack. The goal is to <mark class="kw-q">share a Tableau Next metric within a Slack canvas, ensuring it appears as a rich preview where the data regularly refreshes</mark> for each team member. All team members have appropriately assigned licenses. Which procedure should a Tableau Next Consultant instruct a user to follow to achieve this?',
+        options: {
+          A: 'Use the \'Share\' button from Tableau Next to send a message directly to the Slack canvas.',
+          B: '<mark class="kw-a">Paste a link</mark> to the metric into the Slack canvas and <mark class="kw-a">select \'Card\' from the \'Paste As\' menu</mark>.',
+          C: 'Take a snapshot image of the metric and upload it to the Slack canvas.'
+        },
+        answer: 'B',
+        ko: 'Slack Canvas에서 데이터가 주기적으로 새로고침되는 라이브 카드 형태로 메트릭을 임베드하려면 메트릭 URL을 붙여넣은 뒤 "Paste As" 메뉴에서 "Card"를 선택해야 합니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack > Slack Canvas'
+      },
+      {
+        id: 42,
+        q: 'A Tableau Next Consultant receives a request from a business user to help troubleshoot an issue with <mark class="kw-q">setting data alerts using Tableau Agent</mark>. The consultant verifies that the business user has been granted a <mark class="kw-q">Tableau Next Consumer license</mark> and is accessing Tableau Agent from a page with Tableau Next on it. Which reason explains why the business user is unable to set the alert?',
+        options: {
+          A: 'They do not have access to the metric specified.',
+          B: 'A fallback semantic model has not been set for Tableau Agent',
+          C: 'Only <mark class="kw-a">Tableau Next Creators can set data alerts</mark>.'
+        },
+        answer: 'C',
+        ko: 'Consumer 라이선스 사용자는 대시보드와 메트릭을 조회할 수만 있으며, 사전 데이터 알림(Data Alerts)을 생성·설정하는 권한은 오직 Tableau Next Creator에게만 부여됩니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Proactive Data Alerts > Creator Permissions'
+      },
+      {
+        id: 43,
+        q: 'During a Tableau Next implementation, a Tableau Next Consultant is explaining to the admin team when <mark class="kw-q">Agent Scoping</mark> for Tableau Agent actually takes effect. <mark class="kw-q">When is Agent Scoping used</mark>?',
+        options: {
+          A: 'When a user asks Tableau Agent a question <mark class="kw-a">with no clear context from a page that doesn\'t contain Tableau Next assets</mark>',
+          B: 'Every time a user asks Tableau Agent a question, regardless of which page they are on',
+          C: 'Only when a user asks Tableau Agent a question from a metric details page with more than one semantic model attached'
+        },
+        answer: 'A',
+        ko: 'Agent Scoping은 Slack이나 일반 페이지처럼 현재 화면에 특정 대시보드·메트릭 컨텍스트가 없는(Contextless) 상황에서 에이전트가 검색할 기본(Fallback) 시맨틱 모델 목록을 지정할 때 작동합니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Agent Scoping'
+      },
+      {
+        id: 44,
+        q: 'What is a <mark class="kw-q">prerequisite</mark> for using generative AI to create calculated fields using <mark class="kw-q">multi-turn, natural language</mark>?',
+        options: {
+          A: 'Using the Draft with Einstein feature in Tableau Semantics',
+          B: 'Activating Agent Optimization via Setup',
+          C: 'An <mark class="kw-a">active Tableau Agent with the Data Connection and Analytics Creation Subagent</mark>'
+        },
+        answer: 'C',
+        ko: '단발성 수식 생성(Draft with Einstein)을 넘어 에이전트와 대화를 주고받으며(Multi-turn) 계산 필드를 다듬고 생성하려면 Data Connection and Analytics Creation Subagent가 포함된 활성 Tableau Agent가 필수입니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Conversational Calculated Fields'
+      },
+      {
+        id: 45,
+        q: 'A Tableau Next Consultant wants to <mark class="kw-q">use color to identify products in a table that have an average discount above a user set threshold</mark> in a visualization. The consultant creates a <mark class="kw-q">parameter</mark> on the dashboard for the user to specify the value. Which approach should the consultant take to have the table highlight respond to the value set in the parameter?',
+        options: {
+          A: 'Create a <mark class="kw-a">calculated field that returns True</mark> if the average discount is greater than the parameter, <mark class="kw-a">place that calculated field on the Colors Mark</mark>, and set the color to the desired value.',
+          B: 'Add the visualization to the dashboard, and then use the Formatting panel to apply conditional formatting to change the background color of the text in the table when the average discount is greater than the parameter value.',
+          C: 'Create a calculated field that returns True if the average discount is greater than the parameter, and then create two visualizations for the true and false products that have different colored backgrounds depending on whether the calculated field is True or False.'
+        },
+        answer: 'A',
+        ko: '사용자 입력 파라미터에 따라 테이블 시각화의 색상을 동적으로 바꾸는 표준 패턴은 [파라미터 생성 → 조건을 판별하는 Boolean 계산 필드 생성 → Marks의 Color에 배치]입니다.',
+        topic: 'Visualizations and Dashboards > Parameters > Calculated Fields > Color Encoding'
+      },
+      {
+        id: 46,
+        q: 'A Tableau Next Consultant has completed all the required Salesforce setup steps for Agentforce for Analytics in Slack. However, when the consultant tests it in Slack, they\'re <mark class="kw-q">not seeing the Agentforce icon on a Tableau Next metric card</mark>. The consultant confirms that the agent is built from the Analytics and Visualization template and uses the Data Analysis subagent. What is an <mark class="kw-q">additional criteria</mark> that must be met for the icon to appear?',
+        options: {
+          A: 'The metric or dashboard must be shared from a Personal Org in Tableau Next.',
+          B: 'The <mark class="kw-a">Analytics and Visualization Agent must be installed in Slack and enabled in the workspace</mark>.',
+          C: 'Only a Tableau Next Administrator can trigger the Agentforce icon on behalf of other users.'
+        },
+        answer: 'B',
+        ko: 'Salesforce 내부에서 에이전트를 생성했더라도, 실제 Slack 메트릭 카드에 Agentforce 아이콘이 나타나려면 해당 에이전트 앱이 Slack 워크스페이스에 설치(Installed)되고 활성화(Enabled)되어 있어야 합니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack'
+      },
+      {
+        id: 47,
+        q: 'A Tableau Next Consultant <mark class="kw-q">shares a metric in Slack that contains sensitive data</mark> governed by Data 360 policies. A <mark class="kw-q">user who does not have a Tableau Next license views the shared message in Slack and can see the metric image</mark>. The consultant is concerned there\'s a problem with the data security setup. Which statement correctly describes this behavior?',
+        options: {
+          A: 'The shared metric is fully interactive for all Slack users regardless of their Tableau Next license, as data governance policies are only enforced within the Tableau Next environment.',
+          B: 'The image is not visible to users without a Tableau Next license, as Tableau Next permissions are enforced at the point of viewing the shared message in Slack.',
+          C: 'The <mark class="kw-a">sender\'s permissions and governance policies at the time of sharing is respected</mark>. Anyone who can view the message can see the <mark class="kw-a">static image</mark>.'
+        },
+        answer: 'C',
+        ko: '일반 Slack 메시지로 공유된 미리보기는 공유 시점 발신자(Sender)의 권한으로 생성된 정적 스냅샷 이미지(Static image)이므로 해당 Slack 메시지를 볼 수 있는 사람이라면 누구나 이미지를 볼 수 있습니다. (반면 Slack Canvas Card는 조회자별 권한 검증)',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack > Shared Previews'
+      },
+      {
+        id: 48,
+        q: 'Cloud Kicks (CK) wants to scale out its semantic data tier but has limited Tableau Next Consultant resources. CK wants to identify tasks where <mark class="kw-q">Tableau Agent\'s generative AI capabilities</mark> can directly accelerate the delivery of Tableau Next components. Which task can Tableau Agent <mark class="kw-q">directly perform within the semantic data model configuration canvas</mark>?',
+        options: {
+          A: '<mark class="kw-a">Drafting complex formulas and individual field level business descriptions</mark>',
+          B: 'Creating identity resolution rules and data model object mappings',
+          C: 'Building dashboards and visualizations'
+        },
+        answer: 'A',
+        ko: '시맨틱 데이터 모델 캔버스 내에서 생성형 AI는 자연어를 통한 복잡한 계산 필드 수식 초안 작성(Drafting formulas)과 개별 필드의 비즈니스 설명(Field descriptions) 자동 생성을 직접 수행합니다.',
+        topic: 'Agentic Experiences > Generative AI > Semantic Models'
+      },
+      {
+        id: 49,
+        q: 'Cloud Kicks has built a highly curated <mark class="kw-q">semantic data model (SDM) in Tableau Next</mark> containing all of its business rules, metric definitions, and generative AI field descriptions. However, <mark class="kw-q">another team of analysts want to use this exact same business logic to build custom visualizations in Tableau Cloud</mark>. What should the Tableau Next Consultant recommend to this team?',
+        options: {
+          A: '<mark class="kw-a">Connect to the SDM directly from Tableau Cloud using the Tableau Semantics native connector</mark>.',
+          B: 'They can connect to the Data 360 objects directly and rejoin them in the data model.',
+          C: 'Export the semantic model as a data kit and deploy it to their Tableau Cloud instance.'
+        },
+        answer: 'A',
+        ko: 'Tableau Cloud나 Tableau Desktop에서는 조인을 다시 만들거나 Data Kit으로 내보낼 필요 없이, 네이티브 "Tableau Semantics 커넥터"를 통해 Tableau Next의 SDM에 직접 연결해 동일한 비즈니스 로직을 재사용할 수 있습니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Semantics Connector'
+      },
+      {
+        id: 50,
+        q: 'A Tableau Next Consultant is looking to <mark class="kw-q">share a newly created workspace with a group of 50 end users</mark> and wants to <mark class="kw-q">avoid having to add users individually</mark>. Which feature should the consultant use to solve for this?',
+        options: {
+          A: 'Custom Permission Sets',
+          B: 'Shared Data Spaces',
+          C: '<mark class="kw-a">Analytics Groups</mark>'
+        },
+        answer: 'C',
+        ko: '다수의 사용자(예: 50명)를 일일이 추가하지 않고 하나의 관리 단위로 묶어 워크스페이스나 분석 자산을 한 번에 공유하려면 Analytics Groups를 사용합니다.',
+        topic: 'Managing Workspaces and Orgs > Analytics Groups'
+      },
+      {
+        id: 51,
+        q: 'A Tableau Next Consultant has created a new semantic model and wants to identify potential metadata gaps that might confuse the Analytics Agent. Which tool provides an <mark class="kw-q">automated "Readiness Score" and actionable suggestions</mark> to improve the model\'s clarity for the AI?',
+        options: {
+          A: '<mark class="kw-a">Optimize Model</mark>',
+          B: 'Q & A Calibration',
+          C: 'Business Preferences'
+        },
+        answer: 'A',
+        ko: '시맨틱 모델 빌더에서 모델의 AI 준비도(Readiness Score/Strength)를 자동 진단하고 메타데이터 보완을 위한 실행 가능한 권장 사항을 제시하는 도구는 Optimize Model입니다.',
+        topic: 'Data Setup > Semantic Model AI Optimization > Optimize Model'
+      },
+      {
+        id: 52,
+        q: 'Cloud Kicks (CK) uses CRM Analytics (CRMA) for operational embedded reporting within its Agentforce Sales console and Tableau Cloud for historical deep-dive executive dashboards. CK is now evaluating the <mark class="kw-q">addition of Tableau Next to this multi-platform ecosystem</mark>. Which statement accurately describes the <mark class="kw-q">distinct positioning benefit</mark> of adding Tableau Next?',
+        options: {
+          A: 'Tableau Next replaces the need for CRMA and Tableau Cloud.',
+          B: 'Tableau Next acts as an extraction tool designed to convert Tableau Cloud Published Data Sources (PDSs) into data model objects (DMOs).',
+          C: 'Tableau Next adds an <mark class="kw-a">actionable conversational intelligence</mark> to CK\'s existing analytics stack.'
+        },
+        answer: 'C',
+        ko: 'Tableau Next는 기존 CRMA나 Tableau Cloud를 강제로 대체하는 도구가 아니라, 거버넌스 시맨틱 계층과 Agentforce AI를 결합해 실행 가능한 대화형 인텔리전스(Actionable conversational intelligence)를 더해주는 플랫폼입니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Next Positioning'
+      },
+      {
+        id: 53,
+        q: 'A Tableau Next Consultant needs to <mark class="kw-q">migrate dashboards from a sandbox org to production</mark>. Which deployment mechanism should be used?',
+        options: {
+          A: '<mark class="kw-a">Data kits</mark>.',
+          B: 'CSV export/import.',
+          C: 'Manual recreation.'
+        },
+        answer: 'A',
+        ko: '샌드박스에서 개발한 대시보드와 시맨틱 모델 등의 분석 자산을 프로덕션 조직으로 안전하게 마이그레이션하는 공식 배포 메커니즘은 Data kits입니다.',
+        topic: 'Managing Workspaces and Orgs > Sandbox Development > Data Kits'
+      },
+      {
+        id: 54,
+        q: 'A Tableau Next Consultant wants to <mark class="kw-q">implement a Tableau Agent</mark> within Tableau Next to provide conversational insights and automated chart summaries for its sales operations managers. The deployment strategy requires <mark class="kw-q">using a preconfigured platform framework</mark> to accelerate the setup. How should the consultant deploy this specific conversational analytics capability?',
+        options: {
+          A: 'Use the Einstein Discovery Prediction template.',
+          B: 'Use a template from Tableau Next Marketplace.',
+          C: 'Use the <mark class="kw-a">Analytics and Visualization template</mark>.'
+        },
+        answer: 'C',
+        ko: '대화형 인사이트와 자동 차트 요약을 제공하는 Tableau Agent를 빠르게 구축하려면 Agentforce Builder에서 사전 구성된 "Analytics and Visualization template"을 사용해야 합니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Analytics and Visualization Template'
+      },
+      {
+        id: 55,
+        q: 'A Tableau Next Consultant is advising a customer on <mark class="kw-q">when to use Tableau Agent versus building a traditional Tableau Next dashboard</mark>. Which scenario is the <mark class="kw-q">best fit for Tableau Agent</mark>?',
+        options: {
+          A: 'An analyst who requests to build a data science workflow',
+          B: 'A chief financial officer (CFO) who asks for a fixed, one paged, monthly close report to share with the board',
+          C: 'A sales manager asking, "<mark class="kw-a">What are my top accounts by Annual Contract Value (ACV) this quarter?</mark>"'
+        },
+        answer: 'C',
+        ko: '고정된 정기 보고서는 전통적인 대시보드가 적합하며, Tableau Agent는 사용자가 자연어로 즉석에서 질문(예: Top-N, 집계, 비교)하고 시각적 답변을 얻는 탐색적 대화형 분석에 최적화되어 있습니다.',
+        topic: 'Agentic Experiences > Conversational Analytics > Supported Questions'
+      },
+      {
+        id: 56,
+        q: 'Universal Containers connected an <mark class="kw-q">external Model Context Protocol (MCP)-compliant AI client to the Tableau Next MCP server</mark> so analysts can query their data from that client. During rollout, an analyst asks the Tableau Next Consultant <mark class="kw-q">how data access is determined</mark> when they query through the external client instead of signing in to Tableau Next directly. Which statement best describes how the integration governs what each analyst can access?',
+        options: {
+          A: 'Access is set by the permissions configured on the MCP connector during integration setup.',
+          B: 'Each analyst queries <mark class="kw-a">under their own authenticated identity</mark>.',
+          C: 'The data is retrieved into the external AI client, which then applies its own access controls.'
+        },
+        answer: 'B',
+        ko: 'Tableau Next MCP 서버 세션은 OAuth로 인증된 개별 사용자 본인의 자격 증명(Authenticated identity) 하에 실행되므로, 사용자의 프로필·권한 세트·RLS 규칙이 그대로 적용됩니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Next MCP Server'
+      },
+      {
+        id: 57,
+        q: 'A Tableau Next Consultant has developed a semantic model and downstream assets using the <mark class="kw-q">Published Data Source (PDS) connector from Tableau Cloud</mark>. Their test end user has the correct permissions and access to the workspace, semantic model, and assets, but is <mark class="kw-q">unable to see anything when they open the assets</mark> in Tableau Next. What is a potential reason for the lack of visibility?',
+        options: {
+          A: 'The end user <mark class="kw-a">does not have access to the PDS within Tableau Cloud</mark>.',
+          B: 'The end user does not have access to the underlying data lake object (DLO) in Data 360.',
+          C: 'The end user does not have a Tableau Next license.'
+        },
+        answer: 'A',
+        ko: 'Tableau Cloud의 Published Data Source(PDS)에 직접 연결된 모델은 쿼리와 행 수준 보안이 PDS에서 상속되므로, 사용자가 Tableau Cloud 내의 원본 PDS 접근 권한이 없으면 데이터가 보이지 않습니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Published Data Sources'
+      },
+      {
+        id: 58,
+        q: 'A business analyst wants to <mark class="kw-q">quickly explore relationships between variables in Tableau Next without building a full dashboard</mark>. Which feature should they use?',
+        options: {
+          A: '<mark class="kw-a">Insights tab</mark>.',
+          B: 'Dashboard templates.',
+          C: 'Data kits.'
+        },
+        answer: 'A',
+        ko: '전체 대시보드를 처음부터 구축하는 부담 없이 변수 간의 관계와 데이터 패턴을 빠르게 탐색하고 조사할 때는 Insights tab을 사용합니다.',
+        topic: 'Visualizations and Dashboards > Insights > Exploratory Analysis'
+      },
+      {
+        id: 59,
+        q: 'During a discovery call, a client tells their Tableau Next Consultant that they love the idea of <mark class="kw-q">embedding the Analytics and Visualization Agent into an external portal, but that they have three dashboards on the same page</mark>: Sales Performance, Risk Exposure, and Regional Revenue. What is true about the agent\'s capabilities in this scenario?',
+        options: {
+          A: 'The agent can only focus on one dashboard at a time; users need to manually switch which dashboard the agent is connected to depending on what they want to ask.',
+          B: 'The agent can be configured to support <mark class="kw-a">Multi-Component mode</mark> where it <mark class="kw-a">automatically becomes aware of all dashboards displayed on the page</mark>.',
+          C: 'The agent can handle multiple dashboards, but only if all of them are built from the same semantic model; otherwise, it treats each dashboard independently.'
+        },
+        answer: 'B',
+        ko: 'Tableau Next Embedding SDK의 AnalyticsAgent는 `contextConfig` 속성을 생략할 경우 Multi-Component 모드로 동작하여, 같은 페이지에 임베드된 모든 대시보드와 메트릭 컨텍스트를 자동으로 인식합니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Embedding SDK > Multi-Component Mode'
+      },
+      {
+        id: 60,
+        q: 'A data analyst at Cloud Kicks has been tasked with <mark class="kw-q">creating and sharing Tableau Next assets, including workspaces and dashboards</mark>. The user <mark class="kw-q">also needs to manage a Personal Org</mark>. They have been assigned a Tableau Next Creator license. Which permission set should a Tableau Next Consultant assign to this user to fulfill these requirements?',
+        options: {
+          A: 'Tableau Next Platform Analyst',
+          B: 'Tableau Next Business User',
+          C: '<mark class="kw-a">Tableau Next Self-Service Analyst</mark>'
+        },
+        answer: 'C',
+        ko: 'Creator 라이선스를 기반으로 Personal Org를 소유·관리하면서 셀프서비스 방식으로 워크스페이스와 대시보드를 생성 및 공유하는 페르소나는 Tableau Next Self-Service Analyst입니다.',
+        topic: 'Managing Workspaces and Orgs > Personal Org > Self-Service Analyst'
+      },
+      {
+        id: 61,
+        q: 'A Tableau Next Consultant wants to <mark class="kw-q">enable conversational analytics for marketing data stored in Snowflake</mark>. What is required?',
+        options: {
+          A: '<mark class="kw-a">Connect Snowflake to Data 360 and build a semantic model</mark>.',
+          B: 'Export Snowflake data to CSV and upload.',
+          C: 'Build dashboards directly in Snowflake.'
+        },
+        answer: 'A',
+        ko: 'Tableau Agent의 대화형 분석은 AI 준비가 완료된 시맨틱 모델 위에서 작동하므로, 먼저 Snowflake를 Data 360에 연결한 뒤 시맨틱 모델을 구축해야 합니다.',
+        topic: 'Data Setup > Snowflake Integration > Tableau Semantics'
+      },
+      {
+        id: 62,
+        q: 'A Tableau Next Consultant is demonstrating how <mark class="kw-q">Tableau Agent provides transparency for its responses</mark>. A user asks Tableau Agent a question and receives a response with a visualization. The user now needs to <mark class="kw-q">examine how the agent arrived at the response</mark>. Which action must the user take in Tableau Agent to see this information?',
+        options: {
+          A: 'Select \'<mark class="kw-a">Sources</mark>\' to review the analysis details.',
+          B: 'Select \'Details\' to inspect the visualization properties.',
+          C: 'Select \'Recalculate\' to review the query logs.'
+        },
+        answer: 'A',
+        ko: 'Tableau Agent가 답변과 시각화를 생성할 때 어떤 데이터 소스와 메트릭, 추론 과정을 거쳤는지 투명하게 검증하려면 답변 하단의 "Sources"를 선택합니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Sources > Response Transparency'
+      },
+      {
+        id: 63,
+        q: 'A Tableau Next Consultant is asked to configure <mark class="kw-q">agent scoping</mark>. What is the <mark class="kw-q">purpose</mark>?',
+        options: {
+          A: 'To <mark class="kw-a">route questions to the correct semantic model in contextless scenarios</mark>.',
+          B: 'To enforce RLS.',
+          C: 'To define dashboard templates.'
+        },
+        answer: 'A',
+        ko: 'Agent Scoping의 목적은 대시보드나 메트릭 화면 밖(컨텍스트가 없는 상태, 예: Slack)에서 질문이 들어올 때 에이전트가 탐색할 적절한 대체(Fallback) 시맨틱 모델로 질문을 라우팅하는 것입니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Agent Scoping'
+      },
+      {
+        id: 64,
+        q: 'A Tableau Next Consultant needs to <mark class="kw-q">migrate a newly developed Tableau Next semantic model and its associated dashboards from a sandbox to the production environment</mark>. The two environments are part of the <mark class="kw-q">same Salesforce organization hierarchy</mark>. Which deployment method should the consultant use to natively move these assets?',
+        options: {
+          A: '<mark class="kw-a">Inbound and Outbound Change Sets</mark>',
+          B: 'Data 360 Ingestion API',
+          C: 'Tableau Cloud Site Migration Tool'
+        },
+        answer: 'A',
+        ko: '동일한 Salesforce 조직 계층(샌드박스 → 프로덕션) 내에서 메타데이터 API 기반으로 분석 자산을 네이티브 배포할 때는 Inbound and Outbound Change Sets를 사용합니다.',
+        topic: 'Managing Workspaces and Orgs > Deploy Tableau Next Assets'
+      },
+      {
+        id: 65,
+        q: 'A Tableau Next Consultant is adding a <mark class="kw-q">field description</mark> to a new calculated field. What are <mark class="kw-q">characteristics of a good field description</mark>?',
+        options: {
+          A: 'It\'s detailed, extensive, and describes the calculation.',
+          B: 'It\'s simple, short, and contains standard formatting.',
+          C: 'It\'s <mark class="kw-a">clear, concise, and contextual to the business itself</mark>.'
+        },
+        answer: 'C',
+        ko: 'AI 에이전트가 필드의 용도를 정확히 파악하려면 기술적인 수식 나열이나 지나치게 긴 설명 대신, 명확하고 간결하며 비즈니스 맥락(Contextual to the business)이 담긴 설명을 작성해야 합니다.',
+        topic: 'Data Setup > Semantic Model AI Readiness > Field Metadata'
+      },
+      {
+        id: 66,
+        q: 'A Tableau Next Consultant is asked to configure <mark class="kw-q">streaming data ingestion</mark>. <mark class="kw-q">Where is the output written</mark>?',
+        options: {
+          A: '<mark class="kw-a">Data Stream Object (DSO)</mark>.',
+          B: 'Data Lake Object (DLO).',
+          C: 'Semantic Model (SDM).'
+        },
+        answer: 'A',
+        ko: '실시간 스트리밍 데이터 수집(Streaming data ingestion) 파이프라인을 통해 유입되는 데이터의 출력 대상은 Data Stream Object(DSO)입니다.',
+        topic: 'Data Setup > Streaming Data Ingestion > Data Stream Objects'
+      },
+      {
+        id: 67,
+        q: 'A Tableau Next Consultant is asked to configure <mark class="kw-q">semantic models</mark> for sales and service data. What is the <mark class="kw-q">benefit of semantic models</mark>?',
+        options: {
+          A: '<mark class="kw-a">Unified definitions across dashboards and metrics</mark>.',
+          B: 'Faster dashboard rendering only.',
+          C: 'Automatic RLS enforcement without configuration.'
+        },
+        answer: 'A',
+        ko: '시맨틱 모델의 핵심 이점은 영업·서비스 등 여러 부서의 대시보드, 메트릭, AI 에이전트가 모두 동일한 비즈니스 정의와 계산 로직(Unified definitions)을 공유하게 하는 것입니다.',
+        topic: 'Data Setup > Tableau Semantics > Semantic Models'
+      },
+      {
+        id: 68,
+        q: 'A Tableau Next Consultant is asked to configure <mark class="kw-q">row-level security (RLS) for sensitive HR data</mark>. <mark class="kw-q">Where should this be defined</mark>?',
+        options: {
+          A: 'In the <mark class="kw-a">semantic model</mark>.',
+          B: 'In the dashboard filters.',
+          C: 'In the visualization properties.'
+        },
+        answer: 'A',
+        ko: '대시보드 필터나 시각화 속성은 단순 화면 표시 제어일 뿐 보안이 아니므로, 민감한 인사(HR) 데이터의 행 수준 보안(RLS)은 하위 모든 분석 경험에 일괄 적용되도록 시맨틱 모델 계층에 정의해야 합니다.',
+        topic: 'Data Setup > Semantic Models > Row-Level Security'
+      },
+      {
+        id: 69,
+        q: 'A Tableau Next Consultant has <mark class="kw-q">applied several filters to a dashboard and wants to share the link</mark> with a colleague so they see the exact same filtered view. However, the colleague reports that upon opening the link, the <mark class="kw-q">dashboard opens without any filters applied</mark>. What is the most likely cause of this behavior?',
+        options: {
+          A: 'The filters applied to a dashboard cannot be shared via a link in Tableau Next, as only the default view is supported.',
+          B: 'The consultant copied the link using a <mark class="kw-a">Copy Link, which shares the dashboard without any filters or modifications applied</mark>.',
+          C: 'The colleague does not have the required permission set to view filtered dashboards shared via a link in Tableau Next.'
+        },
+        answer: 'B',
+        ko: '일반적인 대시보드 자산 링크 복사(Copy Link)는 사용자가 임시로 적용한 필터 상태가 아닌 대시보드의 기본(Default) 상태 URL을 공유하기 때문에 필터가 풀린 상태로 열리게 됩니다.',
+        topic: 'Visualizations and Dashboards > Dashboard Sharing > Copy Link'
+      },
+      {
+        id: 70,
+        q: 'A Tableau Next Consultant is asked to configure <mark class="kw-q">batch data transforms</mark>. <mark class="kw-q">Where is the output written</mark>?',
+        options: {
+          A: '<mark class="kw-a">Data Lake Object (DLO)</mark>.',
+          B: 'Data Stream Object (DSO).',
+          C: 'Semantic Model (SDM).'
+        },
+        answer: 'A',
+        ko: 'Data 360의 Batch Data Transform은 데이터를 가공·집계한 최종 결과를 출력 노드(Output node)를 통해 새로운 또는 기존의 Data Lake Object(DLO)에 저장합니다.',
+        topic: 'Data Setup > Data 360 > Batch Data Transforms > Data Lake Objects'
+      },
+      {
+        id: 71,
+        q: 'Sales managers at Universal Containers (UC) want to <mark class="kw-q">receive proactive data alerts for their Tableau Next metrics directly within their Slack channels</mark>. UC has already enabled the Proactive Alert setting and Agentforce for Analytics in the Salesforce org. Which <mark class="kw-q">additional prerequisite</mark> must be met for users to receive these alerts in Slack?',
+        options: {
+          A: 'Assign the \'Slack User\' permission set to all sales managers.',
+          B: 'Enable <mark class="kw-a">Collaboration with Slack and Tableau Next</mark> in Setup.',
+          C: 'Create a new agent in Agentforce Builder specifically for Slack.'
+        },
+        answer: 'B',
+        ko: '사전 알림과 Agentforce를 켰더라도 Slack 채널로 알림이 전달되려면 Salesforce 설정(Tableau Next Administration)에서 "Collaboration with Slack and Tableau Next"가 활성화되어 있어야 합니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Slack Integration'
+      },
+      {
+        id: 72,
+        q: 'A Tableau Next Consultant identifies an issue with the default filtering on a <mark class="kw-q">metric embedded on an Opportunity record page</mark>. The metric is <mark class="kw-q">showing data aggregated for the parent account of the Opportunity, but it should be filtered to the Opportunity level</mark>. The consultant has verified that the relevant dimensions are added to the metric definition. Which change should the consultant make to the metric?',
+        options: {
+          A: 'Add a filter for Opportunity ID from the semantic model equal to Opportunity ID from the record, and save.',
+          B: '<mark class="kw-a">Remove the filter that matches the parent Account ID</mark> to the Account ID in the semantic model, then <mark class="kw-a">add a filter for Opportunity ID from the semantic model equal to Opportunity ID from the record</mark>, and save.',
+          C: 'Remove the filter that matches the parent Account ID to the Account ID in the semantic model, then add a filter for Opportunity ID from the semantic model equal to Account ID from the record, and save.'
+        },
+        answer: 'B',
+        ko: '기존의 상위 Account ID 기준 필터를 제거하지 않으면 필터가 충돌하므로, 먼저 Account ID 매핑 필터를 삭제한 뒤 시맨틱 모델의 Opportunity ID와 현재 레코드의 Opportunity ID를 일치시키는 필터를 추가해야 합니다.',
+        topic: 'Visualizations and Dashboards > Embedded Tableau Next Metrics > Record Value Filters'
+      },
+      {
+        id: 73,
+        q: 'Cloud Kicks (CK) has created a semantic model and associated metrics to help improve the conversion rate for marketing driven leads. Sales and marketing teams both regularly review these metrics. When reviewing the project\'s results, CK discovers that <mark class="kw-q">both teams are looking at the same metrics, but often have parallel discussions in Slack without awareness of the other\'s conversation</mark>. Which functionality of Tableau Next in Slack should a Tableau Next Consultant highlight to improve cross-team collaboration?',
+        options: {
+          A: 'Set up metric subscriptions for the sales and marketing teams to surface metrics in Salesforce.',
+          B: 'Demonstrate the <mark class="kw-a">Conversations tab</mark> available from the Tableau Next asset preview.',
+          C: 'Set up a Slack-powered broadcast message to both teams\' Slack channels weekly.'
+        },
+        answer: 'B',
+        ko: 'Slack에서 공유된 Tableau Next 자산 미리보기의 "Conversations" 탭을 열면 사용자가 접근 권한을 가진 관련 Slack 채널·스레드 논의를 한눈에 찾아볼 수 있어 중복 논의를 방지할 수 있습니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Next in Slack > Conversations Tab'
+      },
+      {
+        id: 74,
+        q: 'A Tableau Next Consultant is asked to <mark class="kw-q">configure proactive alerts</mark> for executives. Which <mark class="kw-q">delivery channels are supported</mark>?',
+        options: {
+          A: '<mark class="kw-a">Slack and Email</mark>.',
+          B: 'SMS only.',
+          C: 'Microsoft Teams only.'
+        },
+        answer: 'A',
+        ko: 'Tableau Next의 사전 데이터 알림(Proactive Alerts)이 공식 지원하는 외부 전달 채널은 Slack과 Email 두 가지입니다.',
+        topic: 'Agentic Experiences > Proactive Data Alerts > Slack and Email Delivery'
+      },
+      {
+        id: 75,
+        q: 'A Tableau Next Consultant faces a requirement calling for <mark class="kw-q">data pivots, aggregations, and calculations to the data before pulling it into a semantic data model (SDM)</mark>. Which Data 360 feature should the consultant use to create a data object with these data adjustments?',
+        options: {
+          A: '<mark class="kw-a">Batch Data Transforms</mark>',
+          B: 'Identity Resolution',
+          C: 'Calculated Fields'
+        },
+        answer: 'A',
+        ko: '데이터가 시맨틱 모델로 들어가기 전 단계(Data 360 데이터 준비 계층)에서 피벗, 집계, 조인, 계산 등의 구조적 변환을 수행해 새로운 객체로 저장하려면 Batch Data Transforms를 사용합니다.',
+        topic: 'Data Setup > Data 360 > Batch Data Transforms'
+      },
+      {
+        id: 76,
+        q: 'A Tableau Next Consultant is building a semantic model for a sales team. Although the <mark class="kw-q">"Profit Margin" field is defined, the Analytics Agent fails to surface it when users ask about "Earnings"</mark>. Following best practice, how should the consultant resolve this within the semantic model?',
+        options: {
+          A: 'Create a duplicate metric named "Earnings" to ensure a direct text match.',
+          B: 'Add "<mark class="kw-a">Earnings" as a synonym or within the field description</mark> of the Profit Margin field.',
+          C: 'Change the metric\'s aggregation type from \'Average\' to \'Sum\' in the semantic model.'
+        },
+        answer: 'B',
+        ko: '동일 지표에 대한 중복 메트릭 생성은 모델 모호성을 유발하므로 피해야 하며, 기존 Profit Margin 필드의 동의어(Synonym)나 필드 설명에 "Earnings"를 추가하는 것이 모범 사례입니다.',
+        topic: 'Data Setup > Semantic Models for AI Readiness > Synonyms'
+      },
+      {
+        id: 77,
+        q: 'A Tableau Next Consultant has enabled <mark class="kw-q">Acceleration</mark> for a connected data source, which is configured to refresh data as frequently as every 15 minutes. However, <mark class="kw-q">records that have been deleted from the source system are still appearing in Tableau Next 30 minutes later</mark>. What is the most likely reason for this behavior?',
+        options: {
+          A: 'Caching introduces latency, causing deleted records to take additional time before they are removed from Tableau Next.',
+          B: 'The Cache Refresh Method is set to <mark class="kw-a">Incremental, which does not process or reflect deleted records</mark> from the source.',
+          C: 'Acceleration for Data Connections uses caching, which does not propagate deleted records from the source system.'
+        },
+        answer: 'B',
+        ko: '데이터 가속(Acceleration) 캐시의 새로고침 방식이 증분(Incremental)으로 설정되어 있으면 추가·수정된 데이터만 갱신되고 원본에서 삭제된 레코드는 캐시에 그대로 남게 됩니다.',
+        topic: 'Data Setup > Data Connections > Acceleration > Incremental Refresh'
+      },
+      {
+        id: 78,
+        q: 'A mature Tableau customer wants to use the Analytics Agent in Tableau Next. However, they have <mark class="kw-q">heavily invested in complex data models and calculations within Tableau Cloud Published Data Sources (PDSs) and refuse to rebuild this logic from scratch</mark> in Data 360. How should a Tableau Next Consultant meet this requirement using native interoperability?',
+        options: {
+          A: 'Use the Open Semantic Interchange (OSI) tool to translate the Tableau PDS into Snowflake SQL dialect.',
+          B: 'Export the PDS as a CRM Analytics (CRMA) recipe and use "SDM Hydration" to automatically generate the model.',
+          C: 'Create a <mark class="kw-a">semantic model by connecting to the PDS</mark> then use it in Tableau Next.'
+        },
+        answer: 'C',
+        ko: 'Tableau Cloud와 신뢰(Trust) 연결을 설정하면 기존 PDS 로직을 Data 360에서 처음부터 다시 구축할 필요 없이, PDS에 직접 연결해 시맨틱 모델을 생성하고 Tableau Agent에서 즉시 활용할 수 있습니다.',
+        topic: 'Embedding, Cross-Cloud, and Interoperability > Tableau Cloud PDS'
+      },
+      {
+        id: 79,
+        q: 'A Tableau Next Consultant is configuring a <mark class="kw-q">Salesforce Flow action on a dashboard widget</mark>. The flow requires an <mark class="kw-q">input value based on what a user clicks on another dashboard widget</mark>. Which input mapping type should the consultant select?',
+        options: {
+          A: 'Dynamic Widget Field with a Result interaction',
+          B: '<mark class="kw-a">Dynamic Widget Field with a Selection interaction</mark>',
+          C: 'Static String'
+        },
+        answer: 'B',
+        ko: '사용자가 다른 대시보드 위젯에서 직접 클릭(선택)한 데이터 값을 Flow의 입력 변수로 전달하려면 Dynamic Widget Field의 "Selection" 상호작용 유형을 선택해야 합니다.',
+        topic: 'Visualizations and Dashboards > Add Single-Click Actions > Salesforce Flow Actions'
+      },
+      {
+        id: 80,
+        q: 'A Tableau Next Consultant is asked to <mark class="kw-q">configure workspace deployment</mark>. What is the <mark class="kw-q">correct sequence</mark>?',
+        options: {
+          A: '<mark class="kw-a">Semantic Models -> Workspace -> Dashboards -> Visualizations</mark>.',
+          B: 'Dashboards -> Semantic Models -> Workspace -> Visualizations.',
+          C: 'Workspace -> Visualizations -> Dashboards -> Semantic Models.'
+        },
+        answer: 'A',
+        ko: '기반 데이터 정의인 시맨틱 모델(Semantic Models)과 컨테이너인 워크스페이스(Workspace)가 가장 먼저 배포되어야 하므로 보기 중 올바른 순서는 A입니다.',
+        topic: 'Managing Workspaces and Orgs > Workspace Deployment > Publishing Sequence'
+      },
+      {
+        id: 81,
+        q: 'A Tableau Next Consultant interacts with a Tableau Next dashboard and identifies an issue with a <mark class="kw-q">Tableau Next metric: It\'s using the wrong date field to trend the measure field</mark>. The consultant has confirmed that the <mark class="kw-q">correct date field exists within the semantic model</mark>. How should the consultant update the Tableau Next metric?',
+        options: {
+          A: 'Update directly in the dashboard.',
+          B: 'Update within Data 360 in the underlying data lake object (DLO) or data model object (DMO).',
+          C: 'Update in the <mark class="kw-a">underlying semantic model</mark>.'
+        },
+        answer: 'C',
+        ko: 'Tableau Next 메트릭은 시맨틱 모델에서 파생되는 거버넌스 KPI 객체이므로, 추세 기준 날짜 필드(Date field)를 변경하려면 대시보드가 아닌 기반 시맨틱 모델에서 메트릭 정의를 수정해야 합니다.',
+        topic: 'Data Setup > Semantic Models > Metrics > Measure and Date Field Configuration'
+      },
+      {
+        id: 82,
+        q: 'What is a <mark class="kw-q">logical view</mark> within a semantic data model?',
+        options: {
+          A: 'A <mark class="kw-a">collection of objects with defined join types and cardinality</mark>',
+          B: 'A pre structured set of relationships extracted from Data 360',
+          C: 'A grouping of calculated insights with which to create additional metrics'
+        },
+        answer: 'A',
+        ko: 'Logical View는 여러 데이터 객체를 명시적인 조인 유형(Join types)과 카디널리티(Cardinality)로 결합해 시맨틱 모델 내에서 하나의 단일 테이블처럼 쿼리할 수 있게 만든 논리적 객체입니다.',
+        topic: 'Data Setup > Tableau Semantics > Logical Views'
+      },
+      {
+        id: 83,
+        q: 'A Tableau Next Consultant is preparing a Tableau Next environment for analysts who need to create and share dashboard templates. The goal is to give analysts the ability to <mark class="kw-q">convert their dashboards into standardized templates</mark>. The consultant needs to enable the feature that allows this conversion. Which action must the consultant perform in Tableau Next Administration settings?',
+        options: {
+          A: 'Enable Templated Data 360 Home Org Operations.',
+          B: 'Enable Tableau Next Auditing.',
+          C: 'Enable <mark class="kw-a">Template Builder</mark>.'
+        },
+        answer: 'C',
+        ko: '분석가가 기존 대시보드를 표준화된 재사용 템플릿으로 변환(Generate Template)할 수 있게 하려면 Tableau Next 관리 설정에서 "Template Builder"를 활성화해야 합니다.',
+        topic: 'Basic Setup and Admin > Administration Settings > Template Builder'
+      },
+      {
+        id: 84,
+        q: 'A Tableau Next Consultant wants to <mark class="kw-q">implement a Tableau Agent</mark> within Tableau Next to provide conversational insights and automated chart summaries for its sales operations managers. The deployment strategy requires <mark class="kw-q">using a preconfigured platform framework</mark> to accelerate the setup. How should the consultant deploy this specific conversational analytics capability?',
+        options: {
+          A: 'Use the Einstein Discovery Prediction template.',
+          B: 'Use the <mark class="kw-a">Analytics and Visualization template</mark>.',
+          C: 'Use a template from Tableau Next Marketplace.'
+        },
+        answer: 'B',
+        ko: '대화형 인사이트 및 차트 요약을 제공하는 Tableau Agent를 표준 프레임워크로 신속히 배포하려면 Agentforce Builder에서 "Analytics and Visualization template"을 선택해 생성합니다.',
+        topic: 'Agentic Experiences > Tableau Agent > Analytics and Visualization Template'
+      },
+      {
+        id: 85,
+        q: 'A Tableau Next Consultant is receiving complaints from end users about <mark class="kw-q">slow dashboard load times</mark> for a frequently used dashboard. The consultant is looking for an <mark class="kw-q">initial short-term solution</mark> before looking into longer term architectural changes. Which action should the consultant take to improve load times?',
+        options: {
+          A: 'Enable <mark class="kw-a">Query Cache</mark>.',
+          B: 'Disable Reflow for dashboard widgets.',
+          C: 'Turn off Tableau Agent for the dashboard.'
+        },
+        answer: 'A',
+        ko: '자주 조회되는 대시보드의 로딩 속도를 아키텍처 변경 없이 단기적으로 가장 빠르게 개선하는 방법은 이전 쿼리 결과를 재사용하는 "Query Cache"를 활성화하는 것입니다.',
+        topic: 'Visualizations and Dashboards > Dashboard Performance > Query Cache'
+      },
+      {
+        id: 86,
+        q: 'A Tableau Next Consultant is asked to configure caching for a high-volume data source. Which <mark class="kw-q">refresh method ensures deleted records are reflected</mark>?',
+        options: {
+          A: '<mark class="kw-a">Full refresh</mark>.',
+          B: 'Incremental refresh.',
+          C: 'Snapshot refresh.'
+        },
+        answer: 'A',
+        ko: '증분 새로고침은 삭제된 행을 처리하지 못하므로, 원본 데이터에서 삭제된 레코드(Deleted records)까지 캐시에 정확히 반영하려면 기존 캐시를 비우고 전체를 교체하는 Full refresh를 사용해야 합니다.',
+        topic: 'Data Setup > Acceleration for Data Connections > Full versus Incremental Refresh'
+      },
+      {
+        id: 87,
+        q: 'A Tableau Next Consultant is asked to configure workspace access for sensitive dashboards. Which <mark class="kw-q">General Access setting ensures no one can see dashboards by default</mark>?',
+        options: {
+          A: '<mark class="kw-a">Restricted</mark>.',
+          B: 'Public.',
+          C: 'Shared.'
+        },
+        answer: 'A',
+        ko: '민감한 대시보드를 기본적으로 아무도 볼 수 없도록 제한하고 명시적으로 공유된 사용자나 Analytics Group만 접근하게 하려면 General Access 설정을 "Restricted"로 유지해야 합니다.',
+        topic: 'Managing Workspaces and Orgs > General Access > Restricted'
+      }
+    ];
+
+    // =========================================================================
+    // 상태 관리 (State & LocalStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'tableau_next_quizlet_v1';
+    let state = {
+      answers: {},       // { [id]: { selected: 'A', isCorrect: true } }
+      starred: [],       // [1, 5, 12...]
+      currentMode: 'quiz',
+      filter: 'all',
+      shuffleQ: false,
+      shuffleOpt: false,
+      highlightOn: true,
+      currentIndex: 0
+    };
+
+    let activeList = [...QUESTIONS_DATA];
+    let optionOrderMap = {}; // { [id]: ['A', 'B', 'C'] }
+    let isCardFlipped = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Failed to load state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          starred: state.starred,
+          filter: state.filter,
+          highlightOn: state.highlightOn
+        }));
+      } catch (e) {
+        console.warn('Failed to save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 유틸리티 & 필터링
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildOptionOrder() {
+      QUESTIONS_DATA.forEach(item => {
+        if (state.shuffleOpt) {
+          optionOrderMap[item.id] = shuffleArray(['A', 'B', 'C']);
+        } else {
+          optionOrderMap[item.id] = ['A', 'B', 'C'];
+        }
+      });
+    }
+
+    function applyFilterAndOrder(resetIndex = true) {
+      let filtered = QUESTIONS_DATA.filter(item => {
+        const ans = state.answers[item.id];
+        if (state.filter === 'unanswered') return !ans;
+        if (state.filter === 'wrong') return ans && !ans.isCorrect;
+        if (state.filter === 'starred') return state.starred.includes(item.id);
+        return true;
+      });
+
+      if (state.shuffleQ) {
+        filtered = shuffleArray(filtered);
+      }
+
+      activeList = filtered;
+      if (resetIndex) {
+        state.currentIndex = 0;
+      } else if (state.currentIndex >= activeList.length) {
+        state.currentIndex = Math.max(0, activeList.length - 1);
+      }
+
+      updateStatsUI();
+      updateJumpSelect();
+      renderCurrentView();
+    }
+
+    function updateStatsUI() {
+      const total = QUESTIONS_DATA.length;
+      const answeredIds = Object.keys(state.answers);
+      const answeredCount = answeredIds.length;
+      const correctCount = answeredIds.filter(id => state.answers[id].isCorrect).length;
+      const wrongCount = answeredCount - correctCount;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById('stat-progress').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('progress-bar-fill').style.width = `${(answeredCount / total) * 100}%`;
+
+      // 필터 배지 카운트
+      document.getElementById('count-all').textContent = total;
+      document.getElementById('count-unanswered').textContent = total - answeredCount;
+      document.getElementById('count-wrong').textContent = wrongCount;
+      document.getElementById('count-starred').textContent = state.starred.length;
+
+      // 필터 버튼 스타일
+      ['all', 'unanswered', 'wrong', 'starred'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (state.filter === f) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+        }
+      });
+    }
+
+    function updateJumpSelect() {
+      const sel = document.getElementById('question-jump');
+      sel.innerHTML = '';
+      if (activeList.length === 0) {
+        const opt = document.createElement('option');
+        opt.textContent = '0문제';
+        sel.appendChild(opt);
+        return;
+      }
+      activeList.forEach((q, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        const ans = state.answers[q.id];
+        const mark = ans ? (ans.isCorrect ? '✅ ' : '❌ ') : '';
+        opt.textContent = `${mark}NO.${q.id}`;
+        if (idx === state.currentIndex) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // 모드 전환 & 컨트롤 핸들러
+    // =========================================================================
+    function switchMode(mode) {
+      state.currentMode = mode;
+
+      // 탭 스타일 업데이트
+      ['quiz', 'flashcard', 'cheatsheet'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        if (m === mode) {
+          tab.className = 'mode-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs';
+          view.classList.remove('hidden');
+        } else {
+          tab.className = 'mode-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+          view.classList.add('hidden');
+        }
+      });
+
+      const controls = document.getElementById('study-controls');
+      if (mode === 'cheatsheet') {
+        controls.classList.add('hidden');
+        renderCheatSheet();
+      } else {
+        controls.classList.remove('hidden');
+        renderCurrentView();
+      }
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      saveState();
+      applyFilterAndOrder(true);
+    }
+
+    function toggleShuffleQuestions() {
+      state.shuffleQ = !state.shuffleQ;
+      const btn = document.getElementById('btn-shuffle-q');
+      if (state.shuffleQ) {
+        btn.classList.add('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      } else {
+        btn.classList.remove('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      }
+      applyFilterAndOrder(true);
+    }
+
+    function toggleShuffleOptions() {
+      state.shuffleOpt = !state.shuffleOpt;
+      const btn = document.getElementById('btn-shuffle-opt');
+      if (state.shuffleOpt) {
+        btn.classList.add('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      } else {
+        btn.classList.remove('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      }
+      buildOptionOrder();
+      renderCurrentView();
+    }
+
+    function toggleHighlightMode(enabled) {
+      state.highlightOn = enabled;
+      if (enabled) {
+        document.body.classList.remove('highlight-disabled');
+        document.body.classList.add('highlight-enabled');
+      } else {
+        document.body.classList.remove('highlight-enabled');
+        document.body.classList.add('highlight-disabled');
+      }
+      saveState();
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = Number(idx);
+      isCardFlipped = false;
+      renderCurrentView();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        isCardFlipped = false;
+        renderCurrentView();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < activeList.length - 1) {
+        state.currentIndex++;
+        isCardFlipped = false;
+        renderCurrentView();
+      }
+    }
+
+    function toggleStarCurrent() {
+      if (activeList.length === 0) return;
+      const q = activeList[state.currentIndex];
+      const idx = state.starred.indexOf(q.id);
+      if (idx === -1) {
+        state.starred.push(q.id);
+      } else {
+        state.starred.splice(idx, 1);
+      }
+      saveState();
+      updateStatsUI();
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 1. 객관식 퀴즈 렌더링 & 인터랙션
+    // =========================================================================
+    function renderCurrentView() {
+      updateJumpSelect();
+      if (state.currentMode === 'quiz') {
+        renderQuizView();
+      } else if (state.currentMode === 'flashcard') {
+        renderFlashcardView();
+      }
+    }
+
+    function renderQuizView() {
+      const emptyEl = document.getElementById('quiz-empty-state');
+      const cardEl = document.getElementById('quiz-card');
+
+      if (activeList.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      const item = activeList[state.currentIndex];
+      const userAns = state.answers[item.id];
+      const isStarred = state.starred.includes(item.id);
+
+      document.getElementById('q-badge').textContent = `NO.${item.id}`;
+      document.getElementById('q-index-indicator').textContent = `${state.currentIndex + 1} / ${activeList.length}`;
+      document.getElementById('q-text').innerHTML = item.q;
+
+      // 상태 배지
+      const pill = document.getElementById('q-status-pill');
+      if (userAns) {
+        pill.classList.remove('hidden');
+        if (userAns.isCorrect) {
+          pill.textContent = '정답 완료';
+          pill.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-700';
+        } else {
+          pill.textContent = '오답 복습';
+          pill.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700';
+        }
+      } else {
+        pill.classList.add('hidden');
+      }
+
+      // 즐겨찾기 버튼
+      const starBtn = document.getElementById('btn-star-quiz');
+      starBtn.textContent = isStarred ? '★' : '☆';
+      starBtn.className = isStarred
+        ? 'text-xl leading-none p-1.5 rounded-lg text-amber-500 bg-amber-50 transition'
+        : 'text-xl leading-none p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 transition';
+
+      // 보기 렌더링
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+      if (userAns) {
+        optionsContainer.classList.remove('answer-hidden');
+        optionsContainer.classList.add('answer-revealed');
+      } else {
+        optionsContainer.classList.remove('answer-revealed');
+        optionsContainer.classList.add('answer-hidden');
+      }
+
+      const order = optionOrderMap[item.id] || ['A', 'B', 'C'];
+      order.forEach((optKey, displayIdx) => {
+        const displayLabel = ['A', 'B', 'C'][displayIdx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectQuizOption(optKey);
+
+        let baseStyle = 'w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 group ';
+        let badgeStyle = 'w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 transition-colors ';
+
+        if (!userAns) {
+          baseStyle += 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 cursor-pointer';
+          badgeStyle += 'bg-slate-100 text-slate-600 group-hover:bg-indigo-600 group-hover:text-white';
+        } else {
+          if (optKey === item.answer) {
+            baseStyle += 'border-emerald-500 bg-emerald-50/70 text-slate-900';
+            badgeStyle += 'bg-emerald-600 text-white';
+          } else if (optKey === userAns.selected) {
+            baseStyle += 'border-rose-400 bg-rose-50/70 text-slate-900';
+            badgeStyle += 'bg-rose-500 text-white';
+          } else {
+            baseStyle += 'border-slate-100 bg-slate-50/50 text-slate-400';
+            badgeStyle += 'bg-slate-100 text-slate-400';
+          }
+        }
+
+        btn.className = baseStyle;
+        btn.innerHTML = `
+          <span class="${badgeStyle}">${displayLabel}</span>
+          <span class="text-sm sm:text-[15px] font-medium leading-relaxed flex-1">${item.options[optKey]}</span>
+          ${userAns && optKey === item.answer ? '<span class="text-emerald-600 font-extrabold text-xs shrink-0 mt-1">✓ 정답</span>' : ''}
+          ${userAns && optKey === userAns.selected && optKey !== item.answer ? '<span class="text-rose-600 font-extrabold text-xs shrink-0 mt-1">✕ 오답</span>' : ''}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // 해설 영역 표시 여부
+      const expBox = document.getElementById('q-explanation-box');
+      if (userAns) {
+        expBox.classList.remove('hidden');
+        document.getElementById('q-topic').textContent = item.topic;
+        document.getElementById('q-explanation-ko').textContent = item.ko;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // 이전/다음 버튼 상태
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      document.getElementById('btn-next').textContent =
+        state.currentIndex === activeList.length - 1 ? '마지막 문제 ✓' : '다음 문제 →';
+    }
+
+    function selectQuizOption(optKey) {
+      if (activeList.length === 0) return;
+      const item = activeList[state.currentIndex];
+      const isCorrect = optKey === item.answer;
+
+      state.answers[item.id] = {
+        selected: optKey,
+        isCorrect: isCorrect
+      };
+
+      saveState();
+      updateStatsUI();
+      renderQuizView();
+    }
+
+    function revealCurrentAnswer() {
+      if (activeList.length === 0) return;
+      const item = activeList[state.currentIndex];
+      if (!state.answers[item.id]) {
+        selectQuizOption(item.answer);
+      }
+    }
+
+    // =========================================================================
+    // 2. 플래시카드 렌더링
+    // =========================================================================
+    function renderFlashcardView() {
+      const emptyEl = document.getElementById('fc-empty-state');
+      const wrapperEl = document.getElementById('fc-wrapper');
+
+      if (activeList.length === 0) {
+        emptyEl.classList.remove('hidden');
+        wrapperEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapperEl.classList.remove('hidden');
+
+      const item = activeList[state.currentIndex];
+      const isStarred = state.starred.includes(item.id);
+
+      const inner = document.getElementById('fc-inner');
+      if (isCardFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+
+      document.getElementById('fc-front-badge').textContent = `NO.${item.id}`;
+      document.getElementById('fc-question').innerHTML = item.q;
+      document.getElementById('fc-counter').textContent = `${state.currentIndex + 1} / ${activeList.length}`;
+
+      const previewEl = document.getElementById('fc-options-preview');
+      previewEl.innerHTML = ['A', 'B', 'C'].map(k => `
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 answer-hidden">
+          <strong class="text-indigo-600 mr-1.5">${k}.</strong> ${item.options[k]}
+        </div>
+      `).join('');
+
+      document.getElementById('fc-back-badge').textContent = `NO.${item.id} 정답`;
+      document.getElementById('fc-answer').innerHTML = `${item.answer}. ${item.options[item.answer]}`;
+      document.getElementById('fc-explanation').textContent = item.ko;
+      document.getElementById('fc-topic').textContent = item.topic;
+
+      const starBtn = document.getElementById('btn-star-fc');
+      starBtn.textContent = isStarred ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기 추가';
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById('fc-inner');
+      if (isCardFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    // =========================================================================
+    // 3. 키워드 암기장 (치트시트) 렌더링
+    // =========================================================================
+    function renderCheatSheet() {
+      const keyword = (document.getElementById('cheatsheet-search').value || '').toLowerCase().trim();
+      const listEl = document.getElementById('cheatsheet-list');
+
+      const filtered = QUESTIONS_DATA.filter(item => {
+        if (!keyword) return true;
+        const rawText = `${item.id} ${item.q} ${item.options[item.answer]} ${item.ko} ${item.topic}`.toLowerCase();
+        return rawText.includes(keyword);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="py-10 text-center text-sm text-slate-400">검색 결과가 없습니다.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="py-4 first:pt-2 last:pb-2 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+              <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-slate-100 text-slate-700 font-extrabold text-[11px]">NO.${item.id}</span>
+              ${item.q}
+            </div>
+          </div>
+          <div class="pl-2 sm:pl-4 border-l-2 border-emerald-400 space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-emerald-900">
+              ➔ 정답 (${item.answer}): ${item.options[item.answer]}
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.ko}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 초기화 모달 & 키보드 단축키
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      state.answers = {};
+      state.starred = [];
+      state.filter = 'all';
+      state.currentIndex = 0;
+      saveState();
+      closeResetModal();
+      applyFilterAndOrder(true);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+      if (state.currentMode === 'quiz') {
+        const order = activeList[state.currentIndex]
+          ? (optionOrderMap[activeList[state.currentIndex].id] || ['A', 'B', 'C'])
+          : ['A', 'B', 'C'];
+
+        if (e.key === '1' || e.key.toLowerCase() === 'a') selectQuizOption(order[0]);
+        if (e.key === '2' || e.key.toLowerCase() === 'b') selectQuizOption(order[1]);
+        if (e.key === '3' || e.key.toLowerCase() === 'c') selectQuizOption(order[2]);
+        if (e.key === 'Enter' || e.key === 'ArrowRight') nextQuestion();
+        if (e.key === 'ArrowLeft') prevQuestion();
+      } else if (state.currentMode === 'flashcard') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        }
+        if (e.key === 'ArrowRight') nextQuestion();
+        if (e.key === 'ArrowLeft') prevQuestion();
+      }
+    });
+
+    // 앱 초기화 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.getElementById('toggle-highlight').checked = state.highlightOn;
+      toggleHighlightMode(state.highlightOn);
+      buildOptionOrder();
+      applyFilterAndOrder(true);
+    });
+  </script>
+</body>
+</html>

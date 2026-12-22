@@ -1,1093 +1,2403 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MC-Con-201 학습 및 실전 모의고사</title>
-    <style>
-        :root {
-            --primary-color: #00A1E0;
-            --primary-light: #e3f2fd;
-            --primary-dark: #0077a8;
-            --success-color: #2e7d32;
-            --success-bg: #e8f5e9;
-            --error-color: #c62828;
-            --error-bg: #ffebee;
-            --star-color: #f59e0b;
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #222222;
-            --text-light: #555555;
-            --border-radius: 16px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salesforce 자격증 퀴즐렛 마스터</title>
+  <meta name="description" content="MC-Con-201 및 Analytics-Con-202 자격증 대비 객관식 퀴즈, 3D 플래시카드, 키워드 암기장" />
+  <meta property="og:title" content="Salesforce 자격증 퀴즐렛 마스터" />
+  <meta property="og:description" content="MC-Con-201 및 Analytics-Con-202 자격증 대비 객관식 퀴즈, 3D 플래시카드, 키워드 암기장" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f6f7fb;
+      color: #1a1d29;
+    }
 
-        body {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0; padding: 0;
-            display: flex; flex-direction: column; align-items: center;
-            height: 100vh; height: 100dvh; overflow: hidden;
-        }
+    /* 문제 핵심 단서(Trigger) 형광펜 스타일 */
+    .highlight-enabled mark.kw-q {
+      background: linear-gradient(transparent 35%, #fef08a 35%);
+      color: #713f12;
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
 
-        .app-container {
-            width: 100%; max-width: 680px;
-            padding: 14px 18px; box-sizing: border-box;
-            display: flex; flex-direction: column;
-            height: 100%;
-        }
+    /* 하이라이트 OFF 상태일 때 일반 텍스트처럼 표시 */
+    .highlight-disabled mark.kw-q {
+      background: transparent;
+      color: inherit;
+      font-weight: inherit;
+      padding: 0;
+    }
 
-        header { margin-bottom: 12px; flex-shrink: 0; }
-        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-        h1 { font-size: 1.2rem; margin: 0; color: var(--primary-color); }
+    /* 정답 공개 시 정답 보기 핵심 키워드 하이라이트 */
+    .answer-revealed mark.kw-a {
+      background: linear-gradient(transparent 30%, #a7f3d0 30%);
+      color: #064e3b;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
 
-        .header-actions { display: flex; align-items: center; gap: 8px; }
+    /* 정답 공개 전에는 정답 키워드 하이라이트 숨김 */
+    .answer-hidden mark.kw-a {
+      background: transparent;
+      color: inherit;
+      font-weight: inherit;
+      padding: 0;
+    }
 
-        .btn-import {
-            background: var(--card-bg); border: 1px solid #ddd;
-            color: var(--text-light); padding: 6px 12px;
-            border-radius: 20px; font-size: 0.8rem; font-weight: 600;
-            cursor: pointer; transition: all 0.2s;
-        }
-        .btn-import:hover { color: var(--primary-color); border-color: var(--primary-color); }
+    /* 3D 플래시카드 플립 애니메이션 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
 
-        .btn-submit-top {
-            background: var(--primary-color); border: none;
-            color: white; padding: 6px 14px;
-            border-radius: 20px; font-size: 0.8rem; font-weight: 700;
-            cursor: pointer; transition: all 0.2s;
-            box-shadow: 0 2px 6px rgba(0, 161, 224, 0.25);
-            display: none;
-        }
-        .btn-submit-top:hover { background: var(--primary-dark); }
+    /* 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
 
-        /* 모드 전환 토글 */
-        .mode-toggle {
-            display: flex; background: #e0e0e0; border-radius: 30px;
-            position: relative; margin-bottom: 10px;
-        }
-        .mode-toggle input[type="radio"] { display: none; }
-        .mode-toggle label {
-            flex: 1; text-align: center; padding: 9px; font-size: 0.9rem;
-            font-weight: 700; cursor: pointer; z-index: 1; transition: color 0.3s; color: var(--text-light);
-        }
-        .mode-toggle input[type="radio"]:checked + label { color: white; }
-        .toggle-bg {
-            position: absolute; top: 0; left: 0; height: 100%; width: 50%;
-            background-color: var(--primary-color); border-radius: 30px;
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 0;
-        }
-        #mode-study:checked ~ .toggle-bg { transform: translateX(0); }
-        #mode-test:checked ~ .toggle-bg { transform: translateX(100%); }
-
-        /* 서브 옵션 바 */
-        .sub-toolbar {
-            display: flex; justify-content: space-between; align-items: center;
-            background: #ffffff; padding: 8px 14px; border-radius: 12px;
-            border: 1px solid #e5e7eb; font-size: 0.85rem;
-        }
-        .btn-filter-star {
-            background: #f8f9fa; border: 1px solid #ddd; border-radius: 16px;
-            padding: 4px 12px; font-size: 0.82rem; font-weight: 700;
-            color: var(--text-light); cursor: pointer; transition: all 0.2s;
-        }
-        .btn-filter-star.active {
-            background: #fffbeb; border-color: var(--star-color); color: #b45309;
-        }
-
-        /* 스위치 디자인 (오답 반복 ON/OFF) */
-        .switch-label {
-            display: flex; align-items: center; gap: 8px; cursor: pointer;
-            font-weight: 600; color: var(--text-color); user-select: none;
-        }
-        .switch-input { display: none; }
-        .switch-slider {
-            width: 36px; height: 20px; background: #ccc; border-radius: 20px;
-            position: relative; transition: background 0.25s;
-        }
-        .switch-slider::after {
-            content: ''; position: absolute; top: 2px; left: 2px;
-            width: 16px; height: 16px; background: white; border-radius: 50%;
-            transition: transform 0.25s;
-        }
-        .switch-input:checked + .switch-slider { background: var(--primary-color); }
-        .switch-input:checked + .switch-slider::after { transform: translateX(16px); }
-
-        /* 공통 영역 */
-        .main-area {
-            flex: 1; position: relative;
-            min-height: 0; display: flex; flex-direction: column;
-        }
-
-        .tag-row {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 14px; flex-shrink: 0;
-        }
-        .tag-group { display: flex; align-items: center; gap: 6px; }
-        .tag {
-            display: inline-block; background: var(--primary-light); color: var(--primary-color);
-            padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 700;
-        }
-        .retry-badge {
-            background: var(--error-bg); color: var(--error-color);
-            padding: 4px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 700;
-        }
-
-        .btn-star {
-            background: none; border: 1px solid #ddd; border-radius: 20px;
-            padding: 4px 12px; font-size: 0.82rem; font-weight: 600;
-            color: #888; cursor: pointer; display: flex; align-items: center; gap: 4px;
-            transition: all 0.2s; z-index: 5;
-        }
-        .btn-star.active {
-            border-color: var(--star-color); background: #fffbeb; color: #b45309;
-        }
-
-        /* =========================================
-           1. 학습 모드 (3D 플래시카드 뒤집기 & 내부 스크롤)
-           ========================================= */
-        .study-wrapper {
-            width: 100%; flex: 1; min-height: 0;
-            perspective: 1000px; cursor: pointer;
-            margin-bottom: 12px;
-        }
-        .card-inner {
-            position: relative; width: 100%; height: 100%;
-            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        .card-inner.flipped { transform: rotateY(180deg); }
-
-        /* 앞/뒷면 전환 시 비활성 면의 pointer-events와 visibility를 제어하여 모바일/PC 내부 스크롤 보장 */
-        .card-front, .card-back {
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            backface-visibility: hidden; -webkit-backface-visibility: hidden;
-            background: var(--card-bg); border-radius: var(--border-radius);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 20px; box-sizing: border-box;
-            overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
-            display: flex; flex-direction: column; border: 1px solid #eaeaea;
-            pointer-events: auto;
-        }
-        .card-back {
-            transform: rotateY(180deg); background: #f8fbff; border: 2px solid var(--primary-color);
-            pointer-events: none;
-        }
-        .card-inner.flipped .card-front {
-            pointer-events: none;
-        }
-        .card-inner.flipped .card-back {
-            pointer-events: auto;
-        }
-
-        .study-question {
-            font-size: 1.05rem; line-height: 1.65; font-weight: 600;
-            margin-bottom: 20px; color: var(--text-color);
-        }
-        .study-options { display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
-        .study-option-item {
-            background: #f8f9fa; padding: 12px 14px; border-radius: 10px;
-            font-size: 0.96rem; line-height: 1.5; border: 1px solid #ececec;
-        }
-
-        .answer-text {
-            font-size: 1.06rem; line-height: 1.6; font-weight: 700;
-            color: var(--primary-color); margin-bottom: 16px;
-            padding-bottom: 12px; border-bottom: 1px solid #dcebf7;
-        }
-        .explanation-text {
-            font-size: 0.96rem; line-height: 1.65; color: var(--text-light); white-space: pre-wrap;
-            padding-bottom: 12px;
-        }
-
-        /* =========================================
-           2. 테스트 모드 (카드 박스 최하단 이전/다음 배치)
-           ========================================= */
-        .test-wrapper {
-            width: 100%; height: 100%;
-            background: var(--card-bg); border-radius: var(--border-radius);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 20px; box-sizing: border-box;
-            display: none; flex-direction: column; border: 1px solid #eaeaea;
-            overflow: hidden;
-        }
-
-        .test-scroll-content {
-            flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-            padding-right: 2px;
-        }
-
-        .test-question {
-            font-size: 1.05rem; line-height: 1.65; font-weight: 600; margin-bottom: 20px;
-        }
-        .test-options {
-            display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;
-        }
-        .option-btn {
-            text-align: left; background: #ffffff; border: 2px solid #d0d7de;
-            border-radius: 12px; padding: 14px 16px; font-size: 0.96rem; line-height: 1.5;
-            color: var(--text-color); cursor: pointer; transition: all 0.15s;
-            font-family: inherit; touch-action: manipulation;
-        }
-        .option-btn:hover:not(:disabled) {
-            border-color: var(--primary-color); background: #f8fbff;
-        }
-        .option-btn.selected {
-            border-color: var(--primary-color); background: var(--primary-light);
-            color: var(--primary-dark); font-weight: 700;
-        }
-        .option-btn.correct {
-            border-color: var(--success-color); background: var(--success-bg);
-            color: var(--success-color); font-weight: 700;
-        }
-        .option-btn.wrong {
-            border-color: var(--error-color); background: var(--error-bg);
-            color: var(--error-color); font-weight: 600;
-        }
-        .option-btn:disabled { cursor: default; }
-
-        .instant-feedback {
-            display: none; padding: 14px 16px; border-radius: 12px;
-            font-size: 0.94rem; line-height: 1.6; margin-bottom: 16px;
-        }
-        .instant-feedback.show-correct {
-            display: block; background: var(--success-bg); color: #1b5e20; border: 1px solid #c8e6c9;
-        }
-        .instant-feedback.show-wrong {
-            display: block; background: var(--error-bg); color: #b71c1c; border: 1px solid #ffcdd2;
-        }
-
-        /* 카드 박스 최하단 네비게이션 바 */
-        .card-bottom-nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-top: 14px; margin-top: 8px;
-            border-top: 1px solid #f0f0f0;
-            flex-shrink: 0;
-        }
-
-        /* 완료/결과 화면 */
-        .result-wrapper, .complete-box {
-            display: none; flex-direction: column; height: 100%;
-        }
-        .complete-box {
-            align-items: center; justify-content: center; text-align: center; padding: 20px;
-        }
-        .score-banner {
-            background: #f8fbff; border: 2px solid var(--primary-color);
-            border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px;
-        }
-        .score-banner h2 { margin: 0 0 6px 0; font-size: 1.15rem; color: var(--primary-color); }
-        .score-stats { font-size: 0.88rem; color: var(--text-light); font-weight: 600; }
-
-        .filter-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-        .filter-btn {
-            flex: 1; padding: 8px 6px; border: 1px solid #ddd; background: #fff;
-            border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: var(--text-light);
-            cursor: pointer; text-align: center;
-        }
-        .filter-btn.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
-
-        .review-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
-        .review-item { border: 1px solid #e0e0e0; border-radius: 12px; padding: 14px; background: #fff; }
-        .review-item.is-wrong { border-left: 5px solid var(--error-color); }
-        .review-item.is-correct { border-left: 5px solid var(--success-color); }
-        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .badge-status { font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-        .badge-wrong { background: var(--error-bg); color: var(--error-color); }
-        .badge-correct { background: var(--success-bg); color: var(--success-color); }
-        .review-q { font-size: 0.94rem; font-weight: 600; line-height: 1.5; margin-bottom: 8px; }
-        .review-choice { font-size: 0.86rem; margin-bottom: 6px; padding: 8px 10px; border-radius: 8px; background: #f8f9fa; }
-        .review-exp { font-size: 0.86rem; color: var(--text-light); line-height: 1.5; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
-
-        .btn-retake {
-            margin-top: 12px; width: 100%; padding: 12px; background: #333; color: white;
-            border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
-        }
-
-        /* 공통 버튼/진행률 스타일 */
-        .study-controls {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 4px 0 6px 0; flex-shrink: 0;
-        }
-        .btn {
-            background: var(--card-bg); border: 1px solid #ddd; color: var(--text-color);
-            padding: 10px 18px; border-radius: 30px; font-size: 0.9rem; font-weight: 600;
-            cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05); touch-action: manipulation;
-        }
-        .btn-nav-primary {
-            background: var(--primary-light); border-color: #bce0fd; color: var(--primary-dark);
-        }
-        .btn:active { transform: scale(0.96); background: #f0f0f0; }
-        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .progress { font-size: 0.95rem; font-weight: 700; color: var(--primary-color); text-align: center; }
-        .sub-progress { font-size: 0.75rem; color: var(--text-light); font-weight: 500; display: block; margin-top: 2px; }
-
-        /* 모달 */
-        .modal-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 100;
-        }
-        .modal-content {
-            background: white; padding: 20px; border-radius: 12px; width: 90%; max-width: 400px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column;
-        }
-        .modal-content h2 { margin: 0 0 10px 0; font-size: 1.15rem; }
-        .modal-content textarea {
-            width: 100%; height: 160px; padding: 10px; box-sizing: border-box;
-            border: 1px solid #ddd; border-radius: 8px; resize: none; font-size: 0.85rem; margin-bottom: 10px;
-        }
-        .error-msg { color: #e74c3c; font-size: 0.85rem; margin-bottom: 10px; display: none; font-weight: bold; }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
-        .modal-actions button { padding: 8px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
-        .btn-cancel { background: #eee; color: #333; }
-        .btn-save { background: var(--primary-color); color: white; }
-    </style>
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col highlight-enabled">
 
-<div class="app-container">
-    <header>
-        <div class="header-top">
-            <h1>MC-Con-201</h1>
-            <div class="header-actions">
-                <button class="btn-submit-top" id="btn-submit-top" onclick="submitExam()">시험 제출 및 채점하기</button>
-                <button class="btn-import" onclick="openModal()">데이터 불러오기</button>
-            </div>
+  <!-- ======================================================================= -->
+  <!-- 0. 자격증 선택 홈 화면 (HOME VIEW) -->
+  <!-- ======================================================================= -->
+  <div id="home-view" class="min-h-screen flex flex-col">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+            Q
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+              Certificate <span class="text-indigo-600">Quizlet</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium">자격증 학습 &amp; 실전 플래시카드 허브</p>
+          </div>
         </div>
-        <div class="mode-toggle">
-            <input type="radio" name="mode" id="mode-study" value="study" checked onchange="changeMode()">
-            <label for="mode-study">학습 모드</label>
-            <input type="radio" name="mode" id="mode-test" value="test" onchange="changeMode()">
-            <label for="mode-test">테스트 모드</label>
-            <div class="toggle-bg"></div>
+        <div class="text-xs font-semibold text-slate-500">
+          등록된 자격증 <strong id="home-course-count" class="text-indigo-600">0</strong>개
         </div>
-
-        <!-- 모드별 서브 옵션 툴바 -->
-        <div class="sub-toolbar" id="study-toolbar">
-            <span style="color:#666; font-weight:600;">학습 필터</span>
-            <button class="btn-filter-star" id="btn-study-star-filter" onclick="toggleStudyStarFilter()">
-                ☆ 별표만 모아보기 (<span id="star-count-badge">0</span>)
-            </button>
-        </div>
-
-        <div class="sub-toolbar" id="test-toolbar" style="display:none;">
-            <label class="switch-label">
-                <input type="checkbox" class="switch-input" id="repeat-until-correct-toggle" onchange="toggleRepeatMode()">
-                <span class="switch-slider"></span>
-                <span>오답 맞힐 때까지 반복</span>
-            </label>
-            <span style="font-size:0.78rem; color:#888;" id="repeat-mode-desc">모의고사 모드</span>
-        </div>
+      </div>
     </header>
 
-    <div class="main-area" id="swipe-area">
-        <!-- 1. 학습 모드 (3D 카드 뒤집기 + 내부 스크롤) -->
-        <div id="study-wrapper" class="study-wrapper" onclick="flipCard()">
-            <div class="card-inner" id="card-inner">
-                <div class="card-front" id="study-card-front">
-                    <div class="tag-row">
-                        <span class="tag" id="study-q-num">대기 중</span>
-                        <button class="btn-star" id="btn-study-star" onclick="toggleStar(event)">
-                            <span class="star-icon">☆</span> 별표
-                        </button>
-                    </div>
-                    <div class="study-question" id="study-q-text">데이터를 불러오는 중입니다...</div>
-                    <div class="study-options" id="study-options-box"></div>
-                </div>
-                <div class="card-back" id="study-card-back">
-                    <div class="tag-row">
-                        <span class="tag">정답 및 해설</span>
-                        <button class="btn-star" id="btn-study-star-back" onclick="toggleStar(event)">
-                            <span class="star-icon">☆</span> 별표
-                        </button>
-                    </div>
-                    <div class="answer-text" id="study-answer"></div>
-                    <div class="explanation-text" id="study-explanation"></div>
-                </div>
-            </div>
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
+      <div class="mb-7">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-1.5">
+          학습할 자격증을 선택하세요
+        </h2>
+        <p class="text-sm text-slate-500">
+          자격증을 선택하면 객관식 퀴즈, 3D 플래시카드, 키워드 암기장 화면으로 바로 이동합니다. 진도율과 오답 노트는 자격증별로 자동 저장됩니다.
+        </p>
+      </div>
+
+      <div id="home-courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 자격증 카드 동적 렌더링 -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 1. 자격증 학습 워크스페이스 (STUDY VIEW) -->
+  <!-- ======================================================================= -->
+  <div id="study-view" class="hidden min-h-screen flex flex-col">
+    <!-- 상단 네비게이션 바 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- 뒤로가기 & 로고 & 타이틀 -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="goHome()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1" title="자격증 목록으로">
+            ← 목록
+          </button>
+          <div id="header-badge" class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm cursor-pointer" onclick="goHome()">
+            Q
+          </div>
+          <div class="cursor-pointer" onclick="goHome()">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+              <span id="header-course-title">Certificate</span> <span class="text-indigo-600">Quizlet</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+              <span id="header-course-code">Exam</span> · 전체 <span id="header-total-count">0</span>문항
+            </p>
+          </div>
         </div>
 
-        <!-- 학습 모드 하단 네비게이션 -->
-        <div class="study-controls" id="study-controls">
-            <button class="btn" id="btn-study-prev" onclick="prevCard()">◀ 이전</button>
-            <div class="progress">
-                <span id="study-progress-text">0 / 0</span>
-                <span class="sub-progress" id="study-sub-progress"></span>
-            </div>
-            <button class="btn" id="btn-study-next" onclick="nextCard()">다음 ▶</button>
+        <!-- 학습 모드 탭 -->
+        <nav class="flex flex-wrap bg-slate-100 p-1 rounded-xl border border-slate-200/70 gap-0.5">
+          <button id="tab-quiz" onclick="switchMode('quiz')" class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs">
+            객관식 퀴즈
+          </button>
+          <button id="tab-flashcard" onclick="switchMode('flashcard')" class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            플래시카드
+          </button>
+          <button id="tab-cheatsheet" onclick="switchMode('cheatsheet')" class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            키워드 암기장
+          </button>
+          <button id="tab-exam" onclick="switchMode('exam')" class="mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            실전 모의고사
+          </button>
+        </nav>
+      </div>
+
+      <!-- 진도율 & 통계 바 -->
+      <div class="bg-slate-50/80 border-t border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-4">
+            <span class="font-semibold text-slate-700">
+              진행률: <strong id="stat-progress" class="text-indigo-600">0 / 0</strong>
+            </span>
+            <span class="font-semibold text-slate-700">
+              정답률: <strong id="stat-accuracy" class="text-emerald-600">0%</strong>
+            </span>
+            <span class="font-semibold text-slate-700 hidden sm:inline">
+              오답: <strong id="stat-wrong" class="text-rose-600">0</strong>개
+            </span>
+          </div>
+
+          <!-- 하이라이트 토글 & 데이터 관리 & 초기화 -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+              <input type="checkbox" id="toggle-highlight" checked onchange="toggleHighlightMode(this.checked)" class="accent-amber-500 w-3.5 h-3.5 rounded cursor-pointer" />
+              <span class="font-bold text-amber-900 text-[11px] sm:text-xs">핵심단서 형광펜</span>
+            </label>
+            <button onclick="openImportModal()" class="text-slate-500 hover:text-indigo-600 font-semibold transition-colors px-1.5 py-1 rounded">
+              데이터 불러오기
+            </button>
+            <button onclick="openResetModal()" class="text-slate-400 hover:text-rose-600 font-semibold transition-colors px-1.5 py-1 rounded">
+              초기화
+            </button>
+          </div>
+        </div>
+        <!-- 프로그레스 바 -->
+        <div class="w-full h-1.5 bg-slate-200">
+          <div id="progress-bar-fill" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+      <!-- 로딩/에러 배너 -->
+      <div id="load-error-state" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-xs mb-5">
+        <div class="text-3xl mb-2">📂</div>
+        <h2 class="text-base font-extrabold text-slate-800 mb-1">문항 데이터를 불러오지 못했습니다.</h2>
+        <p class="text-sm text-slate-500 mb-4">상단의 '데이터 불러오기'를 눌러 JSON 데이터를 입력하거나 자격증 목록으로 돌아가세요.</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="goHome()" class="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-bold rounded-xl hover:bg-slate-200 transition">
+            자격증 목록
+          </button>
+          <button onclick="openImportModal()" class="px-4 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl hover:bg-indigo-700 transition">
+            데이터 불러오기
+          </button>
+        </div>
+      </div>
+
+      <!-- 필터 & 컨트롤 툴바 (퀴즈 / 플래시카드 공용) -->
+      <div id="study-controls" class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <!-- 문제 필터 버튼 -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition">
+            전체 (<span id="count-all">0</span>)
+          </button>
+          <button onclick="setFilter('unanswered')" id="filter-unanswered" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+            미완료 (<span id="count-unanswered">0</span>)
+          </button>
+          <button onclick="setFilter('wrong')" id="filter-wrong" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+            오답 노트 (<span id="count-wrong">0</span>)
+          </button>
+          <button onclick="setFilter('starred')" id="filter-starred" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+            ★ 즐겨찾기 (<span id="count-starred">0</span>)
+          </button>
         </div>
 
-        <!-- 2. 테스트 모드 (카드 박스 최하단에 이전/다음 버튼 배치) -->
-        <div id="test-wrapper" class="test-wrapper">
-            <div id="test-active-box" style="display:flex; flex-direction:column; height:100%;">
-                <div class="tag-row">
-                    <div class="tag-group">
-                        <span class="tag" id="test-q-num">NO. 1</span>
-                        <span class="retry-badge" id="test-retry-badge" style="display:none;">오답 재도전</span>
-                    </div>
-                    <button class="btn-star" id="btn-test-star" onclick="toggleStar(event)">
-                        <span class="star-icon">☆</span> 별표
-                    </button>
-                </div>
-
-                <div class="test-scroll-content" id="test-scroll-content">
-                    <div class="test-question" id="test-q-text"></div>
-                    <div class="test-options" id="test-options-box"></div>
-                    <div class="instant-feedback" id="instant-feedback"></div>
-                </div>
-
-                <!-- 카드 박스 최하단 이전/다음 버튼 -->
-                <div class="card-bottom-nav">
-                    <button class="btn" id="btn-test-prev" onclick="prevCard()">◀ 이전</button>
-                    <div class="progress">
-                        <span id="test-progress-text">0 / 0</span>
-                        <span class="sub-progress" id="test-sub-progress"></span>
-                    </div>
-                    <button class="btn btn-nav-primary" id="btn-test-next" onclick="nextCard()">다음 ▶</button>
-                </div>
-            </div>
-
-            <!-- 일반 모의고사 채점 결과 화면 -->
-            <div id="result-wrapper" class="result-wrapper">
-                <div class="score-banner">
-                    <h2 id="score-title">채점 결과: 0점</h2>
-                    <div class="score-stats" id="score-stats">정답 0 / 전체 106</div>
-                </div>
-                <div class="filter-tabs">
-                    <button class="filter-btn active" id="filter-all" onclick="filterResults('all')">전체 보기</button>
-                    <button class="filter-btn" id="filter-wrong" onclick="filterResults('wrong')">틀린 문제만</button>
-                    <button class="filter-btn" id="filter-star" onclick="filterResults('star')">★ 별표만</button>
-                </div>
-                <div class="review-list" id="review-list"></div>
-                <button class="btn-retake" onclick="resetExam()">모의고사 초기화 및 다시 풀기</button>
-            </div>
-
-            <!-- 오답 반복 모드 전체 마스터 완료 화면 -->
-            <div class="complete-box" id="repeat-complete-box">
-                <h2 style="color:var(--primary-color); margin-bottom:10px;">모든 문제를 맞혔습니다!</h2>
-                <p style="color:#666; line-height:1.6;">오답 반복 학습을 통해 전체 문항을 마스터했습니다.</p>
-                <button class="btn-retake" style="max-width:260px;" onclick="resetRepeatMode()">처음부터 다시 도전하기</button>
-            </div>
+        <!-- 셔플 & 점프 컨트롤 -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleShuffleQuestions()" id="btn-shuffle-q" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 transition flex items-center gap-1">
+            <span>🔀 문제 섞기</span>
+          </button>
+          <button onclick="toggleShuffleOptions()" id="btn-shuffle-opt" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 transition flex items-center gap-1">
+            <span>🎲 보기 섞기</span>
+          </button>
+          <select id="question-jump" onchange="jumpToQuestion(this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 focus:outline-none focus:border-indigo-500">
+          </select>
         </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 1. 객관식 퀴즈 모드 (QUIZ MODE) -->
+      <!-- ========================================== -->
+      <section id="view-quiz" class="space-y-4">
+        <div id="quiz-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-xs">
+          <div class="text-4xl mb-3">🎉</div>
+          <h2 class="text-lg font-extrabold text-slate-800 mb-1">해당 조건의 문제가 없습니다!</h2>
+          <p class="text-sm text-slate-500 mb-4">다른 필터(전체 또는 미완료)를 선택해 학습을 계속해 보세요.</p>
+          <button onclick="setFilter('all')" class="px-4 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl hover:bg-indigo-700 transition">
+            전체 문제 보기
+          </button>
+        </div>
+
+        <div id="quiz-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <!-- 카드 헤더 -->
+          <div class="px-5 sm:px-7 py-4 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span id="q-badge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-xs">
+                NO.1
+              </span>
+              <span id="q-index-indicator" class="text-xs font-semibold text-slate-400">
+                0 / 0
+              </span>
+              <span id="q-status-pill" class="hidden px-2 py-0.5 rounded-md text-[11px] font-bold"></span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="revealCurrentAnswer()" id="btn-peek" class="text-xs font-bold text-slate-500 hover:text-indigo-600 px-2.5 py-1 rounded-lg hover:bg-indigo-50 transition">
+                👁️ 정답 바로보기
+              </button>
+              <button onclick="toggleStarCurrent()" id="btn-star-quiz" class="text-xl leading-none p-1.5 rounded-lg hover:bg-amber-50 transition" title="즐겨찾기">
+                ☆
+              </button>
+            </div>
+          </div>
+
+          <!-- 문제 본문 -->
+          <div class="p-5 sm:p-7">
+            <div id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+              문항을 불러오는 중입니다...
+            </div>
+
+            <!-- 객관식 보기 영역 -->
+            <div id="q-options" class="space-y-3 answer-hidden"></div>
+
+            <!-- 정답 해설 패널 (정답 선택 후 표시) -->
+            <div id="q-explanation-box" class="hidden mt-6 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 p-5 transition-all">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-extrabold">핵심 해설</span>
+                <span id="q-topic" class="text-xs font-semibold text-indigo-700 truncate"></span>
+              </div>
+              <p id="q-explanation-ko" class="text-sm sm:text-[15px] text-slate-800 leading-relaxed font-medium"></p>
+            </div>
+          </div>
+
+          <!-- 하단 이전/다음 네비게이션 -->
+          <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition">
+              ← 이전 문제
+            </button>
+
+            <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 font-medium">
+              <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">1~3</kbd> 보기 선택
+              <span>·</span>
+              <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">Enter</kbd> 다음 문제
+            </div>
+
+            <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 shadow-xs transition">
+              다음 문제 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 2. 플래시카드 모드 (FLASHCARD MODE) -->
+      <!-- ========================================== -->
+      <section id="view-flashcard" class="hidden space-y-4">
+        <div id="fc-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <p class="text-base font-bold text-slate-700 mb-3">선택한 필터에 해당하는 카드가 없습니다.</p>
+          <button onclick="setFilter('all')" class="px-4 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl">전체 보기</button>
+        </div>
+
+        <div id="fc-wrapper" class="perspective-1000">
+          <div id="fc-inner" onclick="flipFlashcard()" class="grid w-full min-h-[380px] sm:min-h-[420px] cursor-pointer transform-style-3d">
+
+            <!-- 카드 앞면 (문제 & 보기) -->
+            <div class="col-start-1 row-start-1 backface-hidden w-full min-h-[380px] sm:min-h-[420px] bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4 gap-2">
+                  <span id="fc-front-badge" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-xs">NO.1</span>
+                  <span class="text-xs font-bold text-slate-400">카드를 클릭하거나 Space를 눌러 정답 확인 ↻</span>
+                </div>
+                <div id="fc-question" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></div>
+                <div id="fc-options-preview" class="space-y-2 text-sm text-slate-600"></div>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span id="fc-counter">0 / 0</span>
+                <span class="font-semibold text-indigo-600">앞면 (질문)</span>
+              </div>
+            </div>
+
+            <!-- 카드 뒷면 (정답 키워드 & 한국어 해설) -->
+            <div class="col-start-1 row-start-1 backface-hidden rotate-y-180 w-full min-h-[380px] sm:min-h-[420px] bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4 gap-2">
+                  <span id="fc-back-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-extrabold text-xs">정답 확인</span>
+                  <span class="text-xs font-semibold text-slate-400">클릭하여 문제로 돌아가기 ↺</span>
+                </div>
+
+                <div class="mb-5 p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 answer-revealed">
+                  <div class="text-xs font-bold text-emerald-400 mb-1">정답 (Correct Answer)</div>
+                  <div id="fc-answer" class="text-base sm:text-lg font-extrabold text-white leading-snug"></div>
+                </div>
+
+                <div>
+                  <div class="text-xs font-bold text-indigo-300 mb-1.5">왜 이게 정답일까? (핵심 요약)</div>
+                  <p id="fc-explanation" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span id="fc-topic" class="truncate max-w-[75%]"></span>
+                <span class="font-semibold text-emerald-400">뒷면 (정답/해설)</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 플래시카드 하단 컨트롤 -->
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <button onclick="prevQuestion()" id="btn-fc-prev" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition">
+            ← 이전 카드
+          </button>
+          <button onclick="toggleStarCurrent()" id="btn-star-fc" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-amber-600 font-bold text-sm hover:bg-amber-50 transition">
+            ☆ 즐겨찾기 추가
+          </button>
+          <button onclick="nextQuestion()" id="btn-fc-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none transition">
+            다음 카드 →
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 3. 키워드 암기장 모드 (CHEAT SHEET MODE) -->
+      <!-- ========================================== -->
+      <section id="view-cheatsheet" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">⚡ 시험 직전 10분 키워드 매칭 암기장</h2>
+              <p class="text-xs text-slate-500">문제의 <span class="bg-amber-100 text-amber-900 font-bold px-1 rounded">노란색 단서</span>를 보면 <span class="bg-emerald-100 text-emerald-900 font-bold px-1 rounded">민트색 정답 키워드</span>가 바로 떠오르도록 연결해 외우세요!</p>
+            </div>
+            <input type="text" id="cheatsheet-search" oninput="renderCheatSheet()" placeholder="키워드 검색..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div id="cheatsheet-list" class="divide-y divide-slate-100 answer-revealed"></div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 4. 실전 모의고사 모드 (PEARSON VUE EXAM SIMULATOR) -->
+      <!-- ========================================== -->
+      <section id="view-exam" class="hidden space-y-5">
+        <!-- 4-A. 모의고사 설정 화면 -->
+        <div id="exam-setup-screen" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-[#003b71] text-white px-6 py-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-200 mb-0.5">Pearson VUE Testing Simulator</div>
+              <h2 class="text-lg sm:text-xl font-extrabold">실전 시험 환경 모의고사</h2>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-white/15 text-xs font-bold text-white border border-white/20">
+              <span id="exam-setup-code">MC-Con-201</span>
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-7 space-y-6">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-600 space-y-1.5 leading-relaxed">
+              <div class="font-bold text-slate-800 mb-1">실전 시험 환경으로 진행됩니다:</div>
+              <p>• 실제 시험과 동일하게 답안 제출 전까지 정답과 해설, 문항 번호(Ref #)는 표시되지 않습니다.</p>
+              <p>• 상단에서 <strong>타이머 숨김/표시</strong>, <strong>텍스트 메모(Whiteboard)</strong>, <strong>Flag for Review</strong>, <strong>Submit</strong> / <strong>Exit</strong> 버튼을 사용할 수 있습니다.</p>
+              <p>• 보기를 <strong>우클릭</strong>하면 글자 표시 없이 조용히 취소선을 그어 오답을 소거할 수 있으며, 단축키(<code>Alt+N</code>, <code>Alt+P</code>, <code>Alt+F</code>)를 지원합니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">출제 문항 수</label>
+                <select id="exam-opt-count" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#003b71]">
+                  <option value="60">실전 60문항 (랜덤 추출)</option>
+                  <option value="30">미니 30문항 (랜덤 추출)</option>
+                  <option value="all">전체 문항 풀기</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">제한 시간</label>
+                <select id="exam-opt-time" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#003b71]">
+                  <option value="105">105분 (Salesforce 실전)</option>
+                  <option value="60">60분</option>
+                  <option value="30">30분</option>
+                  <option value="0">시간 제한 없음</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="exam-opt-pass" class="block text-xs font-bold text-slate-700">합격 기준 점수</label>
+                  <button type="button" id="exam-pass-reset-btn" onclick="resetExamPassScoreToDefault()" class="hidden text-[11px] font-bold text-[#003b71] hover:underline cursor-pointer">
+                    기본값 복원
+                  </button>
+                </div>
+                <div class="relative flex items-center">
+                  <input id="exam-opt-pass" type="number" min="1" max="100" step="1" value="65" oninput="handleExamPassScoreInput(this.value)" onblur="normalizeExamPassScoreInput()" class="w-full pl-3 pr-24 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#003b71] tabular-nums" />
+                  <span id="exam-opt-pass-suffix" class="pointer-events-none absolute right-3 text-xs font-semibold text-slate-500">% 이상 합격</span>
+                </div>
+                <p id="exam-pass-default-hint" class="text-[11px] text-slate-400 mt-1"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer select-none">
+                <input type="checkbox" id="exam-opt-shuffle-choices" checked class="w-4 h-4 accent-[#003b71] rounded" />
+                <span>보기(A/B/C) 순서도 랜덤으로 섞기</span>
+              </label>
+
+              <button onclick="startPearsonExam()" class="px-6 py-3 rounded-xl bg-[#003b71] hover:bg-[#002a52] text-white font-extrabold text-sm shadow-sm transition cursor-pointer">
+                시험 시작하기 (Start Exam) →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-B. 시험 결과 리포트 화면 -->
+        <div id="exam-result-screen" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div id="exam-result-banner" class="px-6 py-6 bg-[#003b71] text-white flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-white/80 mb-1">Official-Style Score Report</div>
+                <div class="flex items-center gap-3">
+                  <span id="exam-pass-badge" class="px-3 py-1 rounded-lg text-sm font-extrabold bg-emerald-500 text-white">PASS</span>
+                  <h2 id="exam-score-heading" class="text-2xl font-extrabold">75% (45 / 60)</h2>
+                </div>
+                <p id="exam-result-meta" class="text-xs text-white/85 mt-1.5"></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="syncExamWrongToNotebook()" id="btn-sync-wrong" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition cursor-pointer">
+                  오답 학습노트에 저장
+                </button>
+                <button onclick="resetExamToSetup()" class="px-4 py-2 rounded-xl bg-white text-[#003b71] hover:bg-slate-100 text-xs font-extrabold transition cursor-pointer">
+                  새 모의고사 보기
+                </button>
+              </div>
+            </div>
+
+            <!-- 영역별 성적 분석 (Section-Level Feedback) -->
+            <div class="p-6 border-b border-slate-100">
+              <h3 class="text-sm font-extrabold text-slate-800 mb-3">영역별 정답률 (Section-Level Feedback)</h3>
+              <div id="exam-domain-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- 문항별 오답/해설 리뷰 -->
+            <div class="p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 class="text-sm font-extrabold text-slate-800">문항별 상세 채점 및 해설</h3>
+                <div class="flex gap-1.5">
+                  <button onclick="setExamResultFilter('all')" id="exam-rf-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#003b71] text-white">전체</button>
+                  <button onclick="setExamResultFilter('wrong')" id="exam-rf-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">틀린 문제만</button>
+                  <button onclick="setExamResultFilter('marked')" id="exam-rf-marked" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">🚩 체크한 문제</button>
+                </div>
+              </div>
+              <div id="exam-review-detail-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 2. PEARSON VUE 풀스크린 시험 러너 -->
+  <!-- ======================================================================= -->
+  <div id="pearson-runner" class="hidden fixed inset-0 z-40 bg-white text-slate-900 flex flex-col select-none sm:select-auto">
+    <!-- Top Header -->
+    <div class="bg-[#00549f] text-white px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shrink-0">
+      <div class="min-w-0 flex items-center gap-2.5">
+        <div id="pv-exam-title" class="text-xs sm:text-sm font-semibold truncate">
+          Salesforce Consultant Certification Exam
+        </div>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-xs sm:text-sm">
+        <button id="pv-timer-toggle" type="button" onclick="togglePearsonTimerVisibility()" title="타이머 숨기기/보이기" class="flex items-center gap-1.5 px-2.5 py-1 rounded hover:bg-white/10 transition cursor-pointer">
+          <span class="text-sky-100 text-xs">⏱</span>
+          <span id="pv-timer-label" class="text-sky-100 hidden sm:inline text-xs font-medium">Time Remaining</span>
+          <span id="pv-timer" class="font-mono font-bold tabular-nums">01:45:00</span>
+        </button>
+        <div id="pv-item-counter" class="font-semibold tabular-nums text-xs sm:text-sm border-l border-white/25 pl-3 sm:pl-4">
+          1 of 60
+        </div>
+      </div>
     </div>
 
-    <!-- 데이터 Import 모달 -->
-    <div class="modal-overlay" id="import-modal">
-        <div class="modal-content">
-            <h2>데이터 불러오기</h2>
-            <p style="font-size:0.8rem; color:#666; margin-top:0;">data.json 내용을 붙여넣으세요.</p>
-            <textarea id="json-input" placeholder="여기에 데이터를 붙여넣으세요."></textarea>
-            <div class="error-msg" id="error-msg">데이터 형식을 인식할 수 없습니다.</div>
-            <div class="modal-actions">
-                <button class="btn-cancel" onclick="closeModal()">취소</button>
-                <button class="btn-save" onclick="saveData()">적용하기</button>
-            </div>
-        </div>
+    <!-- Tool Bar -->
+    <div class="bg-slate-100 border-b border-slate-300 px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="pv-btn-whiteboard" type="button" onclick="togglePearsonWhiteboard()" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
+          <span>📝</span>
+          <span>Whiteboard</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="pv-btn-mark" type="button" onclick="togglePearsonMark()" title="Flag for Review (Alt+F)" class="px-3 py-1.5 rounded border border-slate-300 bg-white text-slate-800 hover:bg-amber-50 font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
+          <span id="pv-mark-icon">🏳️</span>
+          <span>Flag for Review</span>
+        </button>
+        <button id="pv-btn-top-submit" type="button" onclick="openExamSubmitModal()" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition cursor-pointer">
+          Submit
+        </button>
+        <button type="button" onclick="openExamExitModal()" class="px-2.5 py-1.5 rounded border border-transparent hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 text-slate-600 font-semibold transition cursor-pointer">
+          Exit
+        </button>
+      </div>
     </div>
-</div>
 
-<script>
-    let allCards = [];
-    let currentMode = 'study'; // 'study' or 'test'
-    let starredSet = new Set();
+    <!-- Question Canvas -->
+    <div id="pv-question-canvas" class="bg-white flex-1 overflow-y-auto px-6 py-7 sm:px-12 sm:py-10">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex items-center justify-between mb-5 text-xs text-slate-500">
+          <span id="pv-q-label" class="font-semibold">Question 1 of 60</span>
+        </div>
 
-    // 1. 학습 모드 상태
-    let studyList = [];
-    let studyIndex = 0;
-    let isFlipped = false;
-    let isStudyStarFilter = false;
+        <div id="pv-q-text" class="text-[16px] sm:text-[17px] leading-[1.7] font-normal text-slate-900 mb-8 select-text"></div>
 
-    // 2. 테스트 모드 상태
-    let isRepeatUntilCorrect = false;
-    
-    // 2-A. 일반 모의고사 상태
-    let examIndex = 0;
-    let examAnswers = {};
-    let isExamSubmitted = false;
-    let currentResultFilter = 'all';
+        <div id="pv-options-list" class="space-y-3 max-w-4xl"></div>
+      </div>
+    </div>
 
-    // 2-B. 오답 반복 모드 상태
-    let repeatQueue = [];
-    let repeatIndex = 0;
-    let masteredCount = 0;
+    <!-- Item Review / Summary Screen -->
+    <div id="pv-review-canvas" class="hidden bg-white flex-1 overflow-y-auto px-4 py-6 sm:px-10 sm:py-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-slate-900">Item Review</h2>
+            <p class="text-xs text-slate-500 mt-1">문항을 클릭하면 해당 문제로 돌아가 답안을 확인하거나 수정할 수 있습니다.</p>
+          </div>
+          <div id="pv-review-stats" class="flex flex-wrap gap-2 text-xs font-semibold"></div>
+        </div>
 
-    // DOM 요소
-    const studyWrapper = document.getElementById('study-wrapper');
-    const studyControls = document.getElementById('study-controls');
-    const testWrapper = document.getElementById('test-wrapper');
-    const studyToolbar = document.getElementById('study-toolbar');
-    const testToolbar = document.getElementById('test-toolbar');
-    const cardInner = document.getElementById('card-inner');
-    const btnSubmitTop = document.getElementById('btn-submit-top');
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <button onclick="setPearsonReviewFilter('all')" id="pv-rf-all" class="px-3 py-1.5 rounded text-xs font-bold bg-[#00549f] text-white cursor-pointer">All Items</button>
+          <button onclick="setPearsonReviewFilter('incomplete')" id="pv-rf-incomplete" class="px-3 py-1.5 rounded text-xs font-bold bg-slate-200 text-slate-800 hover:bg-slate-300 cursor-pointer">Incomplete</button>
+          <button onclick="setPearsonReviewFilter('marked')" id="pv-rf-marked" class="px-3 py-1.5 rounded text-xs font-bold bg-slate-200 text-slate-800 hover:bg-slate-300 cursor-pointer">🚩 Flagged</button>
+        </div>
 
-    function splitQuestionAndOptions(frontText) {
-        const lines = frontText.split('\n');
-        let questionLines = [];
-        let options = [];
+        <div class="border border-slate-200 rounded-md overflow-hidden">
+          <div class="grid grid-cols-12 gap-3 px-4 py-2 text-[11px] font-bold uppercase tracking-wider bg-slate-100 border-b border-slate-200 text-slate-700">
+            <div class="col-span-5">Item</div>
+            <div class="col-span-4">Status</div>
+            <div class="col-span-3 text-center">Flag</div>
+          </div>
+          <div id="pv-review-grid" class="divide-y divide-slate-200"></div>
+        </div>
+      </div>
+    </div>
 
-        lines.forEach(line => {
-            const trimmed = line.trim();
-            if (!trimmed) return;
-            const optMatch = trimmed.match(/^([A-E])\.\s*(.+)/);
-            if (optMatch) {
-                options.push({ letter: optMatch[1].toUpperCase(), text: optMatch[2], full: trimmed });
-            } else {
-                questionLines.push(trimmed);
-            }
+    <!-- Draggable Text-Only Whiteboard -->
+    <div id="pv-whiteboard" class="hidden fixed right-6 top-28 z-50 w-[340px] sm:w-[420px] bg-white text-slate-900 border border-slate-400 rounded-md shadow-2xl overflow-hidden flex flex-col">
+      <div id="pv-wb-header" class="bg-[#00549f] text-white px-3 py-2 flex items-center justify-between text-xs font-bold cursor-move select-none">
+        <span>Whiteboard</span>
+        <button type="button" onclick="togglePearsonWhiteboard()" class="text-white/80 hover:text-white cursor-pointer px-1">✕</button>
+      </div>
+      <div class="flex items-center justify-end px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-[11px]">
+        <button type="button" onclick="document.getElementById('pv-wb-textarea').value=''" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-rose-600 hover:bg-rose-50 font-semibold cursor-pointer">내용 지우기</button>
+      </div>
+      <textarea id="pv-wb-textarea" placeholder="메모를 입력하세요..." class="w-full h-[220px] sm:h-[240px] p-3 text-sm text-slate-800 focus:outline-none resize-none"></textarea>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="bg-[#00549f] text-white px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2">
+        <button id="pv-btn-review" type="button" onclick="togglePearsonReviewFromFooter()" class="px-3.5 py-1.5 rounded bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Review Screen (<span id="pv-answered-badge">0/60</span>)
+        </button>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="pv-btn-prev" type="button" onclick="prevPearsonItem()" title="Previous (Alt+P)" class="px-4 py-1.5 rounded bg-white/15 hover:bg-white/25 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ← Previous
+        </button>
+        <button id="pv-btn-next" type="button" onclick="nextPearsonItem()" title="Next (Alt+N)" class="px-5 py-1.5 rounded bg-white text-[#00549f] hover:bg-sky-50 text-xs sm:text-sm font-bold transition cursor-pointer">
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 시험 제출 확인 모달 -->
+  <div id="exam-submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">시험을 최종 제출할까요?</h3>
+      <p id="exam-submit-summary" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeExamSubmitModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">계속 풀기</button>
+        <button onclick="submitPearsonExam(false)" class="px-4 py-2 rounded-xl bg-[#003b71] text-white text-sm font-bold hover:bg-[#002a52] transition">제출 및 채점</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 시험 중단 확인 모달 -->
+  <div id="exam-exit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">모의고사를 중단할까요?</h3>
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">진행 중인 모의고사 기록은 저장되지 않으며 시험 설정 화면으로 돌아갑니다.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeExamExitModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">계속 시험 보기</button>
+        <button onclick="abortPearsonExam()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition">시험 중단</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 초기화 확인 모달 -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">학습 기록을 초기화할까요?</h3>
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">현재 선택한 자격증의 정답/오답 기록과 즐겨찾기 표시가 모두 삭제되며 처음부터 다시 시작합니다.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">취소</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition">초기화 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 데이터 불러오기 모달 -->
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1">데이터 불러오기</h3>
+      <p class="text-xs text-slate-500 mb-3">표준 퀴즈 JSON 배열 또는 기존 <code>data.json</code> 형식 배열을 붙여넣어 현재 자격증 문항을 교체할 수 있습니다.</p>
+      <textarea id="json-input" placeholder='[{"id": 1, "q": "...", "options": {"A": "...", "B": "..."}, "answer": "A", "ko": "..."}]' class="w-full h-44 p-3 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-indigo-500 resize-none mb-2"></textarea>
+      <p id="import-error-msg" class="hidden text-xs font-bold text-rose-600 mb-3">데이터 형식을 인식할 수 없습니다. 올바른 JSON 배열인지 확인해 주세요.</p>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button onclick="restoreDefaultData()" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-100 transition">기본 데이터 복원</button>
+        <div class="flex gap-2">
+          <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">취소</button>
+          <button onclick="applyImportedData()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">적용하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 전역 상태 & 코스 카탈로그
+    // =========================================================================
+    const STORAGE_PREFIX = 'quizlet_master_v2_';
+
+    let COURSES = [];
+    let currentCourse = null;
+    let QUESTIONS_DATA = [];
+
+    let state = {
+      answers: {},       // { [id]: { selected: 'A', isCorrect: true } }
+      starred: [],       // [1, 5, 12...]
+      currentMode: 'flashcard',
+      filter: 'all',
+      shuffleQ: false,
+      shuffleOpt: false,
+      highlightOn: true,
+      currentIndex: 0
+    };
+
+    let activeList = [];
+    let optionOrderMap = {};
+    let isCardFlipped = false;
+
+    const COLOR_STYLES = {
+      indigo: {
+        badgeBg: 'bg-indigo-600',
+        pill: 'bg-indigo-100 text-indigo-700',
+        borderHover: 'hover:border-indigo-300',
+        btn: 'bg-indigo-600 hover:bg-indigo-700 text-white'
+      },
+      sky: {
+        badgeBg: 'bg-sky-600',
+        pill: 'bg-sky-100 text-sky-700',
+        borderHover: 'hover:border-sky-300',
+        btn: 'bg-sky-600 hover:bg-sky-700 text-white'
+      },
+      emerald: {
+        badgeBg: 'bg-emerald-600',
+        pill: 'bg-emerald-100 text-emerald-700',
+        borderHover: 'hover:border-emerald-300',
+        btn: 'bg-emerald-600 hover:bg-emerald-700 text-white'
+      }
+    };
+
+    // =========================================================================
+    // 텍스트 이스케이프 & 형광펜 하이라이트 유틸리티
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function applyKeywordHighlights(rawText, keywords, markClass) {
+      if (!rawText) return '';
+      if (!keywords || keywords.length === 0) return escapeHtml(rawText);
+
+      const sorted = [...keywords].filter(Boolean).sort((a, b) => b.length - a.length);
+      const ranges = [];
+
+      sorted.forEach(kw => {
+        const regex = new RegExp(escapeRegExp(kw), 'gi');
+        let match;
+        while ((match = regex.exec(rawText)) !== null) {
+          const start = match.index;
+          const end = start + match[0].length;
+          const overlaps = ranges.some(r => !(end <= r.start || start >= r.end));
+          if (!overlaps) {
+            ranges.push({ start, end });
+          }
+        }
+      });
+
+      if (ranges.length === 0) return escapeHtml(rawText);
+
+      ranges.sort((a, b) => a.start - b.start);
+      let result = '';
+      let cursor = 0;
+
+      ranges.forEach(r => {
+        if (r.start > cursor) {
+          result += escapeHtml(rawText.slice(cursor, r.start));
+        }
+        result += `<mark class="${markClass}">${escapeHtml(rawText.slice(r.start, r.end))}</mark>`;
+        cursor = r.end;
+      });
+
+      if (cursor < rawText.length) {
+        result += escapeHtml(rawText.slice(cursor));
+      }
+
+      return result;
+    }
+
+    // 통합 포맷({ id, q, options, answer, ko, topic, qKeywords, aKeywords }) 및
+    // 기존 포맷({ qNum, front, answer, explanation }) 모두 지원
+    function normalizeQuestionItem(raw, idx) {
+      // 1) 통합 표준 포맷
+      if (raw && typeof raw.q === 'string' && raw.options && typeof raw.options === 'object') {
+        const id = raw.id || (idx + 1);
+        const optionKeys = Object.keys(raw.options);
+        const answer = String(raw.answer || optionKeys[0] || 'A').trim().toUpperCase();
+        const qKeywords = Array.isArray(raw.qKeywords) ? raw.qKeywords : [];
+        const aKeywords = Array.isArray(raw.aKeywords) ? raw.aKeywords : [];
+
+        const qHtml = applyKeywordHighlights(raw.q, qKeywords, 'kw-q');
+        const optionsHtml = {};
+        optionKeys.forEach(k => {
+          const txt = raw.options[k] || '';
+          optionsHtml[k] = (k === answer && aKeywords.length > 0)
+            ? applyKeywordHighlights(txt, aKeywords, 'kw-a')
+            : escapeHtml(txt);
         });
 
-        return { question: questionLines.join(' '), options: options };
-    }
+        return {
+          id,
+          rawQuestion: raw.q,
+          qHtml,
+          options: raw.options,
+          optionsHtml,
+          optionKeys,
+          answer,
+          ko: raw.ko || '',
+          topic: raw.topic || `${currentCourse ? currentCourse.code : 'Exam'} · 문항 ${id}`
+        };
+      }
 
-    function extractAnswerLetter(answerText) {
-        const match = answerText.match(/(?:정답:\s*)?([A-E])\b/i);
-        return match ? match[1].toUpperCase() : '';
-    }
+      // 2) 레거시 data.json 포맷 ({ qNum, front, answer, explanation })
+      const id = raw.qNum || (idx + 1);
+      const lines = (raw.front || '').split('\n');
+      const questionLines = [];
+      const options = {};
+      const optionKeys = [];
 
-    async function loadData() {
-        try {
-            const response = await fetch('data.json');
-            if (!response.ok) throw new Error('Network error');
-            allCards = await response.json();
-            initApp();
-        } catch (error) {
-            document.getElementById('study-q-text').textContent = "상단의 '데이터 불러오기'를 눌러 데이터를 입력하거나, 같은 폴더에 data.json 파일을 위치시켜주세요.";
-        }
-    }
-
-    function initApp() {
-        if (allCards.length === 0) return;
-        starredSet.clear();
-        isStudyStarFilter = false;
-        studyList = [...allCards];
-        studyIndex = 0;
-        resetExam(false);
-        resetRepeatMode(false);
-        updateStarBadgeCount();
-        renderCurrentView();
-    }
-
-    function updateTopSubmitButton() {
-        if (currentMode === 'test' && !isRepeatUntilCorrect && !isExamSubmitted && allCards.length > 0) {
-            btnSubmitTop.style.display = 'inline-block';
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const optMatch = trimmed.match(/^([A-E])\.\s*(.+)$/);
+        if (optMatch) {
+          const letter = optMatch[1].toUpperCase();
+          options[letter] = optMatch[2];
+          if (!optionKeys.includes(letter)) optionKeys.push(letter);
         } else {
-            btnSubmitTop.style.display = 'none';
+          questionLines.push(trimmed);
         }
+      });
+
+      const rawQuestion = questionLines.join(' ');
+      const ansMatch = (raw.answer || '').match(/(?:정답:\s*)?([A-E])\b/i);
+      const answer = ansMatch ? ansMatch[1].toUpperCase() : (optionKeys[0] || 'A');
+      const optionsHtml = {};
+      optionKeys.forEach(k => {
+        optionsHtml[k] = escapeHtml(options[k] || '');
+      });
+
+      return {
+        id,
+        rawQuestion,
+        qHtml: escapeHtml(rawQuestion),
+        options,
+        optionsHtml,
+        optionKeys,
+        answer,
+        ko: raw.explanation || '',
+        topic: `${currentCourse ? currentCourse.code : 'Exam'} · 문항 ${id}`
+      };
     }
 
-    function changeMode() {
-        currentMode = document.getElementById('mode-study').checked ? 'study' : 'test';
-        if (currentMode === 'study') {
-            studyWrapper.style.display = 'block';
-            studyControls.style.display = 'flex';
-            testWrapper.style.display = 'none';
-            studyToolbar.style.display = 'flex';
-            testToolbar.style.display = 'none';
-            isFlipped = false;
-            cardInner.classList.remove('flipped');
+    // =========================================================================
+    // 자격증별 LocalStorage 관리
+    // =========================================================================
+    function getCourseStorageKey(courseId) {
+      return `${STORAGE_PREFIX}${courseId}`;
+    }
+
+    function readCourseSavedData(courseId) {
+      try {
+        const raw = localStorage.getItem(getCourseStorageKey(courseId));
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function loadCourseState(courseId) {
+      const parsed = readCourseSavedData(courseId);
+      state.answers = parsed.answers || {};
+      state.starred = Array.isArray(parsed.starred) ? parsed.starred : [];
+      state.filter = parsed.filter || 'all';
+      state.highlightOn = typeof parsed.highlightOn === 'boolean' ? parsed.highlightOn : true;
+      state.shuffleQ = false;
+      state.shuffleOpt = false;
+      state.currentIndex = 0;
+
+      document.getElementById('toggle-highlight').checked = state.highlightOn;
+      toggleHighlightMode(state.highlightOn, false);
+    }
+
+    function saveState(customCardsOverride) {
+      if (!currentCourse) return;
+      try {
+        const existing = readCourseSavedData(currentCourse.id);
+        const payload = {
+          answers: state.answers,
+          starred: state.starred,
+          filter: state.filter,
+          highlightOn: state.highlightOn
+        };
+        if (customCardsOverride !== undefined) {
+          if (customCardsOverride) payload.customCards = customCardsOverride;
+        } else if (existing.customCards) {
+          payload.customCards = existing.customCards;
+        }
+        if (typeof existing.passScore === 'number') {
+          payload.passScore = existing.passScore;
+        }
+        localStorage.setItem(getCourseStorageKey(currentCourse.id), JSON.stringify(payload));
+      } catch (e) {
+        console.warn('Failed to save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 홈 화면 렌더링 & 라우팅
+    // =========================================================================
+    async function loadCatalog() {
+      const res = await fetch('data/courses.json');
+      if (!res.ok) throw new Error('Failed to load courses.json');
+      COURSES = await res.json();
+    }
+
+    function renderHomeView() {
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('study-view').classList.add('hidden');
+      document.title = '자격증 퀴즐렛 마스터';
+      document.getElementById('home-course-count').textContent = COURSES.length;
+
+      const grid = document.getElementById('home-courses-grid');
+      grid.innerHTML = COURSES.map(course => {
+        const style = COLOR_STYLES[course.color] || COLOR_STYLES.indigo;
+        const saved = readCourseSavedData(course.id);
+        const total = (Array.isArray(saved.customCards) && saved.customCards.length > 0)
+          ? saved.customCards.length
+          : (course.questionCount || 0);
+        const ansObj = saved.answers || {};
+        const answeredCount = Object.keys(ansObj).length;
+        const correctCount = Object.values(ansObj).filter(a => a && a.isCorrect).length;
+        const starredCount = Array.isArray(saved.starred) ? saved.starred.length : 0;
+        const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+        const progressPct = total > 0 ? Math.min(100, Math.round((answeredCount / total) * 100)) : 0;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs ${style.borderHover} hover:shadow-md transition-all p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl ${style.badgeBg} text-white flex items-center justify-center font-extrabold text-base shadow-xs shrink-0">
+                    ${escapeHtml(course.badge || 'Q')}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${style.pill}">${escapeHtml(course.code)}</span>
+                      <span class="text-xs font-semibold text-slate-400">총 ${total}문항 · 합격 ${getEffectivePassScore(course, saved)}%</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${escapeHtml(course.title)}</h3>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs font-semibold text-slate-500 mb-1.5">${escapeHtml(course.subtitle || '')}</p>
+              <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(course.description || '')}</p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- 진행률 & 통계 -->
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="font-semibold text-slate-600">진행률 <strong class="text-slate-900">${answeredCount} / ${total}</strong></span>
+                  <div class="flex items-center gap-3">
+                    <span class="font-semibold text-slate-600">정답률 <strong class="text-emerald-600">${accuracy}%</strong></span>
+                    <span class="font-semibold text-amber-600">★ ${starredCount}</span>
+                  </div>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full ${style.badgeBg} transition-all duration-300" style="width: ${progressPct}%"></div>
+                </div>
+              </div>
+
+              <!-- 바로가기 버튼 (객관식 퀴즈 / 플래시카드 / 암기장 / 실전 모의고사) -->
+              <div class="space-y-2">
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="openCourse('${escapeHtml(course.id)}', 'quiz')" class="px-3 py-2.5 rounded-xl ${style.btn} text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                    객관식 퀴즈
+                  </button>
+                  <button onclick="openCourse('${escapeHtml(course.id)}', 'flashcard')" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    플래시카드
+                  </button>
+                  <button onclick="openCourse('${escapeHtml(course.id)}', 'cheatsheet')" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    암기장
+                  </button>
+                </div>
+                <button onclick="openCourse('${escapeHtml(course.id)}', 'exam')" class="w-full px-3 py-2.5 rounded-xl bg-[#003b71] hover:bg-[#002a52] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+                  <span>🖥️ Pearson VUE 실전 모의고사</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function goHome(pushHistory = true) {
+      stopExamTimer();
+      document.getElementById('pearson-runner').classList.add('hidden');
+      currentCourse = null;
+      if (pushHistory) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('exam');
+        url.searchParams.delete('mode');
+        window.history.pushState({}, '', url);
+      }
+      renderHomeView();
+    }
+
+    async function openCourse(courseId, initialMode = 'quiz', pushHistory = true) {
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) {
+        goHome(false);
+        return;
+      }
+
+      currentCourse = course;
+      if (pushHistory) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('exam', course.id);
+        url.searchParams.set('mode', initialMode);
+        window.history.pushState({ exam: course.id, mode: initialMode }, '', url);
+      }
+
+      // 화면 전환 & 헤더 정보 세팅
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('study-view').classList.remove('hidden');
+
+      const style = COLOR_STYLES[course.color] || COLOR_STYLES.indigo;
+      const badgeEl = document.getElementById('header-badge');
+      badgeEl.className = `w-9 h-9 rounded-xl ${style.badgeBg} text-white flex items-center justify-center font-extrabold text-sm shadow-sm cursor-pointer`;
+      badgeEl.textContent = course.badge || 'Q';
+
+      document.getElementById('header-course-title').textContent = course.title;
+      document.getElementById('header-course-code').textContent = course.code;
+      document.title = `${course.title} (${course.code}) 퀴즐렛 마스터`;
+
+      // 셔플 버튼 시각 상태 초기화
+      document.getElementById('btn-shuffle-q').classList.remove('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      document.getElementById('btn-shuffle-opt').classList.remove('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+
+      loadCourseState(course.id);
+      state.currentMode = initialMode;
+      stopExamTimer();
+      examSession.phase = 'setup';
+      examSession.questions = [];
+
+      await loadCourseQuestions(course);
+      switchMode(initialMode);
+    }
+
+    async function loadCourseQuestions(course) {
+      try {
+        const saved = readCourseSavedData(course.id);
+        let rawList = null;
+
+        if (Array.isArray(saved.customCards) && saved.customCards.length > 0) {
+          rawList = saved.customCards;
         } else {
-            studyWrapper.style.display = 'none';
-            studyControls.style.display = 'none';
-            testWrapper.style.display = 'flex';
-            studyToolbar.style.display = 'none';
-            testToolbar.style.display = 'flex';
+          const res = await fetch(course.dataUrl);
+          if (!res.ok) throw new Error(`Failed to fetch ${course.dataUrl}`);
+          rawList = await res.json();
         }
-        updateTopSubmitButton();
+
+        QUESTIONS_DATA = rawList.map((item, idx) => normalizeQuestionItem(item, idx));
+        document.getElementById('load-error-state').classList.add('hidden');
+        document.getElementById('header-total-count').textContent = QUESTIONS_DATA.length;
+
+        buildOptionOrder();
+        applyFilterAndOrder(true);
+      } catch (err) {
+        console.error(err);
+        QUESTIONS_DATA = [];
+        activeList = [];
+        document.getElementById('load-error-state').classList.remove('hidden');
+        document.getElementById('header-total-count').textContent = '0';
+        updateStatsUI();
         renderCurrentView();
+      }
     }
 
+    // =========================================================================
+    // 필터링 & 셔플
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildOptionOrder() {
+      optionOrderMap = {};
+      QUESTIONS_DATA.forEach(item => {
+        optionOrderMap[item.id] = state.shuffleOpt
+          ? shuffleArray(item.optionKeys)
+          : [...item.optionKeys];
+      });
+    }
+
+    function applyFilterAndOrder(resetIndex = true) {
+      let filtered = QUESTIONS_DATA.filter(item => {
+        const ans = state.answers[item.id];
+        if (state.filter === 'unanswered') return !ans;
+        if (state.filter === 'wrong') return ans && !ans.isCorrect;
+        if (state.filter === 'starred') return state.starred.includes(item.id);
+        return true;
+      });
+
+      if (state.shuffleQ) {
+        filtered = shuffleArray(filtered);
+      }
+
+      activeList = filtered;
+      if (resetIndex) {
+        state.currentIndex = 0;
+      } else if (state.currentIndex >= activeList.length) {
+        state.currentIndex = Math.max(0, activeList.length - 1);
+      }
+
+      updateStatsUI();
+      updateJumpSelect();
+      renderCurrentView();
+    }
+
+    function updateStatsUI() {
+      const total = QUESTIONS_DATA.length;
+      const validIds = new Set(QUESTIONS_DATA.map(q => q.id));
+      const answeredIds = Object.keys(state.answers).filter(id => validIds.has(Number(id)));
+      const answeredCount = answeredIds.length;
+      const correctCount = answeredIds.filter(id => state.answers[id].isCorrect).length;
+      const wrongCount = answeredCount - correctCount;
+      const starredCount = state.starred.filter(id => validIds.has(id)).length;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById('stat-progress').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('progress-bar-fill').style.width = total > 0 ? `${(answeredCount / total) * 100}%` : '0%';
+
+      document.getElementById('count-all').textContent = total;
+      document.getElementById('count-unanswered').textContent = Math.max(0, total - answeredCount);
+      document.getElementById('count-wrong').textContent = wrongCount;
+      document.getElementById('count-starred').textContent = starredCount;
+
+      ['all', 'unanswered', 'wrong', 'starred'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (state.filter === f) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs transition';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+        }
+      });
+    }
+
+    function updateJumpSelect() {
+      const sel = document.getElementById('question-jump');
+      sel.innerHTML = '';
+      if (activeList.length === 0) {
+        const opt = document.createElement('option');
+        opt.textContent = '0문제';
+        sel.appendChild(opt);
+        return;
+      }
+      activeList.forEach((q, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        const ans = state.answers[q.id];
+        const mark = ans ? (ans.isCorrect ? '✅ ' : '❌ ') : '';
+        opt.textContent = `${mark}NO.${q.id}`;
+        if (idx === state.currentIndex) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // 모드 전환 & 컨트롤 핸들러
+    // =========================================================================
+    function switchMode(mode) {
+      state.currentMode = mode;
+      isCardFlipped = false;
+
+      if (currentCourse) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('exam', currentCourse.id);
+        url.searchParams.set('mode', mode);
+        window.history.replaceState({ exam: currentCourse.id, mode }, '', url);
+      }
+
+      ['quiz', 'flashcard', 'cheatsheet', 'exam'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        if (m === mode) {
+          tab.className = 'mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-xs';
+          view.classList.remove('hidden');
+        } else {
+          tab.className = 'mode-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+          view.classList.add('hidden');
+        }
+      });
+
+      const controls = document.getElementById('study-controls');
+      if (mode === 'cheatsheet') {
+        controls.classList.add('hidden');
+        renderCheatSheet();
+      } else if (mode === 'exam') {
+        controls.classList.add('hidden');
+        renderExamSetupScreen();
+      } else {
+        controls.classList.remove('hidden');
+        renderCurrentView();
+      }
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      saveState();
+      applyFilterAndOrder(true);
+    }
+
+    function toggleShuffleQuestions() {
+      state.shuffleQ = !state.shuffleQ;
+      const btn = document.getElementById('btn-shuffle-q');
+      if (state.shuffleQ) {
+        btn.classList.add('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      } else {
+        btn.classList.remove('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      }
+      applyFilterAndOrder(true);
+    }
+
+    function toggleShuffleOptions() {
+      state.shuffleOpt = !state.shuffleOpt;
+      const btn = document.getElementById('btn-shuffle-opt');
+      if (state.shuffleOpt) {
+        btn.classList.add('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      } else {
+        btn.classList.remove('bg-indigo-50', 'border-indigo-400', 'text-indigo-700');
+      }
+      buildOptionOrder();
+      renderCurrentView();
+    }
+
+    function toggleHighlightMode(enabled, persist = true) {
+      state.highlightOn = enabled;
+      if (enabled) {
+        document.body.classList.remove('highlight-disabled');
+        document.body.classList.add('highlight-enabled');
+      } else {
+        document.body.classList.remove('highlight-enabled');
+        document.body.classList.add('highlight-disabled');
+      }
+      if (persist) saveState();
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = Number(idx);
+      isCardFlipped = false;
+      renderCurrentView();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        isCardFlipped = false;
+        renderCurrentView();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < activeList.length - 1) {
+        state.currentIndex++;
+        isCardFlipped = false;
+        renderCurrentView();
+      }
+    }
+
+    function toggleStarCurrent() {
+      if (activeList.length === 0) return;
+      const q = activeList[state.currentIndex];
+      const idx = state.starred.indexOf(q.id);
+      if (idx === -1) {
+        state.starred.push(q.id);
+      } else {
+        state.starred.splice(idx, 1);
+      }
+      saveState();
+      updateStatsUI();
+      if (state.filter === 'starred') {
+        applyFilterAndOrder(false);
+      } else {
+        renderCurrentView();
+      }
+    }
+
+    // =========================================================================
+    // 1. 객관식 퀴즈 렌더링 & 인터랙션
+    // =========================================================================
     function renderCurrentView() {
-        if (allCards.length === 0) return;
-        updateTopSubmitButton();
-        if (currentMode === 'study') {
-            renderStudyCard();
+      updateJumpSelect();
+      if (state.currentMode === 'quiz') {
+        renderQuizView();
+      } else if (state.currentMode === 'flashcard') {
+        renderFlashcardView();
+      }
+    }
+
+    function renderQuizView() {
+      const emptyEl = document.getElementById('quiz-empty-state');
+      const cardEl = document.getElementById('quiz-card');
+
+      if (QUESTIONS_DATA.length === 0) {
+        emptyEl.classList.add('hidden');
+        cardEl.classList.add('hidden');
+        return;
+      }
+
+      if (activeList.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      const item = activeList[state.currentIndex];
+      const userAns = state.answers[item.id];
+      const isStarred = state.starred.includes(item.id);
+
+      document.getElementById('q-badge').textContent = `NO.${item.id}`;
+      document.getElementById('q-index-indicator').textContent = `${state.currentIndex + 1} / ${activeList.length}`;
+      document.getElementById('q-text').innerHTML = item.qHtml;
+
+      const pill = document.getElementById('q-status-pill');
+      if (userAns) {
+        pill.classList.remove('hidden');
+        if (userAns.isCorrect) {
+          pill.textContent = '정답 완료';
+          pill.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-700';
         } else {
-            if (isRepeatUntilCorrect) {
-                renderRepeatCard();
-            } else {
-                if (isExamSubmitted) renderResultScreen();
-                else renderExamCard();
-            }
+          pill.textContent = '오답 복습';
+          pill.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700';
         }
-    }
+      } else {
+        pill.classList.add('hidden');
+      }
 
-    /* =========================================
-       별표(북마크) 공통 관리 로직
-       ========================================= */
-    function getCurrentQNum() {
-        if (currentMode === 'study') {
-            if (studyList.length === 0) return null;
-            return studyList[studyIndex].qNum || (studyIndex + 1);
+      const starBtn = document.getElementById('btn-star-quiz');
+      starBtn.textContent = isStarred ? '★' : '☆';
+      starBtn.className = isStarred
+        ? 'text-xl leading-none p-1.5 rounded-lg text-amber-500 bg-amber-50 transition'
+        : 'text-xl leading-none p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 transition';
+
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+      if (userAns) {
+        optionsContainer.classList.remove('answer-hidden');
+        optionsContainer.classList.add('answer-revealed');
+      } else {
+        optionsContainer.classList.remove('answer-revealed');
+        optionsContainer.classList.add('answer-hidden');
+      }
+
+      const order = optionOrderMap[item.id] || item.optionKeys;
+      const labels = ['A', 'B', 'C', 'D', 'E'];
+      order.forEach((optKey, displayIdx) => {
+        const displayLabel = labels[displayIdx] || optKey;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectQuizOption(optKey);
+
+        let baseStyle = 'w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 group ';
+        let badgeStyle = 'w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 transition-colors ';
+
+        if (!userAns) {
+          baseStyle += 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/30 cursor-pointer';
+          badgeStyle += 'bg-slate-100 text-slate-600 group-hover:bg-indigo-600 group-hover:text-white';
         } else {
-            if (isRepeatUntilCorrect) {
-                return repeatQueue[repeatIndex]?.qNum;
-            } else {
-                return allCards[examIndex]?.qNum || (examIndex + 1);
-            }
+          if (optKey === item.answer) {
+            baseStyle += 'border-emerald-500 bg-emerald-50/70 text-slate-900';
+            badgeStyle += 'bg-emerald-600 text-white';
+          } else if (optKey === userAns.selected) {
+            baseStyle += 'border-rose-400 bg-rose-50/70 text-slate-900';
+            badgeStyle += 'bg-rose-500 text-white';
+          } else {
+            baseStyle += 'border-slate-100 bg-slate-50/50 text-slate-400';
+            badgeStyle += 'bg-slate-100 text-slate-400';
+          }
         }
+
+        btn.className = baseStyle;
+        btn.innerHTML = `
+          <span class="${badgeStyle}">${displayLabel}</span>
+          <span class="text-sm sm:text-[15px] font-medium leading-relaxed flex-1">${item.optionsHtml[optKey]}</span>
+          ${userAns && optKey === item.answer ? '<span class="text-emerald-600 font-extrabold text-xs shrink-0 mt-1">✓ 정답</span>' : ''}
+          ${userAns && optKey === userAns.selected && optKey !== item.answer ? '<span class="text-rose-600 font-extrabold text-xs shrink-0 mt-1">✕ 오답</span>' : ''}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('q-explanation-box');
+      if (userAns) {
+        expBox.classList.remove('hidden');
+        document.getElementById('q-topic').textContent = item.topic;
+        document.getElementById('q-explanation-ko').textContent = item.ko;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.disabled = state.currentIndex >= activeList.length - 1;
+      nextBtn.textContent =
+        state.currentIndex === activeList.length - 1 ? '마지막 문제 ✓' : '다음 문제 →';
     }
 
-    function toggleStar(e) {
-        e.stopPropagation();
-        const qNum = getCurrentQNum();
-        if (!qNum) return;
+    function selectQuizOption(optKey) {
+      if (activeList.length === 0) return;
+      const item = activeList[state.currentIndex];
+      const isCorrect = optKey === item.answer;
 
-        if (starredSet.has(qNum)) {
-            starredSet.delete(qNum);
+      state.answers[item.id] = {
+        selected: optKey,
+        isCorrect: isCorrect
+      };
+
+      saveState();
+      updateStatsUI();
+      updateJumpSelect();
+      renderQuizView();
+    }
+
+    function revealCurrentAnswer() {
+      if (activeList.length === 0) return;
+      const item = activeList[state.currentIndex];
+      if (!state.answers[item.id]) {
+        selectQuizOption(item.answer);
+      }
+    }
+
+    // =========================================================================
+    // 2. 플래시카드 렌더링
+    // =========================================================================
+    function renderFlashcardView() {
+      const emptyEl = document.getElementById('fc-empty-state');
+      const wrapperEl = document.getElementById('fc-wrapper');
+
+      if (QUESTIONS_DATA.length === 0 || activeList.length === 0) {
+        emptyEl.classList.remove('hidden');
+        wrapperEl.classList.add('hidden');
+        document.getElementById('btn-fc-prev').disabled = true;
+        document.getElementById('btn-fc-next').disabled = true;
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapperEl.classList.remove('hidden');
+
+      const item = activeList[state.currentIndex];
+      const isStarred = state.starred.includes(item.id);
+
+      const inner = document.getElementById('fc-inner');
+      if (isCardFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+
+      document.getElementById('fc-front-badge').textContent = `NO.${item.id}`;
+      document.getElementById('fc-question').innerHTML = item.qHtml;
+      document.getElementById('fc-counter').textContent = `${state.currentIndex + 1} / ${activeList.length}`;
+
+      const previewEl = document.getElementById('fc-options-preview');
+      previewEl.innerHTML = item.optionKeys.map(k => `
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 answer-hidden">
+          <strong class="text-indigo-600 mr-1.5">${k}.</strong> ${item.optionsHtml[k]}
+        </div>
+      `).join('');
+
+      document.getElementById('fc-back-badge').textContent = `NO.${item.id} 정답`;
+      document.getElementById('fc-answer').innerHTML = `${item.answer}. ${item.optionsHtml[item.answer] || ''}`;
+      document.getElementById('fc-explanation').textContent = item.ko;
+      document.getElementById('fc-topic').textContent = item.topic;
+
+      const starBtn = document.getElementById('btn-star-fc');
+      starBtn.textContent = isStarred ? '★ 즐겨찾기 해제' : '☆ 즐겨찾기 추가';
+
+      document.getElementById('btn-fc-prev').disabled = state.currentIndex === 0;
+      document.getElementById('btn-fc-next').disabled = state.currentIndex >= activeList.length - 1;
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById('fc-inner');
+      if (isCardFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    // =========================================================================
+    // 3. 키워드 암기장 (치트시트) 렌더링
+    // =========================================================================
+    function renderCheatSheet() {
+      const keyword = (document.getElementById('cheatsheet-search').value || '').toLowerCase().trim();
+      const listEl = document.getElementById('cheatsheet-list');
+
+      const filtered = QUESTIONS_DATA.filter(item => {
+        if (!keyword) return true;
+        const ansText = item.options[item.answer] || '';
+        const rawText = `${item.id} ${item.rawQuestion} ${ansText} ${item.ko} ${item.topic}`.toLowerCase();
+        return rawText.includes(keyword);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="py-10 text-center text-sm text-slate-400">검색 결과가 없습니다.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="py-4 first:pt-2 last:pb-2 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+              <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-slate-100 text-slate-700 font-extrabold text-[11px]">NO.${item.id}</span>
+              <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-indigo-50 text-indigo-700 font-bold text-[10px]">${escapeHtml(item.topic)}</span>
+              ${item.qHtml}
+            </div>
+          </div>
+          <div class="pl-2 sm:pl-4 border-l-2 border-emerald-400 space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-emerald-900">
+              ➔ 정답 (${item.answer}): ${item.optionsHtml[item.answer] || ''}
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.ko)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 모달 (초기화 / 데이터 불러오기) & 키보드 단축키
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      state.answers = {};
+      state.starred = [];
+      state.filter = 'all';
+      state.currentIndex = 0;
+      saveState();
+      closeResetModal();
+      applyFilterAndOrder(true);
+    }
+
+    function openImportModal() {
+      document.getElementById('import-modal').classList.remove('hidden');
+      document.getElementById('import-error-msg').classList.add('hidden');
+      document.getElementById('json-input').value = '';
+    }
+
+    function closeImportModal() {
+      document.getElementById('import-modal').classList.add('hidden');
+    }
+
+    function applyImportedData() {
+      const input = document.getElementById('json-input').value.trim();
+      if (!input) return;
+      try {
+        const parsed = JSON.parse(input);
+        if (
+          Array.isArray(parsed) &&
+          parsed.length > 0 &&
+          ((parsed[0].q && parsed[0].options) || (parsed[0].front && parsed[0].answer))
+        ) {
+          state.answers = {};
+          state.starred = [];
+          state.filter = 'all';
+          state.currentIndex = 0;
+          saveState(parsed);
+          QUESTIONS_DATA = parsed.map((c, idx) => normalizeQuestionItem(c, idx));
+          document.getElementById('load-error-state').classList.add('hidden');
+          document.getElementById('header-total-count').textContent = QUESTIONS_DATA.length;
+          buildOptionOrder();
+          applyFilterAndOrder(true);
+          if (state.currentMode === 'cheatsheet') renderCheatSheet();
+          closeImportModal();
+          return;
+        }
+      } catch (e) {}
+      document.getElementById('import-error-msg').classList.remove('hidden');
+    }
+
+    async function restoreDefaultData() {
+      if (!currentCourse) return;
+      saveState(null);
+      state.answers = {};
+      state.starred = [];
+      state.filter = 'all';
+      state.currentIndex = 0;
+      closeImportModal();
+      await loadCourseQuestions(currentCourse);
+      if (state.currentMode === 'cheatsheet') renderCheatSheet();
+    }
+
+    // =========================================================================
+    // 4. Pearson VUE 실전 모의고사 시뮬레이터 로직
+    // =========================================================================
+    let examSession = {
+      phase: 'setup',        // 'setup' | 'running' | 'review' | 'result'
+      questions: [],
+      choiceOrderMap: {},    // { [qId]: ['B', 'A', 'C'] }
+      answers: {},           // { [idx]: 'B' } (original option key)
+      marked: new Set(),     // Set of exam item indices
+      striked: {},           // { [idx]: Set(['A']) } (silent right-click toggle)
+      currentIdx: 0,
+      passScore: 65,
+      totalSeconds: 0,
+      remainingSeconds: 0,
+      elapsedSeconds: 0,
+      timerId: null,
+      timerHidden: false,
+      reviewFilter: 'all',
+      resultFilter: 'all',
+      timedOut: false
+    };
+
+    let wbState = {
+      initialized: false
+    };
+
+    function stopExamTimer() {
+      if (examSession.timerId) {
+        clearInterval(examSession.timerId);
+        examSession.timerId = null;
+      }
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function getDefaultPassScore(course) {
+      if (course && typeof course.passScore === 'number') return course.passScore;
+      return 65;
+    }
+
+    function clampPassScore(val, fallback) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || String(val).trim() === '') return fallback;
+      return Math.min(100, Math.max(1, Math.round(n)));
+    }
+
+    function getEffectivePassScore(course, savedData) {
+      const fallback = getDefaultPassScore(course);
+      const saved = savedData || (course ? readCourseSavedData(course.id) : {});
+      if (saved && typeof saved.passScore === 'number') {
+        return clampPassScore(saved.passScore, fallback);
+      }
+      return fallback;
+    }
+
+    function saveCoursePassScore(courseId, passScore) {
+      try {
+        const existing = readCourseSavedData(courseId);
+        existing.passScore = passScore;
+        localStorage.setItem(getCourseStorageKey(courseId), JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Failed to save passScore:', e);
+      }
+    }
+
+    function updatePassScoreHintUI(currentVal) {
+      const defaultScore = getDefaultPassScore(currentCourse);
+      const hintEl = document.getElementById('exam-pass-default-hint');
+      const resetBtn = document.getElementById('exam-pass-reset-btn');
+      if (hintEl) {
+        hintEl.textContent = currentCourse
+          ? `${currentCourse.title} 기본 합격 기준: ${defaultScore}% (1~100% 수정 가능)`
+          : '1~100% 사이로 직접 입력 가능';
+      }
+      if (resetBtn) {
+        const numVal = Number(currentVal);
+        if (Number.isFinite(numVal) && Math.round(numVal) !== defaultScore) {
+          resetBtn.classList.remove('hidden');
         } else {
-            starredSet.add(qNum);
+          resetBtn.classList.add('hidden');
         }
-        updateStarBadgeCount();
+      }
+    }
 
-        if (currentMode === 'study' && isStudyStarFilter) {
-            applyStudyFilter();
-        } else {
-            syncStarButtonsUI(qNum);
-            if (currentMode === 'test' && !isRepeatUntilCorrect && !isExamSubmitted) {
-                const answeredCount = Object.keys(examAnswers).length;
-                document.getElementById('test-sub-progress').textContent = `풀이 완료: ${answeredCount}문항 | ★ 별표: ${starredSet.size}개`;
-            }
+    function handleExamPassScoreInput(rawVal) {
+      if (!currentCourse) return;
+      const trimmed = String(rawVal).trim();
+      if (trimmed === '') {
+        updatePassScoreHintUI('');
+        return;
+      }
+      const n = Number(trimmed);
+      if (Number.isFinite(n) && n >= 1 && n <= 100) {
+        const rounded = Math.round(n);
+        saveCoursePassScore(currentCourse.id, rounded);
+        updatePassScoreHintUI(rounded);
+      } else {
+        updatePassScoreHintUI(n);
+      }
+    }
+
+    function normalizeExamPassScoreInput() {
+      if (!currentCourse) return;
+      const input = document.getElementById('exam-opt-pass');
+      const fallback = getDefaultPassScore(currentCourse);
+      const validScore = clampPassScore(input.value, fallback);
+      input.value = validScore;
+      saveCoursePassScore(currentCourse.id, validScore);
+      updatePassScoreHintUI(validScore);
+    }
+
+    function resetExamPassScoreToDefault() {
+      if (!currentCourse) return;
+      const defaultScore = getDefaultPassScore(currentCourse);
+      const input = document.getElementById('exam-opt-pass');
+      input.value = defaultScore;
+      saveCoursePassScore(currentCourse.id, defaultScore);
+      updatePassScoreHintUI(defaultScore);
+    }
+
+    function renderExamSetupScreen() {
+      stopExamTimer();
+      document.getElementById('pearson-runner').classList.add('hidden');
+      if (examSession.phase === 'result' && examSession.questions.length > 0) {
+        document.getElementById('exam-setup-screen').classList.add('hidden');
+        document.getElementById('exam-result-screen').classList.remove('hidden');
+        return;
+      }
+      examSession.phase = 'setup';
+      document.getElementById('exam-setup-screen').classList.remove('hidden');
+      document.getElementById('exam-result-screen').classList.add('hidden');
+      if (currentCourse) {
+        document.getElementById('exam-setup-code').textContent = `${currentCourse.code} · 전체 ${QUESTIONS_DATA.length}문항`;
+        const effectivePass = getEffectivePassScore(currentCourse);
+        document.getElementById('exam-opt-pass').value = effectivePass;
+        updatePassScoreHintUI(effectivePass);
+      }
+      const countSelect = document.getElementById('exam-opt-count');
+      const allOpt = countSelect.querySelector('option[value="all"]');
+      if (allOpt) allOpt.textContent = `전체 문항 풀기 (${QUESTIONS_DATA.length}문항)`;
+    }
+
+    function startPearsonExam() {
+      if (QUESTIONS_DATA.length === 0) return;
+
+      const countVal = document.getElementById('exam-opt-count').value;
+      const timeMinutes = Number(document.getElementById('exam-opt-time').value);
+      const passInput = document.getElementById('exam-opt-pass');
+      const passScore = clampPassScore(passInput.value, getDefaultPassScore(currentCourse));
+      passInput.value = passScore;
+      if (currentCourse) {
+        saveCoursePassScore(currentCourse.id, passScore);
+        updatePassScoreHintUI(passScore);
+      }
+      const shuffleChoices = document.getElementById('exam-opt-shuffle-choices').checked;
+
+      let pool = shuffleArray(QUESTIONS_DATA);
+      if (countVal !== 'all') {
+        const limit = Math.min(Number(countVal), pool.length);
+        pool = pool.slice(0, limit);
+      }
+
+      const choiceOrderMap = {};
+      pool.forEach(item => {
+        choiceOrderMap[item.id] = shuffleChoices ? shuffleArray(item.optionKeys) : [...item.optionKeys];
+      });
+
+      stopExamTimer();
+      examSession = {
+        phase: 'running',
+        questions: pool,
+        choiceOrderMap,
+        answers: {},
+        marked: new Set(),
+        striked: {},
+        currentIdx: 0,
+        passScore,
+        totalSeconds: timeMinutes * 60,
+        remainingSeconds: timeMinutes * 60,
+        elapsedSeconds: 0,
+        timerId: null,
+        timerHidden: false,
+        reviewFilter: 'all',
+        resultFilter: 'all',
+        timedOut: false
+      };
+
+      document.getElementById('pv-exam-title').textContent = currentCourse
+        ? `${currentCourse.subtitle || currentCourse.title} (${currentCourse.code})`
+        : 'Certification Mock Exam';
+
+      // Reset tools
+      document.getElementById('pv-whiteboard').classList.add('hidden');
+      document.getElementById('pv-wb-textarea').value = '';
+      initWhiteboardOnce();
+
+      document.getElementById('pearson-runner').classList.remove('hidden');
+
+      updatePearsonTimerUI();
+      examSession.timerId = setInterval(() => {
+        examSession.elapsedSeconds++;
+        if (examSession.totalSeconds > 0) {
+          examSession.remainingSeconds--;
+          updatePearsonTimerUI();
+          if (examSession.remainingSeconds <= 0) {
+            submitPearsonExam(true);
+          }
         }
+      }, 1000);
+
+      renderPearsonQuestion();
     }
 
-    function updateStarBadgeCount() {
-        const badge = document.getElementById('star-count-badge');
-        if (badge) badge.textContent = starredSet.size;
+    function togglePearsonTimerVisibility() {
+      examSession.timerHidden = !examSession.timerHidden;
+      updatePearsonTimerUI();
     }
 
-    function syncStarButtonsUI(qNum) {
-        const isStarred = starredSet.has(qNum);
-        const btns = [
-            document.getElementById('btn-study-star'),
-            document.getElementById('btn-study-star-back'),
-            document.getElementById('btn-test-star')
-        ];
-        btns.forEach(btn => {
-            if (!btn) return;
-            const icon = btn.querySelector('.star-icon');
-            if (isStarred) {
-                btn.classList.add('active');
-                icon.textContent = '★';
-            } else {
-                btn.classList.remove('active');
-                icon.textContent = '☆';
-            }
-        });
+    function updatePearsonTimerUI() {
+      const timerEl = document.getElementById('pv-timer');
+      const labelEl = document.getElementById('pv-timer-label');
+      if (examSession.totalSeconds === 0) {
+        timerEl.textContent = 'Untimed';
+        labelEl.textContent = '';
+        timerEl.className = 'font-mono font-bold tabular-nums';
+        return;
+      }
+      if (examSession.timerHidden) {
+        labelEl.textContent = 'Timer Hidden';
+        timerEl.textContent = '••:••:••';
+        timerEl.className = 'font-mono font-semibold tabular-nums opacity-75';
+        return;
+      }
+      labelEl.textContent = 'Time Remaining';
+      timerEl.textContent = formatClock(examSession.remainingSeconds);
+      if (examSession.remainingSeconds <= 180) {
+        timerEl.className = 'font-mono font-bold tabular-nums px-1.5 py-0.5 rounded bg-rose-600 text-white animate-pulse';
+      } else if (examSession.remainingSeconds <= 600) {
+        timerEl.className = 'font-mono font-bold tabular-nums px-1.5 py-0.5 rounded bg-amber-400 text-slate-900';
+      } else {
+        timerEl.className = 'font-mono font-bold tabular-nums';
+      }
     }
 
-    /* =========================================
-       1. 학습 모드 (3D 뒤집기 + 내부 스크롤)
-       ========================================= */
-    function toggleStudyStarFilter() {
-        isStudyStarFilter = !isStudyStarFilter;
-        const btn = document.getElementById('btn-study-star-filter');
-        if (isStudyStarFilter) {
-            btn.classList.add('active');
-            btn.innerHTML = `★ 별표만 보는 중 (<span id="star-count-badge">${starredSet.size}</span>)`;
-        } else {
-            btn.classList.remove('active');
-            btn.innerHTML = `☆ 별표만 모아보기 (<span id="star-count-badge">${starredSet.size}</span>)`;
+    function initWhiteboardOnce() {
+      if (wbState.initialized) return;
+      wbState.initialized = true;
+
+      // Make Whiteboard draggable by its header
+      const box = document.getElementById('pv-whiteboard');
+      const header = document.getElementById('pv-wb-header');
+      let dragging = false, offsetX = 0, offsetY = 0;
+      header.addEventListener('mousedown', (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        dragging = true;
+        const rect = box.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        box.style.right = 'auto';
+        box.style.left = rect.left + 'px';
+        box.style.top = rect.top + 'px';
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const maxX = Math.max(0, window.innerWidth - box.offsetWidth);
+        const maxY = Math.max(0, window.innerHeight - box.offsetHeight);
+        box.style.left = Math.min(maxX, Math.max(0, e.clientX - offsetX)) + 'px';
+        box.style.top = Math.min(maxY, Math.max(0, e.clientY - offsetY)) + 'px';
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+    }
+
+    function togglePearsonWhiteboard() {
+      initWhiteboardOnce();
+      document.getElementById('pv-whiteboard').classList.toggle('hidden');
+    }
+
+    function renderPearsonQuestion() {
+      examSession.phase = 'running';
+      document.getElementById('pv-question-canvas').classList.remove('hidden');
+      document.getElementById('pv-review-canvas').classList.add('hidden');
+      document.getElementById('pv-btn-mark').classList.remove('hidden');
+      document.getElementById('pv-btn-next').classList.remove('hidden');
+      document.getElementById('pv-btn-prev').classList.remove('hidden');
+
+      const total = examSession.questions.length;
+      const idx = examSession.currentIdx;
+      const item = examSession.questions[idx];
+      const selectedKey = examSession.answers[idx];
+      const strikedSet = examSession.striked[idx] || new Set();
+      const isMarked = examSession.marked.has(idx);
+
+      document.getElementById('pv-item-counter').textContent = `${idx + 1} of ${total}`;
+      document.getElementById('pv-q-label').textContent = `Question ${idx + 1} of ${total}`;
+      document.getElementById('pv-q-text').textContent = item.rawQuestion;
+
+      const markBtn = document.getElementById('pv-btn-mark');
+      const markIcon = document.getElementById('pv-mark-icon');
+      if (isMarked) {
+        markIcon.textContent = '🚩';
+        markBtn.className = 'px-3 py-1.5 rounded border border-amber-500 bg-amber-100 text-amber-900 font-bold inline-flex items-center gap-1.5 transition cursor-pointer';
+      } else {
+        markIcon.textContent = '🏳️';
+        markBtn.className = 'px-3 py-1.5 rounded border border-slate-300 bg-white text-slate-800 hover:bg-amber-50 font-semibold inline-flex items-center gap-1.5 transition cursor-pointer';
+      }
+
+      const order = examSession.choiceOrderMap[item.id] || item.optionKeys;
+      const optionsList = document.getElementById('pv-options-list');
+      optionsList.innerHTML = '';
+
+      order.forEach((origKey, displayIdx) => {
+        const displayLetter = String.fromCharCode(65 + displayIdx);
+        const isSelected = selectedKey === origKey;
+        const isStriked = strikedSet.has(origKey);
+
+        const selectBtn = document.createElement('button');
+        selectBtn.type = 'button';
+        selectBtn.title = '클릭: 선택 / 우클릭: 취소선 토글';
+        selectBtn.onclick = () => selectPearsonOption(origKey);
+        selectBtn.oncontextmenu = (e) => {
+          e.preventDefault();
+          togglePearsonOptionRightClickStrike(origKey);
+        };
+        selectBtn.className = `w-full text-left px-4 py-3.5 rounded-lg border flex items-start gap-3.5 transition cursor-pointer ${
+          isSelected
+            ? 'border-[#00549f] bg-sky-50/80 ring-1 ring-[#00549f]/30'
+            : 'border-slate-300 bg-white hover:bg-slate-50 hover:border-slate-400'
+        } ${isStriked ? 'opacity-50' : ''}`;
+        selectBtn.innerHTML = `
+          <span class="mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+            isSelected ? 'border-[#00549f]' : 'border-slate-400'
+          }">
+            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-[#00549f]"></span>' : ''}
+          </span>
+          <span class="text-sm sm:text-[15px] font-bold shrink-0 ${
+            isSelected ? 'text-[#00549f]' : 'text-slate-700'
+          }">${displayLetter}.</span>
+          <span class="text-[15px] sm:text-base leading-relaxed text-slate-900 ${isStriked ? 'line-through' : ''}">
+            ${escapeHtml(item.options[origKey] || '')}
+          </span>
+        `;
+
+        optionsList.appendChild(selectBtn);
+      });
+
+      const answeredCount = Object.keys(examSession.answers).length;
+      document.getElementById('pv-btn-review').innerHTML = `Review Screen (<span id="pv-answered-badge">${answeredCount}/${total}</span>)`;
+      document.getElementById('pv-btn-prev').disabled = idx === 0;
+      document.getElementById('pv-btn-next').textContent =
+        idx === total - 1 ? 'Review Screen →' : 'Next →';
+    }
+
+    function selectPearsonOption(origKey) {
+      const idx = examSession.currentIdx;
+      examSession.answers[idx] = origKey;
+      if (examSession.striked[idx]) {
+        examSession.striked[idx].delete(origKey);
+      }
+      renderPearsonQuestion();
+    }
+
+    function togglePearsonOptionRightClickStrike(origKey) {
+      const idx = examSession.currentIdx;
+      if (!examSession.striked[idx]) examSession.striked[idx] = new Set();
+      if (examSession.striked[idx].has(origKey)) {
+        examSession.striked[idx].delete(origKey);
+      } else {
+        examSession.striked[idx].add(origKey);
+        if (examSession.answers[idx] === origKey) {
+          delete examSession.answers[idx];
         }
-        applyStudyFilter();
+      }
+      renderPearsonQuestion();
     }
 
-    function applyStudyFilter() {
-        if (isStudyStarFilter) {
-            studyList = allCards.filter((c, idx) => starredSet.has(c.qNum || (idx + 1)));
-        } else {
-            studyList = [...allCards];
+    function togglePearsonMark() {
+      const idx = examSession.currentIdx;
+      if (examSession.marked.has(idx)) {
+        examSession.marked.delete(idx);
+      } else {
+        examSession.marked.add(idx);
+      }
+      renderPearsonQuestion();
+    }
+
+    function togglePearsonReviewFromFooter() {
+      if (examSession.phase === 'review') {
+        renderPearsonQuestion();
+      } else {
+        openPearsonReviewScreen();
+      }
+    }
+
+    function prevPearsonItem() {
+      if (examSession.currentIdx > 0) {
+        examSession.currentIdx--;
+        renderPearsonQuestion();
+      }
+    }
+
+    function nextPearsonItem() {
+      if (examSession.currentIdx < examSession.questions.length - 1) {
+        examSession.currentIdx++;
+        renderPearsonQuestion();
+      } else {
+        openPearsonReviewScreen();
+      }
+    }
+
+    function openPearsonReviewScreen() {
+      examSession.phase = 'review';
+      document.getElementById('pv-question-canvas').classList.add('hidden');
+      document.getElementById('pv-review-canvas').classList.remove('hidden');
+      document.getElementById('pv-btn-mark').classList.add('hidden');
+      document.getElementById('pv-btn-prev').classList.add('hidden');
+      document.getElementById('pv-btn-next').classList.add('hidden');
+      document.getElementById('pv-btn-review').textContent = '← Return to Question';
+      document.getElementById('pv-item-counter').textContent = 'Item Review';
+      renderPearsonReviewGrid();
+    }
+
+    function setPearsonReviewFilter(f) {
+      examSession.reviewFilter = f;
+      renderPearsonReviewGrid();
+    }
+
+    function renderPearsonReviewGrid() {
+      const total = examSession.questions.length;
+      const answeredCount = Object.keys(examSession.answers).length;
+      const incompleteCount = total - answeredCount;
+      const markedCount = examSession.marked.size;
+
+      document.getElementById('pv-review-stats').innerHTML = `
+        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-800">Total ${total}</span>
+        <span class="px-2.5 py-1 rounded bg-sky-100 text-[#00549f]">Answered ${answeredCount}</span>
+        <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900">Incomplete ${incompleteCount}</span>
+        <span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800">🚩 Flagged ${markedCount}</span>
+      `;
+
+      ['all', 'incomplete', 'marked'].forEach(f => {
+        const btn = document.getElementById(`pv-rf-${f}`);
+        btn.className = examSession.reviewFilter === f
+          ? 'px-3 py-1.5 rounded text-xs font-bold bg-[#00549f] text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded text-xs font-bold bg-slate-200 text-slate-800 hover:bg-slate-300 cursor-pointer';
+      });
+
+      const grid = document.getElementById('pv-review-grid');
+      const rows = [];
+
+      examSession.questions.forEach((item, idx) => {
+        const isAnswered = Boolean(examSession.answers[idx]);
+        const isMarked = examSession.marked.has(idx);
+
+        if (examSession.reviewFilter === 'incomplete' && isAnswered) return;
+        if (examSession.reviewFilter === 'marked' && !isMarked) return;
+
+        rows.push(`
+          <button type="button" onclick="jumpPearsonFromReview(${idx})" class="w-full text-left px-4 py-3 grid grid-cols-12 gap-3 items-center hover:bg-slate-50 transition cursor-pointer">
+            <div class="col-span-5 text-xs sm:text-sm font-bold text-slate-900">
+              Question ${idx + 1}
+            </div>
+            <div class="col-span-4">
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
+                isAnswered ? 'bg-sky-100 text-[#00549f]' : 'bg-amber-100 text-amber-900'
+              }">${isAnswered ? 'Answered' : 'Incomplete'}</span>
+            </div>
+            <div class="col-span-3 text-center text-sm">
+              ${isMarked ? '🚩' : '<span class="text-slate-300">—</span>'}
+            </div>
+          </button>
+        `);
+      });
+
+      grid.innerHTML = rows.length > 0
+        ? rows.join('')
+        : '<div class="py-10 text-center text-sm text-slate-500">해당 조건에 맞는 문항이 없습니다.</div>';
+    }
+
+    function jumpPearsonFromReview(idx) {
+      examSession.currentIdx = idx;
+      renderPearsonQuestion();
+    }
+
+    function openExamSubmitModal() {
+      const total = examSession.questions.length;
+      const unanswered = total - Object.keys(examSession.answers).length;
+      const marked = examSession.marked.size;
+      let msg = `총 ${total}문항 중 ${total - unanswered}문항을 답변했습니다.`;
+      if (unanswered > 0) {
+        msg += ` 아직 풀지 않은 미답변 문항이 ${unanswered}개 있습니다.`;
+      }
+      if (marked > 0) {
+        msg += ` (🚩 검토 체크: ${marked}개)`;
+      }
+      msg += ' 최종 제출 후에는 답안을 수정할 수 없습니다.';
+      document.getElementById('exam-submit-summary').textContent = msg;
+      document.getElementById('exam-submit-modal').classList.remove('hidden');
+    }
+
+    function closeExamSubmitModal() {
+      document.getElementById('exam-submit-modal').classList.add('hidden');
+    }
+
+    function openExamExitModal() {
+      document.getElementById('exam-exit-modal').classList.remove('hidden');
+    }
+
+    function closeExamExitModal() {
+      document.getElementById('exam-exit-modal').classList.add('hidden');
+    }
+
+    function abortPearsonExam() {
+      closeExamExitModal();
+      stopExamTimer();
+      examSession.phase = 'setup';
+      document.getElementById('pearson-runner').classList.add('hidden');
+      renderExamSetupScreen();
+    }
+
+    function submitPearsonExam(timedOut = false) {
+      closeExamSubmitModal();
+      stopExamTimer();
+      examSession.timedOut = timedOut;
+      examSession.phase = 'result';
+      document.getElementById('pearson-runner').classList.add('hidden');
+      document.getElementById('exam-setup-screen').classList.add('hidden');
+      document.getElementById('exam-result-screen').classList.remove('hidden');
+      renderExamResultScreen();
+    }
+
+    function resetExamToSetup() {
+      examSession.phase = 'setup';
+      examSession.questions = [];
+      renderExamSetupScreen();
+    }
+
+    function renderExamResultScreen() {
+      const total = examSession.questions.length;
+      let correctCount = 0;
+      const domainStats = {};
+
+      examSession.questions.forEach((item, idx) => {
+        const chosen = examSession.answers[idx];
+        const isCorrect = chosen === item.answer;
+        if (isCorrect) correctCount++;
+
+        const domain = (item.topic || 'General').split('>')[0].trim() || 'General';
+        if (!domainStats[domain]) domainStats[domain] = { total: 0, correct: 0 };
+        domainStats[domain].total++;
+        if (isCorrect) domainStats[domain].correct++;
+      });
+
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const passed = pct >= examSession.passScore;
+
+      const badge = document.getElementById('exam-pass-badge');
+      badge.textContent = passed ? 'PASS' : 'FAIL';
+      badge.className = passed
+        ? 'px-3 py-1 rounded-lg text-sm font-extrabold bg-emerald-500 text-white'
+        : 'px-3 py-1 rounded-lg text-sm font-extrabold bg-rose-500 text-white';
+
+      document.getElementById('exam-score-heading').textContent = `${pct}% (${correctCount} / ${total}문항 정답)`;
+
+      const mins = Math.floor(examSession.elapsedSeconds / 60);
+      const secs = examSession.elapsedSeconds % 60;
+      const timeoutNote = examSession.timedOut ? ' · ⏰ 시간 종료 자동 제출' : '';
+      document.getElementById('exam-result-meta').textContent =
+        `합격 기준: ${examSession.passScore}% · 소요 시간: ${mins}분 ${secs}초${timeoutNote}`;
+
+      const syncBtn = document.getElementById('btn-sync-wrong');
+      const wrongCount = total - correctCount;
+      if (wrongCount > 0) {
+        syncBtn.classList.remove('hidden');
+        syncBtn.disabled = false;
+        syncBtn.textContent = `틀린 문제(${wrongCount}개) 오답노트에 저장`;
+      } else {
+        syncBtn.classList.add('hidden');
+      }
+
+      document.getElementById('exam-domain-breakdown').innerHTML = Object.entries(domainStats)
+        .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
+        .map(([domain, st]) => {
+          const dPct = Math.round((st.correct / st.total) * 100);
+          const barColor = dPct >= examSession.passScore ? 'bg-emerald-500' : 'bg-amber-500';
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-slate-800 truncate pr-2">${escapeHtml(domain)}</span>
+                <span class="font-extrabold text-slate-700 shrink-0">${dPct}% (${st.correct}/${st.total})</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${barColor}" style="width: ${dPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      setExamResultFilter('all');
+    }
+
+    function setExamResultFilter(filter) {
+      examSession.resultFilter = filter;
+      ['all', 'wrong', 'marked'].forEach(f => {
+        const btn = document.getElementById(`exam-rf-${f}`);
+        btn.className = f === filter
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#003b71] text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+      });
+
+      const listEl = document.getElementById('exam-review-detail-list');
+      const itemsHtml = [];
+
+      examSession.questions.forEach((item, idx) => {
+        const chosen = examSession.answers[idx];
+        const isCorrect = chosen === item.answer;
+        const isMarked = examSession.marked.has(idx);
+
+        if (filter === 'wrong' && isCorrect) return;
+        if (filter === 'marked' && !isMarked) return;
+
+        const chosenText = chosen ? `${chosen}. ${item.options[chosen] || ''}` : '미선택';
+        const answerText = `${item.answer}. ${item.optionsHtml[item.answer] || ''}`;
+
+        itemsHtml.push(`
+          <div class="p-4 rounded-xl border ${isCorrect ? 'border-slate-200 bg-white' : 'border-rose-200 bg-rose-50/30'} answer-revealed">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-extrabold text-xs">문항 ${idx + 1} (NO.${item.id})</span>
+                <span class="text-[11px] font-semibold text-indigo-700">${escapeHtml(item.topic)}</span>
+                ${isMarked ? '<span class="text-xs">🚩</span>' : ''}
+              </div>
+              <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${
+                isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+              }">${isCorrect ? '정답' : '오답'}</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900 leading-relaxed mb-3">${item.qHtml}</p>
+            <div class="space-y-1.5 text-xs mb-3">
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-100 text-slate-700">
+                <strong>내 선택:</strong> ${escapeHtml(chosenText)}
+              </div>
+              <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 font-semibold">
+                <strong>정답:</strong> ${answerText}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(item.ko)}</p>
+          </div>
+        `);
+      });
+
+      listEl.innerHTML = itemsHtml.length > 0
+        ? itemsHtml.join('')
+        : '<div class="py-8 text-center text-sm text-slate-400">해당 조건에 맞는 문항이 없습니다.</div>';
+    }
+
+    function syncExamWrongToNotebook() {
+      let added = 0;
+      examSession.questions.forEach((item, idx) => {
+        const chosen = examSession.answers[idx];
+        if (chosen !== item.answer) {
+          state.answers[item.id] = {
+            selected: chosen || item.optionKeys.find(k => k !== item.answer) || 'A',
+            isCorrect: false
+          };
+          added++;
         }
-        studyIndex = 0;
-        renderStudyCard();
+      });
+      saveState();
+      updateStatsUI();
+      const btn = document.getElementById('btn-sync-wrong');
+      btn.textContent = `✓ ${added}개 오답 저장 완료`;
+      btn.disabled = true;
     }
-
-    function renderStudyCard() {
-        const optionsBox = document.getElementById('study-options-box');
-        const prevBtn = document.getElementById('btn-study-prev');
-        const nextBtn = document.getElementById('btn-study-next');
-        const progText = document.getElementById('study-progress-text');
-        const subProg = document.getElementById('study-sub-progress');
-
-        if (studyList.length === 0) {
-            document.getElementById('study-q-num').textContent = "알림";
-            document.getElementById('study-q-text').textContent = "별표 표시한 문제가 없습니다. 전체 보기 상태에서 중요한 문제에 별표를 눌러보세요.";
-            optionsBox.innerHTML = '';
-            document.getElementById('study-answer').textContent = "";
-            document.getElementById('study-explanation').textContent = "";
-            progText.textContent = `0 / 0`;
-            subProg.textContent = '';
-            prevBtn.disabled = true;
-            nextBtn.disabled = true;
-            isFlipped = false;
-            cardInner.classList.remove('flipped');
-            return;
-        }
-
-        const card = studyList[studyIndex];
-        const qNum = card.qNum || (studyIndex + 1);
-        const parsed = splitQuestionAndOptions(card.front);
-
-        document.getElementById('study-q-num').textContent = `NO. ${qNum}`;
-        syncStarButtonsUI(qNum);
-
-        document.getElementById('study-q-text').textContent = parsed.question;
-        optionsBox.innerHTML = '';
-        parsed.options.forEach(opt => {
-            const div = document.createElement('div');
-            div.className = 'study-option-item';
-            div.textContent = opt.full;
-            optionsBox.appendChild(div);
-        });
-
-        document.getElementById('study-answer').textContent = card.answer;
-        document.getElementById('study-explanation').textContent = card.explanation;
-
-        progText.textContent = `${studyIndex + 1} / ${studyList.length}`;
-        subProg.textContent = isStudyStarFilter ? '★ 별표 집중 학습 중' : '';
-
-        prevBtn.disabled = studyIndex === 0;
-        nextBtn.disabled = studyIndex === studyList.length - 1;
-
-        isFlipped = false;
-        cardInner.classList.remove('flipped');
-        document.getElementById('study-card-front').scrollTop = 0;
-        document.getElementById('study-card-back').scrollTop = 0;
-    }
-
-    function flipCard() {
-        if (currentMode !== 'study' || studyList.length === 0) return;
-        isFlipped = !isFlipped;
-        if (isFlipped) cardInner.classList.add('flipped');
-        else cardInner.classList.remove('flipped');
-    }
-
-    /* =========================================
-       2. 테스트 모드 전환 (일반 모의고사 vs 오답 무한반복)
-       ========================================= */
-    function toggleRepeatMode() {
-        isRepeatUntilCorrect = document.getElementById('repeat-until-correct-toggle').checked;
-        const desc = document.getElementById('repeat-mode-desc');
-        desc.textContent = isRepeatUntilCorrect ? '오답 반복 ON' : '모의고사 모드';
-        desc.style.color = isRepeatUntilCorrect ? 'var(--primary-color)' : '#888';
-        desc.style.fontWeight = isRepeatUntilCorrect ? '700' : '400';
-        renderCurrentView();
-    }
-
-    /* --- 2-A. 일반 모의고사 로직 --- */
-    function resetExam(shouldRender = true) {
-        examIndex = 0;
-        examAnswers = {};
-        isExamSubmitted = false;
-        currentResultFilter = 'all';
-        updateTopSubmitButton();
-        if (shouldRender && currentMode === 'test' && !isRepeatUntilCorrect) renderExamCard();
-    }
-
-    function renderExamCard() {
-        document.getElementById('test-active-box').style.display = 'flex';
-        document.getElementById('result-wrapper').style.display = 'none';
-        document.getElementById('repeat-complete-box').style.display = 'none';
-        document.getElementById('instant-feedback').style.display = 'none';
-        document.getElementById('test-retry-badge').style.display = 'none';
-        updateTopSubmitButton();
-
-        const card = allCards[examIndex];
-        const qNum = card.qNum || (examIndex + 1);
-        const parsed = splitQuestionAndOptions(card.front);
-        const selectedLetter = examAnswers[qNum];
-
-        document.getElementById('test-q-num').textContent = `NO. ${qNum}`;
-        syncStarButtonsUI(qNum);
-        document.getElementById('test-q-text').textContent = parsed.question;
-
-        const optionsBox = document.getElementById('test-options-box');
-        optionsBox.innerHTML = '';
-
-        parsed.options.forEach(opt => {
-            const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.textContent = opt.full;
-            if (selectedLetter === opt.letter) btn.classList.add('selected');
-
-            btn.onclick = () => {
-                examAnswers[qNum] = opt.letter;
-                renderExamCard();
-            };
-            optionsBox.appendChild(btn);
-        });
-
-        const answeredCount = Object.keys(examAnswers).length;
-        document.getElementById('test-progress-text').textContent = `${examIndex + 1} / ${allCards.length}`;
-        document.getElementById('test-sub-progress').textContent = `풀이 완료: ${answeredCount}문항 | ★ 별표: ${starredSet.size}개`;
-
-        document.getElementById('btn-test-prev').disabled = examIndex === 0;
-        document.getElementById('btn-test-next').disabled = examIndex === allCards.length - 1;
-        document.getElementById('test-scroll-content').scrollTop = 0;
-    }
-
-    function submitExam() {
-        isExamSubmitted = true;
-        updateTopSubmitButton();
-        renderResultScreen();
-    }
-
-    function renderResultScreen() {
-        document.getElementById('test-active-box').style.display = 'none';
-        document.getElementById('repeat-complete-box').style.display = 'none';
-        document.getElementById('result-wrapper').style.display = 'flex';
-        updateTopSubmitButton();
-
-        let correctCount = 0;
-        allCards.forEach((card, idx) => {
-            const qNum = card.qNum || (idx + 1);
-            if (examAnswers[qNum] === extractAnswerLetter(card.answer)) correctCount++;
-        });
-
-        const score = Math.round((correctCount / allCards.length) * 100);
-        document.getElementById('score-title').textContent = `모의고사 결과: ${score}점`;
-        document.getElementById('score-stats').textContent = `정답 ${correctCount} / ${allCards.length}문항 | ★ 별표 ${starredSet.size}개`;
-
-        filterResults(currentResultFilter);
-    }
-
-    function filterResults(filterType) {
-        currentResultFilter = filterType;
-        document.getElementById('filter-all').classList.toggle('active', filterType === 'all');
-        document.getElementById('filter-wrong').classList.toggle('active', filterType === 'wrong');
-        document.getElementById('filter-star').classList.toggle('active', filterType === 'star');
-
-        const listBox = document.getElementById('review-list');
-        listBox.innerHTML = '';
-
-        allCards.forEach((card, idx) => {
-            const qNum = card.qNum || (idx + 1);
-            const correctLetter = extractAnswerLetter(card.answer);
-            const userChoice = examAnswers[qNum] || '미선택';
-            const isCorrect = (userChoice === correctLetter);
-            const isStarred = starredSet.has(qNum);
-
-            if (filterType === 'wrong' && isCorrect) return;
-            if (filterType === 'star' && !isStarred) return;
-
-            const parsed = splitQuestionAndOptions(card.front);
-            const itemDiv = document.createElement('div');
-            itemDiv.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
-
-            itemDiv.innerHTML = `
-                <div class="review-header">
-                    <span style="font-weight:700; color:var(--primary-color);">NO. ${qNum} ${isStarred ? '★' : ''}</span>
-                    <span class="badge-status ${isCorrect ? 'badge-correct' : 'badge-wrong'}">
-                        ${isCorrect ? '정답' : '오답'}
-                    </span>
-                </div>
-                <div class="review-q">${parsed.question}</div>
-                <div class="review-choice">
-                    <div>내 선택: <strong>${userChoice}</strong></div>
-                    <div style="color:var(--primary-color); margin-top:4px;"><strong>${card.answer}</strong></div>
-                </div>
-                <div class="review-exp">${card.explanation}</div>
-            `;
-            listBox.appendChild(itemDiv);
-        });
-
-        if (listBox.innerHTML === '') {
-            listBox.innerHTML = `<div style="text-align:center; padding:40px 0; color:#888;">해당 조건에 맞는 문제가 없습니다.</div>`;
-        }
-    }
-
-    /* --- 2-B. 오답 맞힐 때까지 반복 모드 로직 --- */
-    function resetRepeatMode(shouldRender = true) {
-        repeatQueue = allCards.map((c, idx) => ({
-            ...c,
-            qNum: c.qNum || (idx + 1),
-            isRetry: false,
-            answered: false,
-            userChoice: null
-        }));
-        repeatIndex = 0;
-        masteredCount = 0;
-        if (shouldRender && currentMode === 'test' && isRepeatUntilCorrect) renderRepeatCard();
-    }
-
-    function renderRepeatCard() {
-        document.getElementById('result-wrapper').style.display = 'none';
-        updateTopSubmitButton();
-
-        if (masteredCount >= allCards.length) {
-            document.getElementById('test-active-box').style.display = 'none';
-            document.getElementById('repeat-complete-box').style.display = 'flex';
-            return;
-        }
-
-        document.getElementById('test-active-box').style.display = 'flex';
-        document.getElementById('repeat-complete-box').style.display = 'none';
-
-        const item = repeatQueue[repeatIndex];
-        const parsed = splitQuestionAndOptions(item.front);
-        const correctLetter = extractAnswerLetter(item.answer);
-
-        document.getElementById('test-q-num').textContent = `NO. ${item.qNum}`;
-        document.getElementById('test-retry-badge').style.display = item.isRetry ? 'inline-block' : 'none';
-        syncStarButtonsUI(item.qNum);
-
-        document.getElementById('test-q-text').textContent = parsed.question;
-
-        const optionsBox = document.getElementById('test-options-box');
-        const feedbackBox = document.getElementById('instant-feedback');
-        optionsBox.innerHTML = '';
-        feedbackBox.className = 'instant-feedback';
-        feedbackBox.style.display = 'none';
-
-        parsed.options.forEach(opt => {
-            const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.textContent = opt.full;
-
-            if (item.answered) {
-                btn.disabled = true;
-                if (opt.letter === correctLetter) btn.classList.add('correct');
-                else if (opt.letter === item.userChoice) btn.classList.add('wrong');
-            } else {
-                btn.onclick = () => handleRepeatAnswer(opt.letter, correctLetter);
-            }
-            optionsBox.appendChild(btn);
-        });
-
-        if (item.answered) {
-            const isCorrect = (item.userChoice === correctLetter);
-            feedbackBox.style.display = 'block';
-            if (isCorrect) {
-                feedbackBox.className = 'instant-feedback show-correct';
-                feedbackBox.innerHTML = `<strong>정답입니다!</strong><br><br>${item.explanation}`;
-            } else {
-                feedbackBox.className = 'instant-feedback show-wrong';
-                feedbackBox.innerHTML = `<strong>오답입니다. (뒤에서 다시 출제됩니다)</strong><br>${item.answer}<br><br>${item.explanation}`;
-            }
-        }
-
-        document.getElementById('test-progress-text').textContent = `${repeatIndex + 1} / ${repeatQueue.length}`;
-        document.getElementById('test-sub-progress').textContent = `완벽 숙지: ${masteredCount} / ${allCards.length}문제`;
-
-        document.getElementById('btn-test-prev').disabled = repeatIndex === 0;
-        document.getElementById('btn-test-next').disabled = repeatIndex === repeatQueue.length - 1;
-        document.getElementById('test-scroll-content').scrollTop = 0;
-    }
-
-    function handleRepeatAnswer(selectedLetter, correctLetter) {
-        const item = repeatQueue[repeatIndex];
-        if (item.answered) return;
-
-        item.answered = true;
-        item.userChoice = selectedLetter;
-        const isCorrect = (selectedLetter === correctLetter);
-
-        if (isCorrect) {
-            masteredCount++;
-        } else {
-            repeatQueue.push({
-                ...allCards.find((c, idx) => (c.qNum || (idx + 1)) === item.qNum),
-                qNum: item.qNum,
-                isRetry: true,
-                answered: false,
-                userChoice: null
-            });
-        }
-        renderRepeatCard();
-    }
-
-    /* =========================================
-       네비게이션 (학습모드 스와이프 / 테스트모드 버튼 전용)
-       ========================================= */
-    function nextCard() {
-        if (currentMode === 'study') {
-            if (studyIndex < studyList.length - 1) {
-                studyIndex++;
-                renderStudyCard();
-            }
-        } else if (isRepeatUntilCorrect) {
-            if (repeatIndex < repeatQueue.length - 1) {
-                repeatIndex++;
-                renderRepeatCard();
-            }
-        } else if (!isExamSubmitted) {
-            if (examIndex < allCards.length - 1) {
-                examIndex++;
-                renderExamCard();
-            }
-        }
-    }
-
-    function prevCard() {
-        if (currentMode === 'study') {
-            if (studyIndex > 0) {
-                studyIndex--;
-                renderStudyCard();
-            }
-        } else if (isRepeatUntilCorrect) {
-            if (repeatIndex > 0) {
-                repeatIndex--;
-                renderRepeatCard();
-            }
-        } else if (!isExamSubmitted) {
-            if (examIndex > 0) {
-                examIndex--;
-                renderExamCard();
-            }
-        }
-    }
-
-    // 스와이프는 '학습 모드'에서만 동작하며, 상하 스크롤과 충돌하지 않도록 수평 이동량이 수직 이동량보다 클 때만 작동
-    let touchstartX = 0; let touchstartY = 0;
-    studyWrapper.addEventListener('touchstart', e => {
-        if (currentMode !== 'study') return;
-        touchstartX = e.changedTouches[0].screenX;
-        touchstartY = e.changedTouches[0].screenY;
-    }, {passive: true});
-    
-    studyWrapper.addEventListener('touchend', e => {
-        if (currentMode !== 'study') return;
-        const diffX = e.changedTouches[0].screenX - touchstartX;
-        const diffY = e.changedTouches[0].screenY - touchstartY;
-        // 수평 스와이프 거리가 60px 이상이고, 수직 스크롤 거리보다 명확히 클 때만 카드 이동
-        if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
-            if (diffX < 0) nextCard();
-            else prevCard();
-        }
-    }, {passive: true});
 
     document.addEventListener('keydown', (e) => {
-        if (document.getElementById('import-modal').style.display === 'flex') return;
-        if (e.key === 'ArrowRight') nextCard();
-        if (e.key === 'ArrowLeft') prevCard();
-        if (e.key === ' ' && currentMode === 'study') {
-            e.preventDefault();
-            flipCard();
+      if (!currentCourse) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('reset-modal').classList.contains('hidden')) return;
+      if (!document.getElementById('import-modal').classList.contains('hidden')) return;
+      if (!document.getElementById('exam-submit-modal').classList.contains('hidden')) return;
+      if (!document.getElementById('exam-exit-modal').classList.contains('hidden')) return;
+
+      if (state.currentMode === 'exam' && examSession.phase === 'running') {
+        if (e.altKey) {
+          const k = e.key.toLowerCase();
+          if (k === 'n') { e.preventDefault(); nextPearsonItem(); return; }
+          if (k === 'p') { e.preventDefault(); prevPearsonItem(); return; }
+          if (k === 'f') { e.preventDefault(); togglePearsonMark(); return; }
         }
+        const item = examSession.questions[examSession.currentIdx];
+        const order = item ? (examSession.choiceOrderMap[item.id] || item.optionKeys) : [];
+        if (e.key === '1' || e.key.toLowerCase() === 'a') { if (order[0]) selectPearsonOption(order[0]); }
+        if (e.key === '2' || e.key.toLowerCase() === 'b') { if (order[1]) selectPearsonOption(order[1]); }
+        if (e.key === '3' || e.key.toLowerCase() === 'c') { if (order[2]) selectPearsonOption(order[2]); }
+        if (e.key === '4' || e.key.toLowerCase() === 'd') { if (order[3]) selectPearsonOption(order[3]); }
+        if (e.key === '5' || e.key.toLowerCase() === 'e') { if (order[4]) selectPearsonOption(order[4]); }
+        if (e.key === 'ArrowRight') nextPearsonItem();
+        if (e.key === 'ArrowLeft') prevPearsonItem();
+        return;
+      }
+
+      if (state.currentMode === 'quiz') {
+        const currentItem = activeList[state.currentIndex];
+        const order = currentItem
+          ? (optionOrderMap[currentItem.id] || currentItem.optionKeys)
+          : ['A', 'B', 'C'];
+
+        if (e.key === '1' || e.key.toLowerCase() === 'a') { if (order[0]) selectQuizOption(order[0]); }
+        if (e.key === '2' || e.key.toLowerCase() === 'b') { if (order[1]) selectQuizOption(order[1]); }
+        if (e.key === '3' || e.key.toLowerCase() === 'c') { if (order[2]) selectQuizOption(order[2]); }
+        if (e.key === '4' || e.key.toLowerCase() === 'd') { if (order[3]) selectQuizOption(order[3]); }
+        if (e.key === '5' || e.key.toLowerCase() === 'e') { if (order[4]) selectQuizOption(order[4]); }
+        if (e.key === 'Enter' || e.key === 'ArrowRight') nextQuestion();
+        if (e.key === 'ArrowLeft') prevQuestion();
+      } else if (state.currentMode === 'flashcard') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        }
+        if (e.key === 'ArrowRight') nextQuestion();
+        if (e.key === 'ArrowLeft') prevQuestion();
+      }
     });
 
-    function openModal() {
-        document.getElementById('import-modal').style.display = 'flex';
-        document.getElementById('error-msg').style.display = 'none';
-        document.getElementById('json-input').value = '';
-    }
-    function closeModal() {
-        document.getElementById('import-modal').style.display = 'none';
-    }
-    function saveData() {
-        const input = document.getElementById('json-input').value.trim();
-        if (!input) return;
-        try {
-            const parsed = JSON.parse(input);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-                allCards = parsed;
-                initApp();
-                closeModal();
-                return;
-            }
-        } catch (e) {}
-        document.getElementById('error-msg').style.display = 'block';
-    }
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(window.location.search);
+      const examId = params.get('exam');
+      const mode = params.get('mode') || 'quiz';
+      if (examId && COURSES.some(c => c.id === examId)) {
+        openCourse(examId, mode, false);
+      } else {
+        goHome(false);
+      }
+    });
 
-    window.onload = loadData;
-</script>
-
+    // 앱 초기화 실행
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await loadCatalog();
+        const params = new URLSearchParams(window.location.search);
+        const examId = params.get('exam');
+        const mode = params.get('mode') || 'quiz';
+        if (examId && COURSES.some(c => c.id === examId)) {
+          await openCourse(examId, mode, false);
+        } else {
+          renderHomeView();
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById('home-courses-grid').innerHTML =
+          '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-rose-600 font-bold">자격증 목록(data/courses.json)을 불러오지 못했습니다.</div>';
+      }
+    });
+  </script>
 </body>
 </html>
